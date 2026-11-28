@@ -15,6 +15,14 @@
     @apply bg-slate-50 text-slate-800 antialiased;
   }
 
+  /* A disabled field is not clickable at all: no text cursor, no selection, no blinking caret */
+  input:disabled,
+  textarea:disabled {
+    pointer-events: none;
+    user-select: none;
+    caret-color: transparent;
+  }
+
   button{
     cursor: pointer;
   }

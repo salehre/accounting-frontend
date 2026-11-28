@@ -92,11 +92,11 @@ const columns = ['opening', 'period', 'closing'] as const
     </div>
 
     <form class="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5" novalidate @submit.prevent="run">
-      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div class="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-4 lg:gap-4">
         <AppSelect v-model="yearId" :label="$t('reports.year')" :options="yearOptions" :error="fieldErrs.fiscalYearId" />
+        <AppSelect v-model="level" class="lg:order-last" :label="$t('reports.trialBalance.level')" :options="levelOptions" />
         <DateInput v-model="from" :label="$t('reports.from')" :hint="$t('reports.emptyMeansYear')" :error="fieldErrs.from" />
         <DateInput v-model="to" :label="$t('reports.to')" :hint="$t('reports.emptyMeansYear')" :error="fieldErrs.to" />
-        <AppSelect v-model="level" :label="$t('reports.trialBalance.level')" :options="levelOptions" />
       </div>
 
       <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-700">
@@ -106,8 +106,8 @@ const columns = ['opening', 'period', 'closing'] as const
         </label>
         <label class="flex items-center gap-2"><input v-model="hideZero" type="checkbox" class="size-4 rounded border-slate-300">{{ $t('reports.hideZero') }}</label>
         <label class="flex items-center gap-2"><input v-model="includeClosing" type="checkbox" class="size-4 rounded border-slate-300">{{ $t('reports.includeClosing') }}</label>
-        <AppButton class="ms-auto" :loading="running" :disabled="loadingYears" @click="run">{{ $t('reports.show') }}</AppButton>
       </div>
+      <div class="flex justify-end"><AppButton :loading="running" :disabled="loadingYears" @click="run">{{ $t('reports.show') }}</AppButton></div>
       <p v-if="fieldErrs.withDetails" class="text-xs text-red-600">{{ fieldErrs.withDetails }}</p>
     </form>
 

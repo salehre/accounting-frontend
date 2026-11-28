@@ -165,7 +165,7 @@ const panelStyle = computed(() => ({
         @click="open ? closeList() : openList()"
         @keydown="onKey"
     >
-      <span class="truncate" :class="selected ? 'text-slate-900' : 'text-slate-400'">{{ selected ? selected.label : (placeholder ?? '') }}</span>
+      <span class="min-h-5 truncate" :class="selected ? 'text-slate-900' : 'text-slate-400'">{{ selected ? selected.label : (placeholder ?? '') }}</span>
       <AppIcon name="chevron-down" class="size-4! text-slate-400 transition-transform duration-200" :class="open ? 'rotate-180' : ''" />
     </button>
 
