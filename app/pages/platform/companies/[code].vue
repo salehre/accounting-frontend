@@ -169,7 +169,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
             <PlatformStatus :kind="company.status" />
             <button class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100" :title="$t('common.edit')" @click="askRename"><AppIcon name="edit" /></button>
           </div>
-          <p class="mt-1 text-sm text-slate-500" dir="ltr">{{ company.code }} · {{ company.database }}</p>
+          <p class="rtl:text-right mt-1 text-sm text-slate-500" dir="ltr">{{ company.code }} · {{ company.database }}</p>
         </div>
         <div class="flex flex-wrap justify-end gap-2">
           <AppButton @click="renewOpen = true">{{ $t('platform.detail.renew') }}</AppButton>
@@ -213,7 +213,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
         <section class="rounded-xl border border-slate-200 bg-white p-4">
           <h2 class="mb-3 text-sm font-semibold text-slate-900">{{ $t('platform.detail.license') }}</h2>
           <template v-if="company.license.active">
-            <p class="text-sm" dir="ltr">ACC-…-{{ company.license.hint }}</p>
+            <p class="rtl:text-right text-sm" dir="ltr">ACC-…-{{ company.license.hint }}</p>
             <p class="mt-1 text-xs text-slate-500">{{ $t('platform.detail.issuedAt', { date: day(company.license.issuedAt) }) }}</p>
           </template>
           <p v-else class="text-sm text-slate-500">{{ $t('platform.detail.noLicense') }}</p>
@@ -241,7 +241,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
             </thead>
             <tbody>
             <tr v-for="l in company.licenses" :key="l.id" class="border-t border-slate-100" :class="l.status === 'revoked' ? 'text-slate-400' : ''">
-              <td class="px-4 py-2" dir="ltr">ACC-…-{{ l.hint }}</td>
+              <td class="rtl:text-right px-4 py-2" dir="ltr">ACC-…-{{ l.hint }}</td>
               <td class="px-4 py-2">{{ l.status === 'active' ? $t('platform.license.active') : $t('platform.license.revoked') }}</td>
               <td class="whitespace-nowrap px-4 py-2">{{ dayTime(l.createdAt) }}</td>
               <td class="whitespace-nowrap px-4 py-2">{{ dayTime(l.revokedAt) }}</td>

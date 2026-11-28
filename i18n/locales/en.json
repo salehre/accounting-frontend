@@ -81,7 +81,9 @@
     "sameAsOld": "The new password must differ from the current one.",
     "mismatch": "The two passwords do not match.",
     "wrongCurrent": "The current password is wrong.",
-    "alreadyDone": "This choice has already been made."
+    "alreadyDone": "This choice has already been made.",
+    "show": "Show password",
+    "hide": "Hide password"
   },
   "home": {
     "welcome": "Hello {name}",

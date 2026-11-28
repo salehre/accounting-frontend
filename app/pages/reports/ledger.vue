@@ -176,7 +176,7 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
           </tr>
           <tr v-if="items.length === 0"><td colspan="7" class="px-3 py-10 text-center text-slate-500">{{ $t('reports.empty') }}</td></tr>
           <tr v-for="r in items" :key="r.lineId" class="border-t border-slate-100 hover:bg-slate-50/60">
-            <td class="whitespace-nowrap px-3 py-2" dir="ltr">{{ fmt.date(r.date) }}</td>
+            <td class="rtl:text-right whitespace-nowrap px-3 py-2" dir="ltr">{{ fmt.date(r.date) }}</td>
             <td class="px-3 py-2"><NuxtLink :to="`/entries/${r.entryId}`" class="text-indigo-600 hover:underline">{{ fmt.money(r.number) }}</NuxtLink></td>
             <td v-if="report.account.level < 3" class="px-3 py-2 text-slate-600"><span class="text-slate-400" dir="ltr">{{ r.accountCode }}</span> {{ r.accountName }}</td>
             <td class="px-3 py-2">

@@ -64,7 +64,7 @@ function change(kind: 'soft' | 'hard', oldDate: string | null, newDate: string |
         <section class="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
           <div class="flex items-center gap-2"><AppIcon name="unlock" /><h2 class="font-semibold text-slate-900">{{ $t('locks.soft.name') }}</h2></div>
           <p class="text-sm text-slate-600">{{ $t('locks.soft.short') }}</p>
-          <p class="text-lg font-bold text-slate-900" dir="ltr">
+          <p class="rtl:text-right text-lg font-bold text-slate-900" dir="ltr">
             <template v-if="status.softLockDate">{{ fmt.date(status.softLockDate) }}</template>
             <span v-else class="text-sm font-normal text-slate-500">{{ $t('locks.none') }}</span>
           </p>
@@ -74,7 +74,7 @@ function change(kind: 'soft' | 'hard', oldDate: string | null, newDate: string |
         <section class="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
           <div class="flex items-center gap-2"><AppIcon name="lock" /><h2 class="font-semibold text-slate-900">{{ $t('locks.hard.name') }}</h2></div>
           <p class="text-sm text-slate-600">{{ $t('locks.hard.short') }}</p>
-          <p class="text-lg font-bold text-slate-900" dir="ltr">
+          <p class="rtl:text-right text-lg font-bold text-slate-900" dir="ltr">
             <template v-if="status.hardLockDate">{{ fmt.date(status.hardLockDate) }}</template>
             <span v-else class="text-sm font-normal text-slate-500">{{ $t('locks.none') }}</span>
           </p>
@@ -108,7 +108,7 @@ function change(kind: 'soft' | 'hard', oldDate: string | null, newDate: string |
                     {{ e.kind === 'hard' ? $t('locks.hard.name') : $t('locks.soft.name') }}
                   </span>
               </td>
-              <td class="whitespace-nowrap px-4 py-3" dir="ltr">
+              <td class="rtl:text-right whitespace-nowrap px-4 py-3" dir="ltr">
                 {{ change(e.kind, e.oldDate, e.newDate) }}
                 <span v-if="e.postedEntries !== null" class="block text-xs text-slate-500">{{ $t('locks.history.entries', { n: fmt.money(e.postedEntries) }) }}</span>
               </td>

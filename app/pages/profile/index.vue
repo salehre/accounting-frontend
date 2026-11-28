@@ -55,7 +55,7 @@ async function change() {
     <section class="rounded-xl border border-slate-200 bg-white p-5">
       <dl class="grid gap-4 text-sm sm:grid-cols-3">
         <div><dt class="text-xs text-slate-500">{{ $t('profile.fullName') }}</dt><dd class="mt-1 font-medium">{{ session.user?.fullName }}</dd></div>
-        <div><dt class="text-xs text-slate-500">{{ $t('profile.username') }}</dt><dd class="mt-1 font-medium" dir="ltr">{{ session.user?.username }}</dd></div>
+        <div><dt class="text-xs text-slate-500">{{ $t('profile.username') }}</dt><dd class="rtl:text-right mt-1 font-medium" dir="ltr">{{ session.user?.username }}</dd></div>
         <div><dt class="text-xs text-slate-500">{{ $t('profile.role') }}</dt><dd class="mt-1 font-medium">{{ roleLabel(session.user?.role ?? '') }}</dd></div>
       </dl>
       <div class="mt-4 border-t border-slate-100 pt-4">

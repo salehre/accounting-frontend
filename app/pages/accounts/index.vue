@@ -194,7 +194,7 @@ async function doDelete() {
               <span v-if="!a.isActive" class="ms-2 rounded bg-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600">{{ $t('accounts.inactive') }}</span>
             </div>
           </td>
-          <td class="px-4 py-2.5 font-mono" dir="ltr">{{ a.code }}</td>
+          <td class="rtl:text-right px-4 py-2.5 font-mono" dir="ltr">{{ a.code }}</td>
           <td class="px-4 py-2.5">{{ $t(`accounts.nature.${a.nature}`) }}</td>
           <td class="px-4 py-2.5">
             <span class="text-xs">{{ $t(`accounts.level.${a.level}`) }}</span>

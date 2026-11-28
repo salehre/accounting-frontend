@@ -133,12 +133,12 @@ function lastLogin(v: string | null): string {
         <tr v-if="data.items.length === 0"><td colspan="6" class="px-4 py-10 text-center text-slate-500">{{ $t('users.empty') }}</td></tr>
         <tr v-for="u in data.items" :key="u.id" class="border-t border-slate-100 hover:bg-slate-50/60" :class="u.isActive ? '' : 'text-slate-400'">
           <td class="px-4 py-2.5 font-medium">{{ u.fullName }}<span v-if="u.id === session.user?.id" class="ms-2 rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] font-normal text-indigo-700">{{ $t('users.you') }}</span></td>
-          <td class="px-4 py-2.5" dir="ltr">{{ u.username }}</td>
+          <td class="rtl:text-right px-4 py-2.5" dir="ltr">{{ u.username }}</td>
           <td class="px-4 py-2.5"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-700">{{ roleLabel(u.role) }}</span></td>
           <td class="px-4 py-2.5">
             <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="u.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'">{{ u.isActive ? $t('users.active') : $t('users.inactive') }}</span>
           </td>
-          <td class="whitespace-nowrap px-4 py-2.5" dir="ltr">{{ lastLogin(u.lastLoginAt) }}</td>
+          <td class="rtl:text-right whitespace-nowrap px-4 py-2.5" dir="ltr">{{ lastLogin(u.lastLoginAt) }}</td>
           <td v-if="canManage" class="px-4 py-2.5">
             <div class="flex justify-end gap-1">
               <button class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" :title="$t('common.edit')" @click="edit(u)"><AppIcon name="edit" /></button>

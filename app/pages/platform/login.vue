@@ -43,7 +43,7 @@ async function submit() {
     <AppAlert v-if="error">{{ error }}</AppAlert>
 
     <AppInput v-model="username" :label="$t('auth.username')" ltr autocomplete="username" autofocus />
-    <AppInput v-model="password" :label="$t('auth.password')" type="password" ltr autocomplete="current-password" />
+    <AppInput v-model="password" :label="$t('auth.password')" type="password" no-eye ltr autocomplete="current-password" />
 
     <AppButton type="submit" class="w-full" :loading="loading">{{ $t('auth.login') }}</AppButton>
   </form>

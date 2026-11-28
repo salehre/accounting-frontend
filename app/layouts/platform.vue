@@ -17,6 +17,11 @@ const links = [
 const wide = ref(true)
 const menuButton = ref<HTMLButtonElement | null>(null)
 const drawer = ref<HTMLElement | null>(null)
+// no slide animation during the first moments: the page direction (rtl/ltr) is put on <html> just after the
+// first paint, and without this the closed drawer would slide out once on every reload
+const animate = ref(false)
+onMounted(() => { setTimeout(() => { animate.value = true }, 300) })
+
 onMounted(() => {
   const mq = window.matchMedia('(min-width: 1024px)')
   const sync = () => { wide.value = mq.matches }
@@ -53,8 +58,8 @@ const link = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium
         id="platform-menu"
         ref="drawer"
         :inert="drawerHidden"
-        class="fixed inset-y-0 inset-s-0 z-40 w-64 shrink-0 border-e border-slate-200 bg-white transition-transform lg:static lg:translate-x-0 rtl:lg:translate-x-0"
-        :class="open ? 'translate-x-0' : 'max-lg:-translate-x-full max-lg:rtl:translate-x-full'"
+        class="fixed inset-y-0 inset-s-0 z-40 w-64 shrink-0 border-e border-slate-200 bg-white lg:static lg:translate-x-0 rtl:lg:translate-x-0"
+        :class="[animate ? 'transition-transform' : '', open ? 'translate-x-0' : 'max-lg:-translate-x-full max-lg:rtl:translate-x-full']"
     >
       <div class="flex h-16 items-center gap-3 border-b border-slate-200 px-5">
         <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-white"><AppIcon name="lock" /></div>
@@ -83,7 +88,7 @@ const link = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium
           <LanguageSwitcher />
           <div class="hidden text-end leading-tight sm:block">
             <div class="text-sm font-medium text-slate-900">{{ platform.admin?.fullName }}</div>
-            <div class="text-xs text-slate-500" dir="ltr">{{ platform.admin?.username }}</div>
+            <div class="rtl:text-right text-xs text-slate-500" dir="ltr">{{ platform.admin?.username }}</div>
           </div>
           <button type="button" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100" :title="$t('auth.logout')" @click="logoutOpen = true">
             <AppIcon name="logout" />

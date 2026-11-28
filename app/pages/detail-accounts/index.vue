@@ -141,7 +141,7 @@ async function doDelete() {
             {{ d.name }}
             <span v-if="!d.isActive" class="ms-2 rounded bg-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600">{{ $t('accounts.inactive') }}</span>
           </td>
-          <td class="px-4 py-2.5 font-mono" dir="ltr">{{ d.code }}</td>
+          <td class="rtl:text-right px-4 py-2.5 font-mono" dir="ltr">{{ d.code }}</td>
           <td class="px-4 py-2.5">{{ $t(`detail.kind.${d.kind}`) }}</td>
           <td class="px-4 py-2.5">
             <div v-if="canManage" class="flex justify-end gap-1 text-slate-500">

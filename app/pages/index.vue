@@ -85,7 +85,7 @@ const actions = computed(() => [
         <dl v-if="sub" class="mt-4 space-y-2 text-sm">
           <div class="flex justify-between gap-3">
             <dt class="text-slate-500">{{ $t('dashboard.endsAt') }}</dt>
-            <dd class="font-medium" dir="ltr">{{ sub.endsAt ? fmt.date(sub.endsAt) : $t('dashboard.noEnd') }}</dd>
+            <dd class="rtl:text-right font-medium" dir="ltr">{{ sub.endsAt ? fmt.date(sub.endsAt) : $t('dashboard.noEnd') }}</dd>
           </div>
           <div v-if="daysLeft !== null && sub.state === 'active'" class="flex justify-between gap-3">
             <dt class="text-slate-500">{{ $t('dashboard.daysLeft') }}</dt>
@@ -93,7 +93,7 @@ const actions = computed(() => [
           </div>
           <div v-if="sub.state === 'grace' && sub.graceEndsAt" class="flex justify-between gap-3">
             <dt class="text-slate-500">{{ $t('dashboard.graceEnds') }}</dt>
-            <dd class="font-medium text-amber-700" dir="ltr">{{ fmt.date(sub.graceEndsAt) }}</dd>
+            <dd class="rtl:text-right font-medium text-amber-700" dir="ltr">{{ fmt.date(sub.graceEndsAt) }}</dd>
           </div>
         </dl>
         <p v-else class="mt-4 text-sm text-slate-500">{{ $t('dashboard.noSubscription') }}</p>
@@ -125,7 +125,7 @@ const actions = computed(() => [
               <span class="font-medium">{{ y.title }}</span>
               <NuxtLink :to="`/entries?fiscalYearId=${y.id}`" class="text-xs text-indigo-600 hover:underline">{{ $t('menu.entries') }}</NuxtLink>
             </div>
-            <div class="mt-1 text-xs text-slate-500" dir="ltr">{{ fmt.date(y.startDate) }} → {{ fmt.date(y.endDate) }}</div>
+            <div class="rtl:text-right mt-1 text-xs text-slate-500" dir="ltr">{{ fmt.date(y.startDate) }} → {{ fmt.date(y.endDate) }}</div>
             <div class="mt-2 flex gap-4 text-sm">
               <span class="text-emerald-700">{{ $t('dashboard.posted', { n: fmt.money(y.postedEntries) }) }}</span>
               <span :class="y.draftEntries ? 'text-amber-700' : 'text-slate-500'">{{ $t('dashboard.drafts', { n: fmt.money(y.draftEntries) }) }}</span>

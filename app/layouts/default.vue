@@ -12,6 +12,11 @@ const sub = computed(() => session.features?.subscription ?? null)
 const wide = ref(true)
 const menuButton = ref<HTMLButtonElement | null>(null)
 const drawer = ref<HTMLElement | null>(null)
+// no slide animation during the first moments: the page direction (rtl/ltr) is put on <html> just after the
+// first paint, and without this the closed drawer would slide out once on every reload
+const animate = ref(false)
+onMounted(() => { setTimeout(() => { animate.value = true }, 300) })
+
 onMounted(() => {
   const mq = window.matchMedia('(min-width: 1024px)')
   const sync = () => { wide.value = mq.matches }
@@ -46,8 +51,8 @@ const skipToContent = () => main.value?.focus()
         id="app-menu"
         ref="drawer"
         :inert="drawerHidden"
-        class="fixed inset-y-0 inset-s-0 z-40 w-64 shrink-0 border-e border-slate-200 bg-white transition-transform lg:static lg:translate-x-0 rtl:lg:translate-x-0"
-        :class="open ? 'translate-x-0' : 'max-lg:-translate-x-full max-lg:rtl:translate-x-full'"
+        class="fixed inset-y-0 inset-s-0 z-40 w-64 shrink-0 border-e border-slate-200 bg-white lg:static lg:translate-x-0 rtl:lg:translate-x-0"
+        :class="[animate ? 'transition-transform' : '', open ? 'translate-x-0' : 'max-lg:-translate-x-full max-lg:rtl:translate-x-full']"
     >
       <div class="flex h-16 items-center gap-3 border-b border-slate-200 px-5">
         <div class="flex size-9 items-center justify-center rounded-lg bg-indigo-600 text-white"><AppIcon name="book" /></div>

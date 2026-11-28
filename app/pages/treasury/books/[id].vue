@@ -126,13 +126,13 @@ async function submit() {
       <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <li v-for="l in book.leaves" :key="l.id">
           <NuxtLink v-if="l.chequeId" :to="`/treasury/${l.chequeId}`" class="block rounded-lg border p-3 text-sm" :class="LEAF_STYLE[l.status === 'voided' ? 'voided' : 'issued']">
-            <div class="font-semibold tabular-nums" dir="ltr">{{ l.number }}</div>
+            <div class="rtl:text-right font-semibold tabular-nums" dir="ltr">{{ l.number }}</div>
             <div class="text-xs">{{ l.status === 'voided' ? $t('treasury.books.leafStatus.voided') : $t('treasury.books.leafStatus.issued') }}</div>
             <div v-if="l.chequeAmount" class="mt-1 text-xs tabular-nums">{{ fmt.money(l.chequeAmount) }}</div>
           </NuxtLink>
           <component :is="canManage && active && l.status === 'unused' ? 'button' : 'div'" v-else :type="canManage && active && l.status === 'unused' ? 'button' : undefined"
                      class="block w-full rounded-lg border p-3 text-start text-sm" :class="LEAF_STYLE[l.status]" @click="startVoid(l)">
-            <div class="font-semibold tabular-nums" dir="ltr">{{ l.number }}</div>
+            <div class="rtl:text-right font-semibold tabular-nums" dir="ltr">{{ l.number }}</div>
             <div class="text-xs">{{ $t(`treasury.books.leafStatus.${l.status}`) }}</div>
             <div v-if="l.voidReason" class="mt-1 text-xs">{{ l.voidReason }}</div>
           </component>

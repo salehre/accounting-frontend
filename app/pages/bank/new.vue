@@ -243,7 +243,7 @@ const sign = (n: number) => (n > 0 ? 'text-emerald-700' : 'text-rose-700')
 
       <div class="grid gap-3 sm:grid-cols-3">
         <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">{{ $t('bank.new_.lines') }}</div><div class="mt-1 font-bold tabular-nums">{{ fmt.money(usable.length) }}</div></div>
-        <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">{{ $t('bank.new_.net') }}</div><div class="mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(total) }}</div></div>
+        <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">{{ $t('bank.new_.net') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(total) }}</div></div>
       </div>
 
       <div v-if="previewRows.length" class="overflow-x-auto rounded-lg border border-slate-200">
@@ -258,9 +258,9 @@ const sign = (n: number) => (n > 0 ? 'text-emerald-700' : 'text-rose-700')
           </thead>
           <tbody class="divide-y divide-slate-100">
           <tr v-for="l in previewRows" :key="l.row">
-            <td class="px-3 py-1.5" dir="ltr">{{ fmt.date(l.date) }}</td>
+            <td class="rtl:text-right px-3 py-1.5" dir="ltr">{{ fmt.date(l.date) }}</td>
             <td class="px-3 py-1.5">{{ l.description }}</td>
-            <td class="px-3 py-1.5 text-slate-500" dir="ltr">{{ l.reference }}</td>
+            <td class="rtl:text-right px-3 py-1.5 text-slate-500" dir="ltr">{{ l.reference }}</td>
             <td class="px-3 py-1.5 text-end tabular-nums" :class="sign(l.amount)" dir="ltr">{{ fmt.money(l.amount) }}</td>
           </tr>
           </tbody>

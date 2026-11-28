@@ -185,10 +185,10 @@ const stateClass = { open: 'bg-amber-100 text-amber-800', matched: 'bg-emerald-1
               <tr v-for="l in statement.lines" :key="l.id"
                   :class="[l.matched ? 'bg-emerald-50/50 text-slate-500' : '', lineId === l.id ? 'bg-indigo-100' : '', editable && !l.matched ? 'cursor-pointer hover:bg-indigo-50' : '']"
                   @click="!l.matched && selectLine(l)">
-                <td class="w-24 px-3 py-2 align-top text-xs text-slate-500" dir="ltr">{{ fmt.date(l.date) }}</td>
+                <td class="rtl:text-right w-24 px-3 py-2 align-top text-xs text-slate-500" dir="ltr">{{ fmt.date(l.date) }}</td>
                 <td class="px-3 py-2">
                   <div>{{ l.description }}</div>
-                  <div v-if="l.reference" class="text-xs text-slate-400" dir="ltr">{{ l.reference }}</div>
+                  <div v-if="l.reference" class="rtl:text-right text-xs text-slate-400" dir="ltr">{{ l.reference }}</div>
                 </td>
                 <td class="px-3 py-2 text-end align-top font-medium tabular-nums" :class="l.matched ? '' : sign(l.amount)" dir="ltr">{{ fmt.money(l.amount) }}</td>
                 <td class="w-20 px-3 py-2 text-end align-top">
@@ -219,7 +219,7 @@ const stateClass = { open: 'bg-amber-100 text-amber-800', matched: 'bg-emerald-1
                 <td class="w-8 px-3 py-2 align-top">
                   <input type="checkbox" class="accent-indigo-600" :checked="picked.includes(b.id)" :disabled="!editable || b.state === 'matched'" :aria-label="$t('bank.pick')" @click.stop="togglePick(b)">
                 </td>
-                <td class="w-24 px-3 py-2 align-top text-xs text-slate-500" dir="ltr">{{ fmt.date(b.date) }}</td>
+                <td class="rtl:text-right w-24 px-3 py-2 align-top text-xs text-slate-500" dir="ltr">{{ fmt.date(b.date) }}</td>
                 <td class="px-3 py-2">
                   <div>
                     <NuxtLink :to="`/entries/${b.entryId}`" class="text-indigo-700 hover:underline" @click.stop>{{ $t('bank.entryNo', { n: fmt.money(b.entryNumber) }) }}</NuxtLink>

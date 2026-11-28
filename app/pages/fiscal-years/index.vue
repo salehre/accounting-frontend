@@ -98,8 +98,8 @@ async function doDelete() {
         <tr v-else-if="years.length === 0"><td colspan="6" class="px-4 py-10 text-center text-slate-500">{{ $t('fiscal.empty') }}</td></tr>
         <tr v-for="y in years" :key="y.id">
           <td class="px-4 py-2.5 font-medium">{{ y.title }}</td>
-          <td class="px-4 py-2.5" dir="ltr">{{ fmt.date(y.startDate) }}</td>
-          <td class="px-4 py-2.5" dir="ltr">{{ fmt.date(y.endDate) }}</td>
+          <td class="rtl:text-right px-4 py-2.5" dir="ltr">{{ fmt.date(y.startDate) }}</td>
+          <td class="rtl:text-right px-4 py-2.5" dir="ltr">{{ fmt.date(y.endDate) }}</td>
           <td class="px-4 py-2.5 text-slate-600">
             {{ $t('fiscal.entriesCount', { posted: fmt.money(y.postedEntries), drafts: fmt.money(y.draftEntries) }) }}
           </td>

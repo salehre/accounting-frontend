@@ -99,14 +99,14 @@ const open = (code: string) => navigateTo(`/platform/companies/${code}`)
           <td class="px-4 py-2.5 font-medium">
             <NuxtLink :to="`/platform/companies/${c.code}`" class="hover:underline" @click.stop>{{ c.name }}</NuxtLink>
           </td>
-          <td class="px-4 py-2.5" dir="ltr">{{ c.code }}</td>
+          <td class="rtl:text-right px-4 py-2.5" dir="ltr">{{ c.code }}</td>
           <td class="px-4 py-2.5">{{ c.plan ? c.plan.name : $t('platform.noPlan') }}</td>
           <td class="whitespace-nowrap px-4 py-2.5">
             <PlatformStatus :kind="c.subscription.state" />
             <span class="ms-2 text-xs text-slate-500">{{ c.subscription.endsAt ? day(c.subscription.endsAt) : $t('platform.noEnd') }}</span>
           </td>
           <td class="px-4 py-2.5"><PlatformStatus :kind="c.status" /></td>
-          <td class="px-4 py-2.5" dir="ltr">{{ c.license.active ? `…${c.license.hint}` : '—' }}</td>
+          <td class="rtl:text-right px-4 py-2.5" dir="ltr">{{ c.license.active ? `…${c.license.hint}` : '—' }}</td>
         </tr>
         </tbody>
       </table>

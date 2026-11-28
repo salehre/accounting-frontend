@@ -93,12 +93,12 @@ function detailsText(row: PlatformAuditRow): string {
         <tr v-for="r in rows" :key="r.id" class="border-t border-slate-100 align-top">
           <td class="whitespace-nowrap px-4 py-2.5">{{ dayTime(r.at) }}</td>
           <td class="px-4 py-2.5 font-medium">{{ actionLabel(r.action) }}</td>
-          <td class="px-4 py-2.5" dir="ltr">
+          <td class="rtl:text-right px-4 py-2.5" dir="ltr">
             <NuxtLink v-if="r.company" :to="`/platform/companies/${r.company}`" class="hover:underline">{{ r.company }}</NuxtLink>
             <span v-else>—</span>
           </td>
-          <td class="wrap-break-word px-4 py-2.5 text-xs text-slate-600" dir="ltr">{{ detailsText(r) }}</td>
-          <td class="px-4 py-2.5 text-xs" dir="ltr">{{ r.by }}</td>
+          <td class="rtl:text-right wrap-break-word px-4 py-2.5 text-xs text-slate-600" dir="ltr">{{ detailsText(r) }}</td>
+          <td class="rtl:text-right px-4 py-2.5 text-xs" dir="ltr">{{ r.by }}</td>
         </tr>
         </tbody>
       </table>

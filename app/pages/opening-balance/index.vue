@@ -161,10 +161,10 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
       <AppAlert v-else>{{ $t('opening.badNote', { n: fmt.money(report.errorCount) }) }}</AppAlert>
 
       <div class="grid gap-3 sm:grid-cols-4">
-        <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.entryDate') }}</div><div class="mt-1 font-bold" dir="ltr">{{ fmt.date(report.entryDate) }}</div></div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.entryDate') }}</div><div class="rtl:text-right mt-1 font-bold" dir="ltr">{{ fmt.date(report.entryDate) }}</div></div>
         <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.lines') }}</div><div class="mt-1 font-bold tabular-nums">{{ fmt.money(report.lineCount) }}</div></div>
-        <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalDebit') }}</div><div class="mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.debit) }}</div></div>
-        <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalCredit') }}</div><div class="mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.credit) }}</div></div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalDebit') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.debit) }}</div></div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalCredit') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.credit) }}</div></div>
       </div>
 
       <AppAlert v-if="report.warnings.length" kind="warning">

@@ -90,7 +90,7 @@ onMounted(async () => {
           <td class="px-4 py-2.5 font-medium">
             <NuxtLink :to="`/entries/${r.id}`" class="text-indigo-700 hover:underline" @click.stop>{{ r.number === null ? $t('entries.noNumber') : fmt.money(r.number) }}</NuxtLink>
           </td>
-          <td class="px-4 py-2.5" dir="ltr">{{ fmt.date(r.entryDate) }}</td>
+          <td class="rtl:text-right px-4 py-2.5" dir="ltr">{{ fmt.date(r.entryDate) }}</td>
           <td class="max-w-xs truncate px-4 py-2.5 text-slate-700">
             {{ r.description || '—' }}
             <span v-if="r.sourceType?.startsWith('year_end_')" class="ms-2 rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] text-indigo-700">{{ $t('entries.yearEnd') }}</span>

@@ -144,7 +144,7 @@ const columns = ['opening', 'period', 'closing'] as const
           <tbody>
           <tr v-if="report.rows.length === 0"><td colspan="9" class="px-3 py-10 text-center text-slate-500">{{ $t('reports.empty') }}</td></tr>
           <tr v-for="(r, i) in report.rows" :key="`${r.accountId}-${r.detailId ?? 0}-${i}`" class="border-t border-slate-100 hover:bg-slate-50/60">
-            <td class="whitespace-nowrap px-3 py-2 text-slate-500" dir="ltr">{{ r.code }}</td>
+            <td class="rtl:text-right whitespace-nowrap px-3 py-2 text-slate-500" dir="ltr">{{ r.code }}</td>
             <td class="px-3 py-2">{{ r.name }}</td>
             <td v-if="detailsShown" class="px-3 py-2 text-slate-600">
               <template v-if="r.detailName"><span class="text-slate-400" dir="ltr">{{ r.detailCode }}</span> {{ r.detailName }}</template>

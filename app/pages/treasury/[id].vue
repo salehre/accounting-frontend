@@ -136,7 +136,7 @@ const danger = (a: ChequeAction) => a === 'cancel' || a === 'return' || a === 'b
         <div><div class="text-xs text-slate-500">{{ $t('treasury.cols.amount') }}</div><div class="text-lg font-bold tabular-nums">{{ fmt.money(cheque.amount) }} <span class="text-sm font-normal text-slate-500">{{ $t('common.rial') }}</span></div></div>
         <div><div class="text-xs text-slate-500">{{ $t('treasury.cols.dueDate') }}</div><div dir="auto">{{ fmt.date(cheque.dueDate) }}</div></div>
         <div><div class="text-xs text-slate-500">{{ $t('treasury.form.issueDate') }}</div><div dir="auto">{{ fmt.date(cheque.issueDate) }}</div></div>
-        <div v-if="cheque.sayadId"><div class="text-xs text-slate-500">{{ $t('treasury.form.sayadId') }}</div><div dir="ltr" class="text-start tabular-nums">{{ cheque.sayadId }}</div></div>
+        <div v-if="cheque.sayadId"><div class="text-xs text-slate-500">{{ $t('treasury.form.sayadId') }}</div><div dir="ltr" class="rtl:text-right text-start tabular-nums">{{ cheque.sayadId }}</div></div>
         <div><div class="text-xs text-slate-500">{{ cheque.direction === 'issued' ? $t('treasury.form.payeeAccount') : $t('treasury.form.payerAccount') }}</div>
           <div>{{ cheque.counterpartyAccount }}<span v-if="cheque.counterpartyDetailName" class="text-slate-500"> · {{ cheque.counterpartyDetailName }}</span></div></div>
         <div v-if="cheque.bankAccount"><div class="text-xs text-slate-500">{{ $t('treasury.form.bankAccount') }}</div><div>{{ cheque.bankAccount }}</div></div>
