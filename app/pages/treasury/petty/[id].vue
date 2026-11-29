@@ -231,7 +231,7 @@ async function cancelExpense(x: PettyExpense) {
           { k: 'funded', v: fund.funded, strong: false },
           { k: 'openExpenses', v: fund.openExpenses, strong: false },
           { k: 'ceiling', v: fund.ceiling, strong: false },
-        ]" :key="c.k" class="rounded-xl border border-slate-200 bg-surface p-4">
+        ]" :key="c.k" class="rounded-xl bg-surface p-4">
           <div class="text-xs text-slate-500">{{ $t(`treasury.petty.${c.k}`) }}</div>
           <div class="mt-1 tabular-nums" :class="c.strong ? 'text-xl font-bold text-slate-900' : 'text-lg font-semibold text-slate-800'">{{ fmt.money(c.v) }}</div>
         </div>
@@ -253,7 +253,7 @@ async function cancelExpense(x: PettyExpense) {
           </div>
         </div>
         <p v-if="!expenses.length" class="rounded-xl border border-dashed border-slate-300 bg-surface p-8 text-center text-sm text-slate-500">{{ $t('treasury.petty.noExpenses') }}</p>
-        <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+        <div v-else class="overflow-x-auto rounded-xl bg-surface">
           <table class="w-full min-w-[640px] text-sm">
             <thead class="bg-slate-50 text-xs text-slate-500">
             <tr>
@@ -288,7 +288,7 @@ async function cancelExpense(x: PettyExpense) {
       </section>
 
       <!-- settlements -->
-      <section v-else-if="tab === 'settlements'" class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+      <section v-else-if="tab === 'settlements'" class="overflow-x-auto rounded-xl bg-surface">
         <p v-if="!fund.settlements.length" class="p-8 text-center text-sm text-slate-500">{{ $t('treasury.petty.noSettlements') }}</p>
         <table v-else class="w-full min-w-[560px] text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
@@ -323,7 +323,7 @@ async function cancelExpense(x: PettyExpense) {
       </section>
 
       <!-- movements -->
-      <section v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+      <section v-else class="overflow-x-auto rounded-xl bg-surface">
         <p v-if="!fund.movements.length" class="p-8 text-center text-sm text-slate-500">{{ $t('treasury.petty.noMovements') }}</p>
         <table v-else class="w-full min-w-[520px] text-sm">
           <tbody class="divide-y divide-slate-100">

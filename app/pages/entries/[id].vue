@@ -123,7 +123,7 @@ const reverseOpen = ref(false)
 
       <AppAlert v-if="entry.status === 'draft' && !entry.isBalanced" kind="warning">{{ $t('entries.unbalancedDraft') }}</AppAlert>
 
-      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+      <div class="overflow-x-auto rounded-xl bg-surface">
         <table class="w-full min-w-180 text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
           <tr>

@@ -51,10 +51,10 @@ const skipToContent = () => main.value?.focus()
         id="app-menu"
         ref="drawer"
         :inert="drawerHidden"
-        class="fixed inset-y-0 inset-s-0 z-40 flex w-64 shrink-0 flex-col overflow-hidden border-e border-slate-200 bg-surface lg:sticky lg:top-3 lg:h-[calc(100dvh-1.5rem)] lg:translate-x-0 lg:self-start lg:rounded-2xl lg:border lg:shadow-sm rtl:lg:translate-x-0"
+        class="fixed inset-y-0 inset-s-0 z-40 flex w-72 shrink-0 flex-col overflow-hidden border-e border-slate-200 bg-surface lg:sticky lg:top-3 lg:h-[calc(100dvh-1.5rem)] lg:translate-x-0 lg:self-start lg:rounded-2xl lg:border-0 lg:shadow-sm rtl:lg:translate-x-0"
         :class="[animate ? 'transition-transform' : '', open ? 'translate-x-0' : 'max-lg:-translate-x-full max-lg:rtl:translate-x-full']"
     >
-      <div class="flex h-16 items-center gap-3 border-b border-slate-200 px-5">
+      <div class="flex h-20 items-center gap-3 border-b border-slate-200 px-5">
         <div class="flex size-9 items-center justify-center rounded-lg bg-indigo-600 text-white"><AppIcon name="book" /></div>
         <span class="font-bold text-slate-900">{{ $t('app.name') }}</span>
       </div>
@@ -67,7 +67,7 @@ const skipToContent = () => main.value?.focus()
     </aside>
 
     <div class="flex min-w-0 flex-1 flex-col lg:gap-3">
-      <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-surface/90 px-4 backdrop-blur sm:px-6 lg:top-3 lg:rounded-2xl lg:border lg:shadow-sm">
+      <header class="sticky top-0 z-20 flex h-20 shrink-0 items-center justify-between border-b border-slate-200 bg-surface/90 px-4 backdrop-blur sm:px-6 lg:top-3 lg:rounded-2xl lg:border-0 lg:shadow-sm">
         <button ref="menuButton" type="button" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" :aria-label="$t('common.menu')" aria-controls="app-menu" :aria-expanded="open" @click="openMenu">
           <AppIcon name="menu" />
         </button>

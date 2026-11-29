@@ -155,7 +155,7 @@ const generalError = computed(() => {
 
     <div v-else-if="data" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       <p v-if="data.data.length === 0" class="col-span-full py-10 text-center text-slate-500">{{ $t('platform.plans.empty') }}</p>
-      <section v-for="p in data.data" :key="p.code" class="flex flex-col rounded-xl border border-slate-200 bg-surface p-4">
+      <section v-for="p in data.data" :key="p.code" class="flex flex-col rounded-xl bg-surface p-4">
         <div class="flex items-baseline justify-between gap-3">
           <h2 class="font-semibold text-slate-900">{{ p.name }}</h2>
           <span class="text-xs text-slate-500" dir="ltr">{{ p.code }}</span>

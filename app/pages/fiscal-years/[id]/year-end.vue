@@ -137,15 +137,15 @@ const stateColor = {
       </AppAlert>
 
       <div v-if="data.summary && data.entries.length" class="grid gap-3 sm:grid-cols-3">
-        <div class="rounded-xl border border-slate-200 bg-surface p-4">
+        <div class="rounded-xl bg-surface p-4">
           <div class="text-xs text-slate-500">{{ net >= 0 ? $t('yearEnd.summary.profit') : $t('yearEnd.summary.loss') }}</div>
           <div class="mt-1 text-xl font-bold tabular-nums" :class="net >= 0 ? 'text-emerald-700' : 'text-red-600'" dir="ltr">{{ fmt.money(Math.abs(net)) }}</div>
         </div>
-        <div class="rounded-xl border border-slate-200 bg-surface p-4">
+        <div class="rounded-xl bg-surface p-4">
           <div class="text-xs text-slate-500">{{ $t('yearEnd.summary.temporary') }}</div>
           <div class="mt-1 text-xl font-bold tabular-nums text-slate-900">{{ fmt.money(data.summary.temporaryAccounts) }}</div>
         </div>
-        <div class="rounded-xl border border-slate-200 bg-surface p-4">
+        <div class="rounded-xl bg-surface p-4">
           <div class="text-xs text-slate-500">{{ $t('yearEnd.summary.permanent') }}</div>
           <div class="mt-1 text-xl font-bold tabular-nums text-slate-900">{{ fmt.money(data.summary.permanentAccounts) }}</div>
         </div>
@@ -166,7 +166,7 @@ const stateColor = {
 
       <section v-if="data.existing.length" class="space-y-2">
         <h2 class="text-base font-semibold text-slate-900">{{ $t('yearEnd.existing') }}</h2>
-        <ul class="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-surface text-sm">
+        <ul class="divide-y divide-slate-100 rounded-xl bg-surface text-sm">
           <li v-for="x in data.existing" :key="x.id" class="flex items-center justify-between gap-3 px-4 py-2.5">
             <span class="min-w-0 truncate">{{ x.description ?? `#${x.id}` }}</span>
             <NuxtLink :to="`/entries/${x.id}`" class="shrink-0 text-indigo-700 hover:underline">{{ $t('yearEnd.openEntry') }}</NuxtLink>

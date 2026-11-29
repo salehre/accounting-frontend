@@ -74,7 +74,7 @@ const actions = computed(() => [
 
     <div class="grid gap-4 md:grid-cols-2">
       <!-- subscription -->
-      <section class="rounded-xl border border-slate-200 bg-surface p-5">
+      <section class="rounded-xl bg-surface p-5">
         <div class="flex items-start justify-between gap-3">
           <div>
             <h2 class="text-sm font-semibold text-slate-900">{{ $t('dashboard.subscription') }}</h2>
@@ -112,7 +112,7 @@ const actions = computed(() => [
       </section>
 
       <!-- fiscal year -->
-      <section v-if="canReadEntries" class="rounded-xl border border-slate-200 bg-surface p-5">
+      <section v-if="canReadEntries" class="rounded-xl bg-surface p-5">
         <h2 class="text-sm font-semibold text-slate-900">{{ $t('dashboard.fiscalYear') }}</h2>
         <p v-if="years === null" class="mt-4 text-sm text-slate-500">{{ $t('common.loading') }}</p>
         <template v-else-if="openYears.length === 0">
@@ -137,7 +137,7 @@ const actions = computed(() => [
     </div>
 
     <!-- recent entries -->
-    <section v-if="canReadEntries && recent && recent.length" class="rounded-xl border border-slate-200 bg-surface">
+    <section v-if="canReadEntries && recent && recent.length" class="rounded-xl bg-surface">
       <div class="flex items-center justify-between px-5 py-4">
         <h2 class="text-sm font-semibold text-slate-900">{{ $t('dashboard.recent') }}</h2>
         <NuxtLink to="/entries" class="text-xs text-indigo-700 hover:underline">{{ $t('dashboard.all') }}</NuxtLink>

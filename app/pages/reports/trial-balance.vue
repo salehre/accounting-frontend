@@ -91,7 +91,7 @@ const columns = ['opening', 'period', 'closing'] as const
       <p class="mt-1 text-sm text-slate-600">{{ $t('reports.trialBalance.desc') }}</p>
     </div>
 
-    <form class="space-y-4 rounded-xl border border-slate-200 bg-surface p-4 sm:p-5" novalidate @submit.prevent="run">
+    <form class="space-y-4 rounded-xl bg-surface p-4 sm:p-5" novalidate @submit.prevent="run">
       <div class="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-4 lg:gap-4">
         <AppSelect v-model="yearId" :label="$t('reports.year')" :options="yearOptions" :error="fieldErrs.fiscalYearId" />
         <AppSelect v-model="level" class="lg:order-last" :label="$t('reports.trialBalance.level')" :options="levelOptions" />
@@ -125,7 +125,7 @@ const columns = ['opening', 'period', 'closing'] as const
         <span v-else-if="report.balanced === false" class="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-700">{{ $t('reports.trialBalance.notBalanced') }}</span>
       </div>
 
-      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-surface" :class="running ? 'opacity-60' : ''">
+      <div class="overflow-x-auto rounded-xl bg-surface" :class="running ? 'opacity-60' : ''">
         <table class="w-full min-w-240 text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
           <tr>

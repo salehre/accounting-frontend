@@ -63,7 +63,7 @@ onMounted(async () => {
       <p class="mt-1 text-sm text-slate-600">{{ $t('reports.balanceSheet.desc') }}</p>
     </div>
 
-    <form class="space-y-4 rounded-xl border border-slate-200 bg-surface p-4 sm:p-5" novalidate @submit.prevent="run">
+    <form class="space-y-4 rounded-xl bg-surface p-4 sm:p-5" novalidate @submit.prevent="run">
       <div class="grid gap-4 md:grid-cols-3">
         <AppSelect v-model="ys.yearId.value" :label="$t('reports.year')" :options="ys.options.value" :error="fieldErrs.fiscalYearId" />
         <DateInput v-model="date" :label="$t('reports.balanceSheet.asOf')" :hint="$t('reports.balanceSheet.dateHint')" :error="fieldErrs.date" />
@@ -92,7 +92,7 @@ onMounted(async () => {
         <div class="space-y-4">
           <StatementSection :title="$t('reports.balanceSheet.liabilities')" :section="report.liabilities" :total-label="$t('reports.balanceSheet.totalLiabilities')" />
           <StatementSection :title="$t('reports.balanceSheet.equity')" :section="report.equity" :total-label="$t('reports.balanceSheet.totalEquity')" />
-          <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-surface px-4 py-3 text-sm">
+          <div class="flex items-center justify-between rounded-xl bg-surface px-4 py-3 text-sm">
             <span>{{ $t('reports.balanceSheet.result') }}</span>
             <span class="tabular-nums" dir="ltr">{{ fmt.money(report.currentPeriodResult) }}</span>
           </div>

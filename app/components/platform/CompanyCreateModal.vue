@@ -140,7 +140,7 @@ function finish() {
         {{ $t('platform.create.withAdmin') }}
       </label>
 
-      <div v-if="withAdmin" class="grid gap-4 rounded-xl border border-slate-200 p-4 sm:grid-cols-2">
+      <div v-if="withAdmin" class="grid gap-4 rounded-xl bg-slate-50 p-4 sm:grid-cols-2">
         <AppInput v-model="adminUsername" :label="$t('platform.create.adminUsername')" :error="f('admin.username')" ltr />
         <AppInput v-model="adminFullName" :label="$t('platform.create.adminFullName')" :error="f('admin.fullName')" />
         <div class="sm:col-span-2">

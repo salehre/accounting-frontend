@@ -79,7 +79,7 @@ async function doDelete() {
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else class="grid gap-4 md:grid-cols-2">
-      <section v-for="r in roles" :key="r.id" class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-surface p-5">
+      <section v-for="r in roles" :key="r.id" class="flex flex-col gap-3 rounded-xl bg-surface p-5">
         <div class="flex items-start justify-between gap-3">
           <div>
             <h2 class="font-semibold text-slate-900">{{ roleLabel(r.name) }}</h2>

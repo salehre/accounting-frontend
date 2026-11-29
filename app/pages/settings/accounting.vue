@@ -132,7 +132,7 @@ const unclassified = computed(() => groups.value.filter((g) => !g.category).leng
     <p v-else-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else>
-      <section class="rounded-xl border border-slate-200 bg-surface p-5">
+      <section class="rounded-xl bg-surface p-5">
         <h2 class="text-base font-semibold text-slate-900">{{ $t('acctSettings.technicalTitle') }}</h2>
         <p class="mt-1 text-sm text-slate-600">{{ $t('acctSettings.technicalHint') }}</p>
         <ErrorToast v-if="formError" :message="formError" />
@@ -149,7 +149,7 @@ const unclassified = computed(() => groups.value.filter((g) => !g.category).leng
         </div>
       </section>
 
-      <section class="rounded-xl border border-slate-200 bg-surface">
+      <section class="rounded-xl bg-surface">
         <div class="p-5 pb-3">
           <h2 class="text-base font-semibold text-slate-900">{{ $t('acctSettings.categoriesTitle') }}</h2>
           <p class="mt-1 text-sm text-slate-600">{{ $t('acctSettings.categoriesHint') }}</p>

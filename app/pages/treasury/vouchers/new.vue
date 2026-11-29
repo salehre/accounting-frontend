@@ -111,7 +111,7 @@ async function submit() {
     <ErrorToast v-if="formError" :message="formError" />
 
     <form class="space-y-6" @submit.prevent="submit">
-      <section class="grid gap-4 rounded-xl border border-slate-200 bg-surface p-5 sm:grid-cols-2">
+      <section class="grid gap-4 rounded-xl bg-surface p-5 sm:grid-cols-2">
         <AppSelect v-model="kindModel" :label="$t('treasury.vouchers.form.kind')" :options="kindOptions" />
         <DateInput v-model="date" :label="$t('treasury.vouchers.form.date')" :error="errs.date" :hint="$t('treasury.form.entryDateHint')" />
         <div>
@@ -129,7 +129,7 @@ async function submit() {
         <div class="sm:col-span-2"><AppInput v-model="description" :label="$t('treasury.form.description')" /></div>
       </section>
 
-      <section class="space-y-3 rounded-xl border border-slate-200 bg-surface p-5">
+      <section class="space-y-3 rounded-xl bg-surface p-5">
         <h2 class="text-base font-semibold text-slate-900">{{ $t('treasury.vouchers.form.ways') }}</h2>
         <p v-if="errs.lines" class="text-sm text-red-600">{{ errs.lines }}</p>
         <p v-if="moneyIds.length === 0 && session.can('treasury.manage')" class="text-xs text-slate-500">

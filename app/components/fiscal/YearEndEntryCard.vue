@@ -7,7 +7,7 @@ const open = ref(false)
 </script>
 
 <template>
-  <section class="rounded-xl border border-slate-200 bg-surface">
+  <section class="rounded-xl bg-surface">
     <header class="flex flex-wrap items-start justify-between gap-3 p-4">
       <div class="flex min-w-0 gap-3">
         <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-sm font-semibold text-indigo-700">{{ fmt.money(index) }}</span>
@@ -32,25 +32,25 @@ const open = ref(false)
       <table class="w-full min-w-140 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>
-          <th class="px-4 py-2 text-start font-medium">{{ $t('yearEnd.account') }}</th>
-          <th class="px-4 py-2 text-start font-medium">{{ $t('yearEnd.detail') }}</th>
-          <th class="px-4 py-2 text-end font-medium">{{ $t('yearEnd.debit') }}</th>
-          <th class="px-4 py-2 text-end font-medium">{{ $t('yearEnd.credit') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('yearEnd.account') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('yearEnd.detail') }}</th>
+          <th class="px-4 py-3 text-end font-medium">{{ $t('yearEnd.debit') }}</th>
+          <th class="px-4 py-3 text-end font-medium">{{ $t('yearEnd.credit') }}</th>
         </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
         <tr v-for="(l, i) in entry.lines" :key="i">
-          <td class="px-4 py-2"><span class="text-slate-500" dir="ltr">{{ l.accountCode }}</span> {{ l.accountName }}</td>
-          <td class="px-4 py-2 text-slate-600">{{ l.detailName ?? '—' }}</td>
-          <td class="px-4 py-2 text-end tabular-nums" dir="ltr">{{ l.debit ? fmt.money(l.debit) : '' }}</td>
-          <td class="px-4 py-2 text-end tabular-nums" dir="ltr">{{ l.credit ? fmt.money(l.credit) : '' }}</td>
+          <td class="px-4 py-3.5"><span class="text-slate-500" dir="ltr">{{ l.accountCode }}</span> {{ l.accountName }}</td>
+          <td class="px-4 py-3.5 text-slate-600">{{ l.detailName ?? '—' }}</td>
+          <td class="px-4 py-3.5 text-end tabular-nums" dir="ltr">{{ l.debit ? fmt.money(l.debit) : '' }}</td>
+          <td class="px-4 py-3.5 text-end tabular-nums" dir="ltr">{{ l.credit ? fmt.money(l.credit) : '' }}</td>
         </tr>
         </tbody>
         <tfoot class="bg-slate-50 font-semibold">
         <tr>
-          <td class="px-4 py-2" colspan="2">{{ $t('yearEnd.totals') }}</td>
-          <td class="px-4 py-2 text-end tabular-nums" dir="ltr">{{ fmt.money(entry.totalDebit) }}</td>
-          <td class="px-4 py-2 text-end tabular-nums" dir="ltr">{{ fmt.money(entry.totalCredit) }}</td>
+          <td class="px-4 py-3.5" colspan="2">{{ $t('yearEnd.totals') }}</td>
+          <td class="px-4 py-3.5 text-end tabular-nums" dir="ltr">{{ fmt.money(entry.totalDebit) }}</td>
+          <td class="px-4 py-3.5 text-end tabular-nums" dir="ltr">{{ fmt.money(entry.totalCredit) }}</td>
         </tr>
         </tfoot>
       </table>

@@ -118,7 +118,7 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
 
     <ErrorToast v-if="loadError" :message="loadError" />
 
-    <section class="rounded-xl border border-slate-200 bg-surface p-5">
+    <section class="rounded-xl bg-surface p-5">
       <h2 class="text-base font-semibold text-slate-900">{{ $t('opening.step1') }}</h2>
       <p class="mt-1 text-sm text-slate-600">{{ $t('opening.columnsHint') }}</p>
       <div class="mt-3 overflow-x-auto">
@@ -134,7 +134,7 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
       <div class="mt-4"><AppButton variant="secondary" :loading="downloading" @click="template"><AppIcon name="download" />{{ $t('opening.template') }}</AppButton></div>
     </section>
 
-    <section class="rounded-xl border border-slate-200 bg-surface p-5">
+    <section class="rounded-xl bg-surface p-5">
       <h2 class="text-base font-semibold text-slate-900">{{ $t('opening.step2') }}</h2>
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         <AppSelect v-model="yearId" :label="$t('opening.year')" :options="yearOptions" :hint="$t('opening.yearHint')" />
@@ -161,10 +161,10 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
       <AppAlert v-if="!report.canImport">{{ $t('opening.badNote', { n: fmt.money(report.errorCount) }) }}</AppAlert>
 
       <div class="grid gap-3 sm:grid-cols-4">
-        <div class="rounded-xl border border-slate-200 bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.entryDate') }}</div><div class="rtl:text-right mt-1 font-bold" dir="ltr">{{ fmt.date(report.entryDate) }}</div></div>
-        <div class="rounded-xl border border-slate-200 bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.lines') }}</div><div class="mt-1 font-bold tabular-nums">{{ fmt.money(report.lineCount) }}</div></div>
-        <div class="rounded-xl border border-slate-200 bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalDebit') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.debit) }}</div></div>
-        <div class="rounded-xl border border-slate-200 bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalCredit') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.credit) }}</div></div>
+        <div class="rounded-xl bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.entryDate') }}</div><div class="rtl:text-right mt-1 font-bold" dir="ltr">{{ fmt.date(report.entryDate) }}</div></div>
+        <div class="rounded-xl bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.lines') }}</div><div class="mt-1 font-bold tabular-nums">{{ fmt.money(report.lineCount) }}</div></div>
+        <div class="rounded-xl bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalDebit') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.debit) }}</div></div>
+        <div class="rounded-xl bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalCredit') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.credit) }}</div></div>
       </div>
 
       <AppAlert v-if="report.warnings.length" kind="warning">
@@ -184,13 +184,13 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
         <p v-if="hiddenErrors > 0" class="border-t border-slate-100 px-4 py-2 text-xs text-slate-500">{{ $t('opening.moreErrors', { n: fmt.money(hiddenErrors) }) }}</p>
       </div>
 
-      <div v-if="report.preview.length" class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+      <div v-if="report.preview.length" class="overflow-x-auto rounded-xl bg-surface">
         <table class="w-full min-w-160 text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
           <tr>
-            <th class="px-4 py-2.5 text-start font-medium">{{ $t('opening.cols.row') }}</th>
-            <th class="px-4 py-2.5 text-start font-medium">{{ $t('opening.cols.account') }}</th>
-            <th class="px-4 py-2.5 text-start font-medium">{{ $t('opening.cols.detail') }}</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('opening.cols.row') }}</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('opening.cols.account') }}</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('opening.cols.detail') }}</th>
             <th class="px-4 py-2.5 text-end font-medium">{{ $t('opening.cols.debit') }}</th>
             <th class="px-4 py-2.5 text-end font-medium">{{ $t('opening.cols.credit') }}</th>
           </tr>

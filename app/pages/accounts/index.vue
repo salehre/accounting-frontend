@@ -152,7 +152,7 @@ async function doDelete() {
       <div class="relative min-w-56 flex-1 sm:max-w-sm">
         <span class="pointer-events-none absolute inset-y-0 inset-s-3 flex items-center text-slate-400"><AppIcon name="search" /></span>
         <input v-model="search" type="search" :placeholder="$t('accounts.searchPlaceholder')" :aria-label="$t('accounts.searchPlaceholder')"
-               class="block w-full rounded-lg border border-slate-300 bg-surface py-2.5 ps-10 pe-3 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40">
+               class="block h-10.5 w-full rounded-lg border border-slate-300 bg-surface ps-10 pe-3 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40">
       </div>
       <label class="flex items-center gap-2 text-sm text-slate-700">
         <input v-model="showInactive" type="checkbox" class="size-4 rounded border-slate-300">{{ $t('accounts.showInactive') }}
@@ -166,7 +166,7 @@ async function doDelete() {
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
 
-    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+    <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-160 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>
@@ -183,7 +183,7 @@ async function doDelete() {
           <td colspan="5" class="px-4 py-10 text-center text-slate-500">{{ query ? $t('accounts.noMatch') : $t('accounts.empty') }}</td>
         </tr>
         <tr v-for="a in rows" :key="a.id" :class="a.isActive ? '' : 'bg-slate-50 text-slate-400'">
-          <td class="px-4 py-2.5">
+          <td class="px-4 py-3.5">
             <div class="flex items-center gap-1" :style="{ paddingInlineStart: `${(a.level - 1) * 1.5}rem` }">
               <button v-if="a.hasChildren && !visibleIds" class="rounded p-0.5 text-slate-500 hover:bg-slate-100"
                       :aria-label="expanded.has(a.id) ? $t('accounts.collapse') : $t('accounts.expand')" @click="toggle(a)">
@@ -194,13 +194,13 @@ async function doDelete() {
               <span v-if="!a.isActive" class="ms-2 rounded bg-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600">{{ $t('accounts.inactive') }}</span>
             </div>
           </td>
-          <td class="rtl:text-right px-4 py-2.5 font-mono" dir="ltr">{{ a.code }}</td>
-          <td class="px-4 py-2.5">{{ $t(`accounts.nature.${a.nature}`) }}</td>
-          <td class="px-4 py-2.5">
+          <td class="rtl:text-right px-4 py-3.5 font-mono" dir="ltr">{{ a.code }}</td>
+          <td class="px-4 py-3.5">{{ $t(`accounts.nature.${a.nature}`) }}</td>
+          <td class="px-4 py-3.5">
             <span class="text-xs">{{ $t(`accounts.level.${a.level}`) }}</span>
             <span v-if="a.requiresDetail" class="ms-2 rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] text-indigo-700">{{ $t('accounts.detailTag') }}</span>
           </td>
-          <td class="px-4 py-2.5">
+          <td class="px-4 py-3.5">
             <div v-if="canManage" class="flex justify-end gap-1 text-slate-500">
               <button v-if="a.level < 3 && a.isActive" class="rounded p-1.5 hover:bg-slate-100 hover:text-indigo-700" :title="$t('accounts.addChild')" @click="addChild(a)"><AppIcon name="plus" /></button>
               <button class="rounded p-1.5 hover:bg-slate-100 hover:text-indigo-700" :title="$t('common.edit')" @click="edit(a)"><AppIcon name="edit" /></button>

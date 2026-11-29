@@ -121,7 +121,7 @@ async function save() {
         <h3 class="mb-2 text-sm font-medium text-slate-700">{{ $t('roles.permissions') }}</h3>
         <p v-if="errs.permissions" class="mb-2 text-xs text-red-600">{{ errs.permissions }}</p>
         <div class="space-y-3">
-          <fieldset v-for="g in groups" :key="g.key" class="rounded-xl border border-slate-200">
+          <fieldset v-for="g in groups" :key="g.key" class="overflow-hidden rounded-xl bg-slate-50/40">
             <div class="flex items-center justify-between bg-slate-50 px-4 py-2">
               <legend class="float-start text-sm font-semibold text-slate-800">{{ groupLabel(g.key) }}</legend>
               <button type="button" class="text-xs font-medium text-indigo-700 hover:underline" @click="toggleGroup(g.list, !groupAll(g.list))">

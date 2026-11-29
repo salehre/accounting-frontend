@@ -87,7 +87,7 @@ const cards = computed(() => (['received', 'issued'] as const).map((d) => ({ key
 
     <!-- what is waiting -->
     <div class="grid gap-4 md:grid-cols-2">
-      <section v-for="c in cards" :key="c.key" class="rounded-xl border border-slate-200 bg-surface p-4">
+      <section v-for="c in cards" :key="c.key" class="rounded-xl bg-surface p-4">
         <h2 class="text-sm font-semibold text-slate-900">{{ $t(`treasury.direction.${c.key}`) }}</h2>
         <p v-if="!c.s" class="mt-3 text-sm text-slate-500">{{ $t('common.loading') }}</p>
         <div v-else class="mt-3 grid grid-cols-3 gap-3 text-center">
@@ -128,15 +128,15 @@ const cards = computed(() => (['received', 'issued'] as const).map((d) => ({ key
       <p class="mt-1 text-sm text-slate-500">{{ $t('treasury.emptyHint') }}</p>
     </div>
 
-    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+    <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-205 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>
-          <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.cols.number') }}</th>
-          <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.cols.party') }}</th>
-          <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.cols.dueDate') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.cols.number') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.cols.party') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.cols.dueDate') }}</th>
           <th class="px-4 py-2.5 text-end font-medium">{{ $t('treasury.cols.amount') }}</th>
-          <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.cols.status') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.cols.status') }}</th>
         </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
@@ -147,7 +147,7 @@ const cards = computed(() => (['received', 'issued'] as const).map((d) => ({ key
           </td>
           <td class="px-4 py-2.5">{{ r.counterpartyDetailName ?? r.counterpartyAccount }}</td>
           <td class="px-4 py-2.5 text-slate-600"><span dir="ltr">{{ fmt.date(r.dueDate) }}</span></td>
-          <td class="px-4 py-2.5 text-end tabular-nums">{{ fmt.money(r.amount) }}</td>
+          <td class="px-4 py-3.5 text-end tabular-nums">{{ fmt.money(r.amount) }}</td>
           <td class="px-4 py-2.5"><ChequeStatus :status="r.status" :overdue="r.overdue" /></td>
         </tr>
         </tbody>

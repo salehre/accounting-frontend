@@ -119,7 +119,7 @@ async function save() {
 
     <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <NuxtLink v-for="f in funds" :key="f.id" :to="`/treasury/petty/${f.id}`"
-                class="block space-y-3 rounded-xl border border-slate-200 bg-surface p-5 shadow-sm hover:border-indigo-300">
+                class="block space-y-3 rounded-xl bg-surface p-5 shadow-sm hover:border-indigo-300">
         <div class="flex items-start justify-between gap-2">
           <div>
             <div class="font-semibold text-slate-900">{{ f.name }}</div>

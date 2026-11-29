@@ -102,7 +102,7 @@ async function cancel() {
         <NuxtLink v-if="voucher.reversalEntryId && session.can('entries.read')" :to="`/entries/${voucher.reversalEntryId}`" class="underline">{{ $t('treasury.entryNo', { n: fmt.money(voucher.reversalNumber) }) }}</NuxtLink>
       </AppAlert>
 
-      <section class="grid gap-x-8 gap-y-3 rounded-xl border border-slate-200 bg-surface p-5 text-sm sm:grid-cols-2">
+      <section class="grid gap-x-8 gap-y-3 rounded-xl bg-surface p-5 text-sm sm:grid-cols-2">
         <div><div class="text-xs text-slate-500">{{ $t('treasury.cols.amount') }}</div>
           <div class="text-lg font-bold tabular-nums" :class="voucher.status === 'cancelled' ? 'text-slate-400 line-through' : ''">{{ fmt.money(voucher.amount) }} <span class="text-sm font-normal text-slate-500">{{ $t('common.rial') }}</span></div></div>
         <div><div class="text-xs text-slate-500">{{ $t('treasury.vouchers.cols.date') }}</div><div dir="auto">{{ fmt.date(voucher.date) }}</div></div>
@@ -116,13 +116,13 @@ async function cancel() {
         <div v-if="voucher.description" class="sm:col-span-2"><div class="text-xs text-slate-500">{{ $t('treasury.form.description') }}</div><div>{{ voucher.description }}</div></div>
       </section>
 
-      <section class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+      <section class="overflow-x-auto rounded-xl bg-surface">
         <table class="w-full min-w-130 text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
           <tr>
-            <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.vouchers.form.method') }}</th>
-            <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.vouchers.form.account') }}</th>
-            <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.vouchers.form.reference') }}</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.vouchers.form.method') }}</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.vouchers.form.account') }}</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.vouchers.form.reference') }}</th>
             <th class="px-4 py-2.5 text-end font-medium">{{ $t('treasury.vouchers.form.amount') }}</th>
           </tr>
           </thead>
@@ -131,7 +131,7 @@ async function cancel() {
             <td class="px-4 py-2.5">{{ $t(`treasury.vouchers.method.${l.method}`) }}</td>
             <td class="px-4 py-2.5"><span class="text-slate-500" dir="ltr">{{ l.accountCode }}</span> {{ l.accountName }}<span v-if="l.detailName" class="text-slate-500"> · {{ l.detailName }}</span></td>
             <td class="rtl:text-right px-4 py-2.5 text-slate-600" dir="ltr">{{ l.reference }}</td>
-            <td class="px-4 py-2.5 text-end tabular-nums">{{ fmt.money(l.amount) }}</td>
+            <td class="px-4 py-3.5 text-end tabular-nums">{{ fmt.money(l.amount) }}</td>
           </tr>
           </tbody>
         </table>

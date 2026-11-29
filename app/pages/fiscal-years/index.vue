@@ -81,7 +81,7 @@ async function doDelete() {
     </div>
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
 
-    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+    <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-170 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>

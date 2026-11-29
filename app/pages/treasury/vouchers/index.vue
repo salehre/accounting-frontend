@@ -96,15 +96,15 @@ onBeforeUnmount(() => clearTimeout(timer))
     </div>
 
     <template v-else>
-      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+      <div class="overflow-x-auto rounded-xl bg-surface">
         <table class="w-full min-w-190 text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
           <tr>
-            <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.vouchers.cols.number') }}</th>
-            <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.vouchers.cols.date') }}</th>
-            <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.cols.party') }}</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.vouchers.cols.number') }}</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.vouchers.cols.date') }}</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.cols.party') }}</th>
             <th class="px-4 py-2.5 text-end font-medium">{{ $t('treasury.cols.amount') }}</th>
-            <th class="px-4 py-2.5 text-start font-medium">{{ $t('treasury.cols.status') }}</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('treasury.cols.status') }}</th>
           </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">

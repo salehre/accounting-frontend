@@ -113,7 +113,7 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
       <p class="mt-1 text-sm text-slate-600">{{ $t('reports.journal.desc') }}</p>
     </div>
 
-    <form class="space-y-4 rounded-xl border border-slate-200 bg-surface p-4 sm:p-5" novalidate @submit.prevent="run">
+    <form class="space-y-4 rounded-xl bg-surface p-4 sm:p-5" novalidate @submit.prevent="run">
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <div class="lg:col-span-3"><AppSelect v-model="ys.yearId.value" :label="$t('reports.year')" :options="ys.options.value" :error="fieldErrs.fiscalYearId" /></div>
         <DateInput v-model="from" :label="$t('reports.from')" :hint="$t('reports.emptyMeansYear')" :error="fieldErrs.from" />
@@ -139,10 +139,10 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
         </span>
       </div>
 
-      <p v-if="items.length === 0" class="rounded-xl border border-slate-200 bg-surface px-3 py-10 text-center text-sm text-slate-500">{{ $t('reports.empty') }}</p>
+      <p v-if="items.length === 0" class="rounded-xl bg-surface px-3 py-10 text-center text-sm text-slate-500">{{ $t('reports.empty') }}</p>
 
       <div class="space-y-3" :class="running ? 'opacity-60' : ''">
-        <article v-for="e in items" :key="e.id" class="overflow-hidden rounded-xl border border-slate-200 bg-surface">
+        <article v-for="e in items" :key="e.id" class="overflow-hidden rounded-xl bg-surface">
           <header class="flex flex-wrap items-center gap-x-4 gap-y-1 bg-slate-50 px-4 py-2.5 text-sm">
             <NuxtLink :to="`/entries/${e.id}`" class="font-semibold text-indigo-700 hover:underline">{{ $t('reports.journal.entryNo', { n: fmt.money(e.number) }) }}</NuxtLink>
             <span class="text-slate-600" dir="ltr">{{ fmt.date(e.date) }}</span>

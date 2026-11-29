@@ -117,7 +117,7 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
       <p class="mt-1 text-sm text-slate-600">{{ $t('reports.ledger.desc') }}</p>
     </div>
 
-    <form class="space-y-4 rounded-xl border border-slate-200 bg-surface p-4 sm:p-5" novalidate @submit.prevent="run">
+    <form class="space-y-4 rounded-xl bg-surface p-4 sm:p-5" novalidate @submit.prevent="run">
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <AppSelect v-model="ys.yearId.value" :label="$t('reports.year')" :options="ys.options.value" :error="fieldErrs.fiscalYearId" />
         <div class="md:col-span-2">
@@ -143,7 +143,7 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
     <ErrorToast v-if="error" :message="error" />
 
     <template v-if="report">
-      <div class="grid gap-3 rounded-xl border border-slate-200 bg-surface p-4 text-sm sm:grid-cols-4">
+      <div class="grid gap-3 rounded-xl bg-surface p-4 text-sm sm:grid-cols-4">
         <div class="flex flex-wrap items-center justify-between gap-3 sm:col-span-4 text-slate-600">
           <span>
           <b class="text-slate-900">{{ report.account.name }}</b> <span dir="ltr" class="text-slate-400">{{ report.account.code }}</span>
@@ -156,7 +156,7 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
         <div><div class="text-xs text-slate-500">{{ $t('reports.ledger.closing') }}</div><b dir="ltr">{{ bal(report.totals.closingBalance) }}</b> <span class="text-xs text-slate-500">{{ side(report.totals.closingBalance) }}</span></div>
       </div>
 
-      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-surface" :class="running ? 'opacity-60' : ''">
+      <div class="overflow-x-auto rounded-xl bg-surface" :class="running ? 'opacity-60' : ''">
         <table class="w-full min-w-225 text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
           <tr>

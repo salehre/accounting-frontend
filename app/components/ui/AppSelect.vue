@@ -186,7 +186,7 @@ const panelStyle = computed(() => ({
             :id="`${id}-list`"
             role="listbox"
             :aria-label="label ?? ariaLabel"
-            class="fixed z-60 overflow-auto rounded-xl border border-slate-200 bg-surface p-1 shadow-lg ring-1 ring-black/5"
+            class="fixed z-60 overflow-auto rounded-xl bg-surface p-1 shadow-lg ring-1 ring-black/5"
             :class="placeAbove ? 'origin-bottom' : 'origin-top'"
             :style="panelStyle"
         >

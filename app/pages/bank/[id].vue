@@ -177,7 +177,7 @@ const stateClass = { open: 'bg-amber-100 text-amber-800', matched: 'bg-emerald-1
 
       <div class="grid gap-5 lg:grid-cols-2">
         <!-- the bank -->
-        <section class="overflow-hidden rounded-xl border border-slate-200 bg-surface">
+        <section class="overflow-hidden rounded-xl bg-surface">
           <h2 class="border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800">{{ $t('bank.bankSide') }}</h2>
           <div class="max-h-[60vh] overflow-auto">
             <table class="w-full min-w-105 text-sm">
@@ -204,7 +204,7 @@ const stateClass = { open: 'bg-amber-100 text-amber-800', matched: 'bg-emerald-1
         </section>
 
         <!-- our books -->
-        <section class="overflow-hidden rounded-xl border border-slate-200 bg-surface">
+        <section class="overflow-hidden rounded-xl bg-surface">
           <div class="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
             <h2 class="text-sm font-semibold text-slate-800">{{ $t('bank.bookSide') }}</h2>
             <label class="inline-flex items-center gap-2 text-xs text-slate-600"><input v-model="showAll" type="checkbox" class="accent-indigo-600">{{ $t('bank.showAll') }}</label>

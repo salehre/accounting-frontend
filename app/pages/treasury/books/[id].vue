@@ -115,7 +115,7 @@ async function submit() {
       <section class="grid gap-3 sm:grid-cols-4">
         <div v-for="c in [
           { k: 'unused', v: book.unused }, { k: 'issued', v: book.issued }, { k: 'voided', v: book.voided }, { k: 'leafCount', v: book.leafCount },
-        ]" :key="c.k" class="rounded-xl border border-slate-200 bg-surface p-4">
+        ]" :key="c.k" class="rounded-xl bg-surface p-4">
           <div class="text-xs text-slate-500">{{ $t(`treasury.books.${c.k}`) }}</div>
           <div class="mt-1 text-xl font-bold tabular-nums text-slate-900">{{ fmt.money(c.v) }}</div>
         </div>

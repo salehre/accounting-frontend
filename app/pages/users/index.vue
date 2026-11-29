@@ -107,7 +107,7 @@ function lastLogin(v: string | null): string {
       </div>
     </div>
 
-    <div class="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-surface p-4">
+    <div class="flex flex-wrap items-end gap-3 rounded-xl bg-surface p-4">
       <div class="min-w-56 flex-1"><AppInput v-model="search" :label="$t('users.search')" /></div>
       <div class="w-48"><AppSelect v-model="status" :label="$t('users.status')" :options="statusOptions" /></div>
     </div>
@@ -115,15 +115,15 @@ function lastLogin(v: string | null): string {
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
-    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
+    <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-205 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>
-          <th class="px-4 py-2.5 text-start font-medium">{{ $t('users.fullName') }}</th>
-          <th class="px-4 py-2.5 text-start font-medium">{{ $t('users.username') }}</th>
-          <th class="px-4 py-2.5 text-start font-medium">{{ $t('users.role') }}</th>
-          <th class="px-4 py-2.5 text-start font-medium">{{ $t('users.status') }}</th>
-          <th class="px-4 py-2.5 text-start font-medium">{{ $t('users.lastLogin') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('users.fullName') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('users.username') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('users.role') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('users.status') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('users.lastLogin') }}</th>
           <th v-if="canManage" class="px-4 py-2.5" />
         </tr>
         </thead>

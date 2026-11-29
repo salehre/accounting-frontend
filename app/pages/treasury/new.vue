@@ -137,7 +137,7 @@ async function submit() {
     <ErrorToast v-if="lookups.error.value" :message="lookups.error.value" />
     <ErrorToast v-if="formError" :message="formError" />
 
-    <form class="space-y-5 rounded-xl border border-slate-200 bg-surface p-5" @submit.prevent="submit">
+    <form class="space-y-5 rounded-xl bg-surface p-5" @submit.prevent="submit">
       <div class="grid gap-4 sm:grid-cols-2">
         <AppSelect v-model="dir" :label="$t('treasury.form.direction')" :options="directionOptions" />
         <template v-if="issued && books.length">
