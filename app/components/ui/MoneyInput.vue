@@ -20,6 +20,6 @@ function onInput(e: Event) {
 
 <template>
   <input :value="text" type="text" inputmode="numeric" dir="ltr" autocomplete="off" :aria-label="ariaLabel" :disabled="disabled"
-         class="block w-full rounded-lg border bg-white px-3 py-2 text-end text-sm tabular-nums outline-none transition focus:ring-2 focus:ring-indigo-500/40"
+         class="block w-full rounded-lg border bg-surface px-3 py-2 text-end text-sm tabular-nums outline-none transition focus:ring-2 focus:ring-indigo-500/40"
          :class="invalid ? 'border-red-400' : 'border-slate-300 focus:border-indigo-500'" @input="onInput">
 </template>

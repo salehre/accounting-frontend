@@ -71,7 +71,7 @@ function commit() {
 }
 const openFromKey = () => input.value?.click()
 
-const box = 'block w-full rounded-lg border bg-white py-2.5 ps-10 pe-9 text-sm shadow-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500'
+const box = 'block w-full rounded-lg border bg-surface py-2.5 ps-10 pe-9 text-sm shadow-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500'
 </script>
 
 <template>
@@ -89,7 +89,7 @@ const box = 'block w-full rounded-lg border bg-white py-2.5 ps-10 pe-9 text-sm s
         <AppIcon name="x" />
       </button>
 
-      <Picker v-if="!disabled" :model-value="model" type="date" :locale="jalali ? 'fa' : 'en'" auto-submit :show-now-btn="true" color="#4f46e5"
+      <Picker v-if="!disabled" :model-value="model" type="date" :locale="jalali ? 'fa' : 'en'" auto-submit :show-now-btn="true" color="#105e83"
               format="YYYY-MM-DD" :display-format="jalali ? 'jYYYY/jMM/jDD' : 'YYYY-MM-DD'" :min="min" :max="max"
               :custom-input="`#${id}`" append-to="body" :show="open" @open="open = true" @close="open = false" @update:model-value="model = ($event as string) || ''" />
     </div>

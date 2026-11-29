@@ -43,7 +43,7 @@ async function submit() {
       <div>
         <label for="ye-reason" class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('yearEnd.reason') }}</label>
         <textarea id="ye-reason" v-model="reason" rows="3" maxlength="500"
-                  class="block w-full rounded-lg border bg-white px-3 py-2.5 text-sm shadow-sm outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  class="block w-full rounded-lg border bg-surface px-3 py-2.5 text-sm shadow-sm outline-none focus:ring-2 focus:ring-indigo-500/40"
                   :class="reasonError ? 'border-red-400' : 'border-slate-300 focus:border-indigo-500'" />
         <p class="mt-1 text-xs" :class="reasonError ? 'text-red-600' : 'text-slate-500'">{{ reasonError ?? $t('yearEnd.reasonHint') }}</p>
       </div>

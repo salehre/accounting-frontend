@@ -111,7 +111,7 @@ async function submit() {
     <ErrorToast v-if="formError" :message="formError" />
 
     <form class="space-y-6" @submit.prevent="submit">
-      <section class="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-2">
+      <section class="grid gap-4 rounded-xl border border-slate-200 bg-surface p-5 sm:grid-cols-2">
         <AppSelect v-model="kindModel" :label="$t('treasury.vouchers.form.kind')" :options="kindOptions" />
         <DateInput v-model="date" :label="$t('treasury.vouchers.form.date')" :error="errs.date" :hint="$t('treasury.form.entryDateHint')" />
         <div>
@@ -129,7 +129,7 @@ async function submit() {
         <div class="sm:col-span-2"><AppInput v-model="description" :label="$t('treasury.form.description')" /></div>
       </section>
 
-      <section class="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
+      <section class="space-y-3 rounded-xl border border-slate-200 bg-surface p-5">
         <h2 class="text-base font-semibold text-slate-900">{{ $t('treasury.vouchers.form.ways') }}</h2>
         <p v-if="errs.lines" class="text-sm text-red-600">{{ errs.lines }}</p>
         <p v-if="moneyIds.length === 0 && session.can('treasury.manage')" class="text-xs text-slate-500">
@@ -150,10 +150,10 @@ async function submit() {
           </div>
           <div class="md:col-span-2">
             <input v-model="r.reference" dir="ltr" :aria-label="$t('treasury.vouchers.form.reference')" :placeholder="$t('treasury.vouchers.form.reference')"
-                   class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40">
+                   class="block w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40">
           </div>
           <div class="flex items-center justify-end md:col-span-1">
-            <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-white hover:text-red-600 disabled:opacity-30" :disabled="rows.length === 1"
+            <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-surface hover:text-red-600 disabled:opacity-30" :disabled="rows.length === 1"
                     :aria-label="$t('treasury.vouchers.form.removeRow')" @click="removeRow(r.key)"><AppIcon name="trash" /></button>
           </div>
         </div>
@@ -165,7 +165,7 @@ async function submit() {
       </section>
 
       <div class="flex justify-end gap-3">
-        <NuxtLink to="/treasury/vouchers" class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ $t('common.cancel') }}</NuxtLink>
+        <NuxtLink to="/treasury/vouchers" class="inline-flex items-center rounded-lg border border-slate-300 bg-surface px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ $t('common.cancel') }}</NuxtLink>
         <AppButton type="submit" :loading="saving" :disabled="!canSubmit">{{ $t('treasury.vouchers.form.submit') }}</AppButton>
       </div>
     </form>

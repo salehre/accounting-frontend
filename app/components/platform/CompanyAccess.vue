@@ -107,7 +107,7 @@ const day = (v: string) => fmt.date(v.slice(0, 10))
 </script>
 
 <template>
-  <section class="rounded-xl border border-slate-200 bg-white">
+  <section class="rounded-xl border border-slate-200 bg-surface">
     <div class="border-b border-slate-100 px-4 py-3">
       <h2 class="text-sm font-semibold text-slate-900">{{ $t('platform.access.title') }}</h2>
       <p class="mt-0.5 text-xs text-slate-500">{{ $t('platform.access.note') }}</p>

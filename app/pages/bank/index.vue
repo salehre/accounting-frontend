@@ -35,7 +35,7 @@ onMounted(load)
         <p class="mt-1 text-sm text-slate-600">{{ $t('bank.subtitle') }}</p>
       </div>
       <NuxtLink v-if="canManage" to="/bank/new"
-                class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-700">
+                class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-primary-hover">
         <AppIcon name="plus" />{{ $t('bank.new') }}
       </NuxtLink>
     </div>
@@ -44,12 +44,12 @@ onMounted(load)
 
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
-    <div v-else-if="!rows.length" class="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+    <div v-else-if="!rows.length" class="rounded-xl border border-dashed border-slate-300 bg-surface px-6 py-12 text-center">
       <p class="font-medium text-slate-700">{{ $t('bank.empty') }}</p>
       <p class="mt-1 text-sm text-slate-500">{{ $t('bank.emptyHint') }}</p>
     </div>
 
-    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
       <table class="w-full min-w-180 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>

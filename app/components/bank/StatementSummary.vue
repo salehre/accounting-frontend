@@ -10,22 +10,22 @@ const balanced = computed(() => props.summary.difference === 0)
 <template>
   <div class="space-y-3">
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="rounded-xl border border-slate-200 bg-surface p-4">
         <div class="text-xs text-slate-500">{{ $t('bank.sum.bookBalance') }}</div>
-        <div class="mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(summary.bookBalance) }}</div>
+        <div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(summary.bookBalance) }}</div>
       </div>
-      <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="rounded-xl border border-slate-200 bg-surface p-4">
         <div class="text-xs text-slate-500">{{ $t('bank.sum.bankBalance') }}</div>
-        <div class="mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(summary.bankClosingBalance) }}</div>
+        <div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(summary.bankClosingBalance) }}</div>
       </div>
-      <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="rounded-xl border border-slate-200 bg-surface p-4">
         <div class="text-xs text-slate-500">{{ $t('bank.sum.notInBooks') }}</div>
-        <div class="mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(summary.unmatchedStatementTotal) }}</div>
+        <div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(summary.unmatchedStatementTotal) }}</div>
         <div class="mt-0.5 text-xs text-slate-500">{{ $t('bank.sum.linesCount', { n: fmt.money(summary.openLineCount) }) }}</div>
       </div>
-      <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="rounded-xl border border-slate-200 bg-surface p-4">
         <div class="text-xs text-slate-500">{{ $t('bank.sum.notAtBank') }}</div>
-        <div class="mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(summary.unmatchedBookTotal) }}</div>
+        <div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(summary.unmatchedBookTotal) }}</div>
         <div class="mt-0.5 text-xs text-slate-500">{{ $t('bank.sum.linesCount', { n: fmt.money(summary.openBookLineCount) }) }}</div>
       </div>
     </div>

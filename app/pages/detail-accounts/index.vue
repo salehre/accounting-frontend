@@ -111,7 +111,7 @@ async function doDelete() {
       <div class="relative min-w-56 flex-1 sm:max-w-sm">
         <span class="pointer-events-none absolute inset-y-0 inset-s-3 flex items-center text-slate-400"><AppIcon name="search" /></span>
         <input v-model="search" type="search" :placeholder="$t('detail.searchPlaceholder')" :aria-label="$t('detail.searchPlaceholder')"
-               class="block w-full rounded-lg border border-slate-300 bg-white py-2.5 ps-10 pe-3 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40">
+               class="block w-full rounded-lg border border-slate-300 bg-surface py-2.5 ps-10 pe-3 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40">
       </div>
       <div class="w-48"><AppSelect v-model="kind" :label="$t('detail.kindLabel')" :options="kindFilter" /></div>
       <label class="flex items-center gap-2 pb-2.5 text-sm text-slate-700">
@@ -121,7 +121,7 @@ async function doDelete() {
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
 
-    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
       <table class="w-full min-w-140 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>
@@ -145,7 +145,7 @@ async function doDelete() {
           <td class="px-4 py-2.5">{{ $t(`detail.kind.${d.kind}`) }}</td>
           <td class="px-4 py-2.5">
             <div v-if="canManage" class="flex justify-end gap-1 text-slate-500">
-              <button class="rounded p-1.5 hover:bg-slate-100 hover:text-indigo-600" :title="$t('common.edit')" @click="edit(d)"><AppIcon name="edit" /></button>
+              <button class="rounded p-1.5 hover:bg-slate-100 hover:text-indigo-700" :title="$t('common.edit')" @click="edit(d)"><AppIcon name="edit" /></button>
               <button class="rounded p-1.5 hover:bg-slate-100 hover:text-amber-600 disabled:opacity-50" :disabled="busyId === d.id"
                       :title="d.isActive ? $t('accounts.disable') : $t('accounts.enable')" @click="setActive(d, !d.isActive)"><AppIcon name="power" /></button>
               <button class="rounded p-1.5 hover:bg-slate-100 hover:text-red-600" :title="$t('common.delete')" @click="askDelete(d)"><AppIcon name="trash" /></button>

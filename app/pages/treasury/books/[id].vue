@@ -32,7 +32,7 @@ async function load() {
 onMounted(load)
 
 const LEAF_STYLE: Record<string, string> = {
-  unused: 'border-slate-200 bg-white text-slate-800 hover:border-indigo-300',
+  unused: 'border-slate-200 bg-surface text-slate-800 hover:border-indigo-300',
   issued: 'border-indigo-200 bg-indigo-50 text-indigo-900',
   voided: 'border-slate-200 bg-slate-100 text-slate-400 line-through',
 }
@@ -107,7 +107,7 @@ async function submit() {
         </div>
         <div v-if="canManage && active" class="flex flex-wrap justify-end gap-2">
           <NuxtLink v-if="book.nextLeafId" :to="{ path: '/treasury/new', query: { book: book.id } }"
-                    class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700">{{ $t('treasury.books.issueCheque') }}</NuxtLink>
+                    class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-primary-hover">{{ $t('treasury.books.issueCheque') }}</NuxtLink>
           <AppButton variant="secondary" @click="startClose">{{ $t('treasury.books.close') }}</AppButton>
         </div>
       </div>
@@ -115,7 +115,7 @@ async function submit() {
       <section class="grid gap-3 sm:grid-cols-4">
         <div v-for="c in [
           { k: 'unused', v: book.unused }, { k: 'issued', v: book.issued }, { k: 'voided', v: book.voided }, { k: 'leafCount', v: book.leafCount },
-        ]" :key="c.k" class="rounded-xl border border-slate-200 bg-white p-4">
+        ]" :key="c.k" class="rounded-xl border border-slate-200 bg-surface p-4">
           <div class="text-xs text-slate-500">{{ $t(`treasury.books.${c.k}`) }}</div>
           <div class="mt-1 text-xl font-bold tabular-nums text-slate-900">{{ fmt.money(c.v) }}</div>
         </div>

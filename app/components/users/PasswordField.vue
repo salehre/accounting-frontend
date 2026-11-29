@@ -13,7 +13,7 @@ function generate() {
   <div>
     <AppInput v-model="model" v-model:reveal="visible" type="password" ltr autocomplete="new-password" :label="label" :error="error" :hint="hint" />
     <div class="mt-1.5 flex justify-end text-xs">
-      <button type="button" class="font-medium text-indigo-600 hover:underline" @click="generate">{{ $t('users.generate') }}</button>
+      <button type="button" class="font-medium text-indigo-700 hover:underline" @click="generate">{{ $t('users.generate') }}</button>
     </div>
   </div>
 </template>

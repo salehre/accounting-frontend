@@ -52,7 +52,7 @@ async function change() {
   <div class="mx-auto max-w-3xl space-y-6">
     <h1 class="text-2xl font-bold text-slate-900">{{ $t('profile.title') }}</h1>
 
-    <section class="rounded-xl border border-slate-200 bg-white p-5">
+    <section class="rounded-xl border border-slate-200 bg-surface p-5">
       <dl class="grid gap-4 text-sm sm:grid-cols-3">
         <div><dt class="text-xs text-slate-500">{{ $t('profile.fullName') }}</dt><dd class="mt-1 font-medium">{{ session.user?.fullName }}</dd></div>
         <div><dt class="text-xs text-slate-500">{{ $t('profile.username') }}</dt><dd class="rtl:text-right mt-1 font-medium" dir="ltr">{{ session.user?.username }}</dd></div>
@@ -67,7 +67,7 @@ async function change() {
       </div>
     </section>
 
-    <section class="rounded-xl border border-slate-200 bg-white p-5">
+    <section class="rounded-xl border border-slate-200 bg-surface p-5">
       <h2 class="text-base font-semibold text-slate-900">{{ $t('profile.changePassword') }}</h2>
       <ErrorToast v-if="error" :message="error" />
       <form class="mt-4 max-w-md space-y-4" novalidate @submit.prevent="change">

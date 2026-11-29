@@ -67,7 +67,7 @@ async function doDelete() {
   <div class="mx-auto max-w-6xl space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <NuxtLink to="/users" class="text-sm text-indigo-600 hover:underline">{{ $t('users.title') }}</NuxtLink>
+        <NuxtLink to="/users" class="text-sm text-indigo-700 hover:underline">{{ $t('users.title') }}</NuxtLink>
         <h1 class="mt-1 text-2xl font-bold text-slate-900">{{ $t('roles.title') }}</h1>
         <p class="mt-1 text-sm text-slate-600">{{ $t('roles.subtitle') }}</p>
       </div>
@@ -79,7 +79,7 @@ async function doDelete() {
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else class="grid gap-4 md:grid-cols-2">
-      <section v-for="r in roles" :key="r.id" class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5">
+      <section v-for="r in roles" :key="r.id" class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-surface p-5">
         <div class="flex items-start justify-between gap-3">
           <div>
             <h2 class="font-semibold text-slate-900">{{ roleLabel(r.name) }}</h2>

@@ -137,7 +137,7 @@ async function submit() {
     <ErrorToast v-if="lookups.error.value" :message="lookups.error.value" />
     <ErrorToast v-if="formError" :message="formError" />
 
-    <form class="space-y-5 rounded-xl border border-slate-200 bg-white p-5" @submit.prevent="submit">
+    <form class="space-y-5 rounded-xl border border-slate-200 bg-surface p-5" @submit.prevent="submit">
       <div class="grid gap-4 sm:grid-cols-2">
         <AppSelect v-model="dir" :label="$t('treasury.form.direction')" :options="directionOptions" />
         <template v-if="issued && books.length">
@@ -191,7 +191,7 @@ async function submit() {
       </div>
 
       <div class="flex justify-end gap-3 border-t border-slate-100 pt-4">
-        <NuxtLink to="/treasury" class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ $t('common.cancel') }}</NuxtLink>
+        <NuxtLink to="/treasury" class="inline-flex items-center rounded-lg border border-slate-300 bg-surface px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ $t('common.cancel') }}</NuxtLink>
         <AppButton type="submit" :loading="saving" :disabled="!canSubmit">{{ $t('treasury.form.submit') }}</AppButton>
       </div>
     </form>

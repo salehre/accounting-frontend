@@ -7,7 +7,7 @@ const open = ref(false)
 </script>
 
 <template>
-  <section class="rounded-xl border border-slate-200 bg-white">
+  <section class="rounded-xl border border-slate-200 bg-surface">
     <header class="flex flex-wrap items-start justify-between gap-3 p-4">
       <div class="flex min-w-0 gap-3">
         <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-sm font-semibold text-indigo-700">{{ fmt.money(index) }}</span>
@@ -22,8 +22,8 @@ const open = ref(false)
       </div>
       <div class="text-end">
         <div class="text-xs text-slate-500">{{ $t('yearEnd.totals') }}</div>
-        <div class="font-semibold tabular-nums text-slate-900" dir="ltr">{{ fmt.money(entry.totalDebit) }}</div>
-        <button type="button" class="mt-1 text-xs text-indigo-600 hover:underline" @click="open = !open">
+        <div class="rtl:text-right font-semibold tabular-nums text-slate-900" dir="ltr">{{ fmt.money(entry.totalDebit) }}</div>
+        <button type="button" class="mt-1 text-xs text-indigo-700 hover:underline" @click="open = !open">
           {{ open ? $t('yearEnd.hideLines') : $t('yearEnd.showLines') }}
         </button>
       </div>

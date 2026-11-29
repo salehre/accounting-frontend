@@ -72,7 +72,7 @@ async function save() {
     <template v-else-if="!loadError">
       <ErrorToast v-if="formError" :message="formError" />
 
-      <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
+      <section class="space-y-4 rounded-xl border border-slate-200 bg-surface p-5">
         <div v-if="canManage">
           <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('treasury.vouchers.money.add') }}</label>
           <ComboBox v-model="adding" :options="options" :aria-label="$t('treasury.vouchers.money.add')" :placeholder="$t('entries.form.searchAccount')" />

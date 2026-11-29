@@ -88,7 +88,7 @@ onBeforeUnmount(() => { window.removeEventListener('resize', onResize); window.r
     <input
         ref="input" v-model="text" type="text" autocomplete="off" role="combobox"
         :aria-expanded="open" :aria-controls="listId" :aria-label="ariaLabel" :placeholder="placeholder" :disabled="disabled"
-        class="block w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40"
+        class="block w-full rounded-lg border bg-surface px-3 py-2 text-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40"
         :class="[invalid ? 'border-red-400' : 'border-slate-300 focus:border-indigo-500', model !== null && !disabled ? 'pe-8' : '']"
         @focus="($event.target as HTMLInputElement).select(); openList()" @input="onInput" @keydown="onKey" @blur="close()"
     >
@@ -97,7 +97,7 @@ onBeforeUnmount(() => { window.removeEventListener('resize', onResize); window.r
 
     <Teleport to="body">
       <ul v-if="open" :id="listId" role="listbox"
-          class="fixed z-60 max-h-64 overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 text-sm shadow-lg"
+          class="fixed z-60 max-h-64 overflow-y-auto rounded-lg border border-slate-200 bg-surface py-1 text-sm shadow-lg"
           :style="{ left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px' }" @mousedown.prevent>
         <li v-if="loading" class="px-3 py-2 text-slate-500">{{ $t('common.loading') }}</li>
         <li v-else-if="filtered.length === 0" class="px-3 py-2 text-slate-500">{{ emptyText ?? $t('common.noResults') }}</li>

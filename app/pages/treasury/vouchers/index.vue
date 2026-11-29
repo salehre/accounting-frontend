@@ -65,16 +65,16 @@ onBeforeUnmount(() => clearTimeout(timer))
       </div>
       <div class="flex flex-wrap gap-2">
         <NuxtLink to="/treasury/vouchers/accounts"
-                  class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                  class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-surface px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
           {{ $t('treasury.vouchers.money.link') }}
         </NuxtLink>
         <template v-if="canManage">
           <NuxtLink to="/treasury/vouchers/new?kind=receipt"
-                    class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-emerald-700">
+                    class="inline-flex items-center gap-2 rounded-lg bg-success px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-success">
             <AppIcon name="plus" />{{ $t('treasury.vouchers.newReceipt') }}
           </NuxtLink>
           <NuxtLink to="/treasury/vouchers/new?kind=payment"
-                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-700">
+                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-primary-hover">
             <AppIcon name="plus" />{{ $t('treasury.vouchers.newPayment') }}
           </NuxtLink>
         </template>
@@ -90,13 +90,13 @@ onBeforeUnmount(() => clearTimeout(timer))
     <ErrorToast v-if="error" :message="error" @retry="load" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
-    <div v-else-if="!data.items.length" class="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+    <div v-else-if="!data.items.length" class="rounded-xl border border-dashed border-slate-300 bg-surface px-6 py-12 text-center">
       <p class="font-medium text-slate-700">{{ $t('treasury.vouchers.empty') }}</p>
       <p class="mt-1 text-sm text-slate-500">{{ $t('treasury.vouchers.emptyHint') }}</p>
     </div>
 
     <template v-else>
-      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
         <table class="w-full min-w-190 text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
           <tr>

@@ -72,7 +72,7 @@ onMounted(async () => {
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
 
-    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
       <table class="w-full min-w-180 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>

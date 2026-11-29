@@ -67,7 +67,7 @@ const open = (code: string) => navigateTo(`/platform/companies/${code}`)
       <AppButton @click="createOpen = true"><AppIcon name="plus" />{{ $t('platform.companies.add') }}</AppButton>
     </div>
 
-    <div class="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
+    <div class="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-surface p-4">
       <div class="min-w-56 flex-1"><AppInput v-model="search" :label="$t('platform.companies.search')" /></div>
       <div class="w-48"><AppSelect v-model="status" :label="$t('platform.companies.status')" :options="statusOptions" /></div>
     </div>
@@ -75,7 +75,7 @@ const open = (code: string) => navigateTo(`/platform/companies/${code}`)
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
-    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
       <table class="w-full min-w-215 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>

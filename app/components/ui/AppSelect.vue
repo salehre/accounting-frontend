@@ -157,7 +157,7 @@ const panelStyle = computed(() => ({
         :aria-labelledby="label && !compact ? `${id}-label` : undefined"
         :aria-invalid="bad ? 'true' : undefined"
         :disabled="disabled"
-        class="flex w-full items-center justify-between gap-2 rounded-lg border bg-white text-start text-sm shadow-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+        class="flex w-full items-center justify-between gap-2 rounded-lg border bg-surface text-start text-sm shadow-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
         :class="[
         size === 'sm' ? 'px-2.5 py-1.5' : 'px-3 py-2.5',
         bad ? 'border-red-400' : open ? 'border-indigo-500 ring-2 ring-indigo-500/30' : 'border-slate-300 hover:border-slate-400 focus:border-indigo-500',
@@ -186,7 +186,7 @@ const panelStyle = computed(() => ({
             :id="`${id}-list`"
             role="listbox"
             :aria-label="label ?? ariaLabel"
-            class="fixed z-60 overflow-auto rounded-xl border border-slate-200 bg-white p-1 shadow-lg ring-1 ring-black/5"
+            class="fixed z-60 overflow-auto rounded-xl border border-slate-200 bg-surface p-1 shadow-lg ring-1 ring-black/5"
             :class="placeAbove ? 'origin-bottom' : 'origin-top'"
             :style="panelStyle"
         >
@@ -208,7 +208,7 @@ const panelStyle = computed(() => ({
               @click="choose(o)"
           >
             <span class="truncate">{{ o.label }}<span v-if="o.sub" class="ms-2 text-xs text-slate-400" dir="ltr">{{ o.sub }}</span></span>
-            <AppIcon v-if="o.value === model" name="check" class="size-4! text-indigo-600" />
+            <AppIcon v-if="o.value === model" name="check" class="size-4! text-indigo-700" />
           </li>
         </ul>
       </Transition>

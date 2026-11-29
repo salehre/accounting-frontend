@@ -70,7 +70,7 @@ async function save() {
     <ErrorToast v-if="loadError" :message="loadError" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
-    <section v-else class="rounded-xl border border-slate-200 bg-white p-5">
+    <section v-else class="rounded-xl border border-slate-200 bg-surface p-5">
       <AppAlert v-if="!complete" class="mb-4">{{ $t('treasury.settings.incomplete') }}</AppAlert>
       <ErrorToast v-if="formError" :message="formError" />
       <div class="space-y-4">

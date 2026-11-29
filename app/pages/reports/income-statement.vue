@@ -66,7 +66,7 @@ onMounted(async () => {
       <p class="mt-1 text-sm text-slate-600">{{ $t('reports.incomeStatement.desc') }}</p>
     </div>
 
-    <form class="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5" novalidate @submit.prevent="run">
+    <form class="space-y-4 rounded-xl border border-slate-200 bg-surface p-4 sm:p-5" novalidate @submit.prevent="run">
       <div class="grid gap-4 md:grid-cols-2">
         <AppSelect v-model="ys.yearId.value" :label="$t('reports.year')" :options="ys.options.value" :error="fieldErrs.fiscalYearId" />
         <AppSelect v-model="level" :label="$t('reports.trialBalance.level')" :options="levelOptions" />

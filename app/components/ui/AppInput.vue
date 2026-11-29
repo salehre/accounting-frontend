@@ -32,7 +32,7 @@ const inputType = computed(() => (isPassword.value && reveal.value ? 'text' : (p
           :disabled="disabled"
           :dir="ltr ? 'ltr' : undefined"
           :aria-invalid="error ? 'true' : undefined"
-          class="block w-full rounded-lg border bg-white px-3 py-2.5 text-sm shadow-sm outline-none transition
+          class="block w-full rounded-lg border bg-surface px-3 py-2.5 text-sm shadow-sm outline-none transition
                focus:ring-2 focus:ring-indigo-500/40 disabled:bg-slate-100 disabled:text-slate-500"
           :class="[error ? 'border-red-400 focus:border-red-500' : 'border-slate-300 focus:border-indigo-500', alignStart ? 'rtl:text-right' : '', isPassword ? 'rtl:pl-10 ltr:pr-10' : '']"
       >

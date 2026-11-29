@@ -184,7 +184,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
       <AppAlert v-else-if="company.subscription.state === 'expired'" kind="error">{{ $t('platform.detail.expiredNote') }}</AppAlert>
 
       <div class="grid gap-4 md:grid-cols-3">
-        <section class="rounded-xl border border-slate-200 bg-white p-4">
+        <section class="rounded-xl border border-slate-200 bg-surface p-4">
           <h2 class="mb-3 text-sm font-semibold text-slate-900">{{ $t('platform.detail.subscription') }}</h2>
           <dl class="space-y-2 text-sm">
             <div class="flex justify-between gap-3"><dt class="text-slate-500">{{ $t('platform.detail.state') }}</dt><dd><PlatformStatus :kind="company.subscription.state" /></dd></div>
@@ -194,7 +194,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
           </dl>
         </section>
 
-        <section class="rounded-xl border border-slate-200 bg-white p-4">
+        <section class="rounded-xl border border-slate-200 bg-surface p-4">
           <h2 class="mb-3 text-sm font-semibold text-slate-900">{{ $t('platform.detail.plan') }}</h2>
           <p class="text-sm font-medium text-slate-900">{{ company.plan ? company.plan.name : $t('platform.noPlan') }}</p>
           <p v-if="!company.plan" class="mt-1 text-xs text-slate-500">{{ $t('platform.noPlanNote') }}</p>
@@ -210,7 +210,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
           </ul>
         </section>
 
-        <section class="rounded-xl border border-slate-200 bg-white p-4">
+        <section class="rounded-xl border border-slate-200 bg-surface p-4">
           <h2 class="mb-3 text-sm font-semibold text-slate-900">{{ $t('platform.detail.license') }}</h2>
           <template v-if="company.license.active">
             <p class="rtl:text-right text-sm" dir="ltr">ACC-…-{{ company.license.hint }}</p>
@@ -226,7 +226,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
 
       <CompanyAccess :company="company" @changed="took" />
 
-      <section v-if="company.licenses.length" class="rounded-xl border border-slate-200 bg-white">
+      <section v-if="company.licenses.length" class="rounded-xl border border-slate-200 bg-surface">
         <div class="border-b border-slate-100 px-4 py-3"><h2 class="text-sm font-semibold text-slate-900">{{ $t('platform.detail.licenseHistory') }}</h2></div>
         <div class="overflow-x-auto">
           <table class="w-full min-w-160 text-sm">
@@ -252,7 +252,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
         </div>
       </section>
 
-      <section class="rounded-xl border border-slate-200 bg-white">
+      <section class="rounded-xl border border-slate-200 bg-surface">
         <div class="border-b border-slate-100 px-4 py-3"><h2 class="text-sm font-semibold text-slate-900">{{ $t('platform.detail.recent') }}</h2></div>
         <ul class="divide-y divide-slate-100 text-sm">
           <li v-if="audit.length === 0" class="px-4 py-6 text-center text-slate-500">{{ $t('platform.audit.empty') }}</li>

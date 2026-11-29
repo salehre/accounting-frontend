@@ -72,9 +72,9 @@ onBeforeUnmount(() => { if (openCount > 0) close() })
 
 <template>
   <Teleport to="body">
-    <div v-if="open" class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 p-0 sm:items-center sm:p-4" @mousedown.self="open = false">
+    <div v-if="open" class="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4" @mousedown.self="open = false">
       <div ref="dialog" role="dialog" aria-modal="true" :aria-labelledby="titleId" tabindex="-1"
-           class="max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl bg-white shadow-xl outline-none sm:rounded-2xl" :class="size === 'lg' ? 'sm:max-w-2xl' : 'sm:max-w-lg'">
+           class="max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl bg-surface shadow-xl outline-none sm:rounded-2xl" :class="size === 'lg' ? 'sm:max-w-2xl' : 'sm:max-w-lg'">
         <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <h2 :id="titleId" class="text-base font-semibold text-slate-900">{{ title }}</h2>
           <button type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100" :aria-label="$t('common.close')" @click="open = false">

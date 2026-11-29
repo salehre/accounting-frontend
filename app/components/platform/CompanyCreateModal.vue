@@ -136,7 +136,7 @@ function finish() {
       </div>
 
       <label class="flex items-center gap-2 text-sm text-slate-700">
-        <input v-model="withAdmin" type="checkbox" class="size-4 rounded border-slate-300 text-indigo-600">
+        <input v-model="withAdmin" type="checkbox" class="size-4 rounded border-slate-300 text-indigo-700">
         {{ $t('platform.create.withAdmin') }}
       </label>
 

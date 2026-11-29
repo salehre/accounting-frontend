@@ -112,14 +112,14 @@ async function save() {
     <ErrorToast v-if="error" :message="error" @retry="load" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
-    <div v-else-if="!funds.length" class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+    <div v-else-if="!funds.length" class="rounded-xl border border-dashed border-slate-300 bg-surface p-10 text-center">
       <p class="font-medium text-slate-800">{{ $t('treasury.petty.empty') }}</p>
       <p class="mt-1 text-sm text-slate-500">{{ $t('treasury.petty.emptyHint') }}</p>
     </div>
 
     <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <NuxtLink v-for="f in funds" :key="f.id" :to="`/treasury/petty/${f.id}`"
-                class="block space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300">
+                class="block space-y-3 rounded-xl border border-slate-200 bg-surface p-5 shadow-sm hover:border-indigo-300">
         <div class="flex items-start justify-between gap-2">
           <div>
             <div class="font-semibold text-slate-900">{{ f.name }}</div>

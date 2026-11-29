@@ -67,14 +67,14 @@ const actions = computed(() => [
 
     <div v-if="actions.length" class="flex flex-wrap gap-2">
       <NuxtLink v-for="a in actions" :key="a.to" :to="a.to"
-                class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700">
+                class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-surface px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700">
         <AppIcon :name="a.icon" />{{ $t(a.label) }}
       </NuxtLink>
     </div>
 
     <div class="grid gap-4 md:grid-cols-2">
       <!-- subscription -->
-      <section class="rounded-xl border border-slate-200 bg-white p-5">
+      <section class="rounded-xl border border-slate-200 bg-surface p-5">
         <div class="flex items-start justify-between gap-3">
           <div>
             <h2 class="text-sm font-semibold text-slate-900">{{ $t('dashboard.subscription') }}</h2>
@@ -112,18 +112,18 @@ const actions = computed(() => [
       </section>
 
       <!-- fiscal year -->
-      <section v-if="canReadEntries" class="rounded-xl border border-slate-200 bg-white p-5">
+      <section v-if="canReadEntries" class="rounded-xl border border-slate-200 bg-surface p-5">
         <h2 class="text-sm font-semibold text-slate-900">{{ $t('dashboard.fiscalYear') }}</h2>
         <p v-if="years === null" class="mt-4 text-sm text-slate-500">{{ $t('common.loading') }}</p>
         <template v-else-if="openYears.length === 0">
           <p class="mt-4 text-sm text-slate-600">{{ $t('dashboard.noOpenYear') }}</p>
-          <NuxtLink v-if="session.can('fiscal-years.manage')" to="/fiscal-years" class="mt-2 inline-block text-sm text-indigo-600 hover:underline">{{ $t('menu.fiscalYears') }}</NuxtLink>
+          <NuxtLink v-if="session.can('fiscal-years.manage')" to="/fiscal-years" class="mt-2 inline-block text-sm text-indigo-700 hover:underline">{{ $t('menu.fiscalYears') }}</NuxtLink>
         </template>
         <ul v-else class="mt-3 space-y-3">
           <li v-for="y in openYears" :key="y.id" class="rounded-lg bg-slate-50 p-3">
             <div class="flex items-center justify-between gap-3">
               <span class="font-medium">{{ y.title }}</span>
-              <NuxtLink :to="`/entries?fiscalYearId=${y.id}`" class="text-xs text-indigo-600 hover:underline">{{ $t('menu.entries') }}</NuxtLink>
+              <NuxtLink :to="`/entries?fiscalYearId=${y.id}`" class="text-xs text-indigo-700 hover:underline">{{ $t('menu.entries') }}</NuxtLink>
             </div>
             <div class="rtl:text-right mt-1 text-xs text-slate-500" dir="ltr">{{ fmt.date(y.startDate) }} → {{ fmt.date(y.endDate) }}</div>
             <div class="mt-2 flex gap-4 text-sm">
@@ -137,10 +137,10 @@ const actions = computed(() => [
     </div>
 
     <!-- recent entries -->
-    <section v-if="canReadEntries && recent && recent.length" class="rounded-xl border border-slate-200 bg-white">
+    <section v-if="canReadEntries && recent && recent.length" class="rounded-xl border border-slate-200 bg-surface">
       <div class="flex items-center justify-between px-5 py-4">
         <h2 class="text-sm font-semibold text-slate-900">{{ $t('dashboard.recent') }}</h2>
-        <NuxtLink to="/entries" class="text-xs text-indigo-600 hover:underline">{{ $t('dashboard.all') }}</NuxtLink>
+        <NuxtLink to="/entries" class="text-xs text-indigo-700 hover:underline">{{ $t('dashboard.all') }}</NuxtLink>
       </div>
       <ul class="divide-y divide-slate-100 border-t border-slate-100 text-sm">
         <li v-for="e in recent" :key="e.id">

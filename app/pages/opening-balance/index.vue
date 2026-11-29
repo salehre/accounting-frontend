@@ -74,6 +74,7 @@ async function check() {
   fileError.value = null
   try {
     report.value = await api.post<OpeningBalanceReport>('/opening-balance/preview', formData())
+    if (report.value.canImport) notify.success(t('opening.okNote', { date: fmt.date(report.value.entryDate) }))
   } catch (e) {
     const err = toApiError(e)
     const m = err.field('file')
@@ -117,7 +118,7 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
 
     <ErrorToast v-if="loadError" :message="loadError" />
 
-    <section class="rounded-xl border border-slate-200 bg-white p-5">
+    <section class="rounded-xl border border-slate-200 bg-surface p-5">
       <h2 class="text-base font-semibold text-slate-900">{{ $t('opening.step1') }}</h2>
       <p class="mt-1 text-sm text-slate-600">{{ $t('opening.columnsHint') }}</p>
       <div class="mt-3 overflow-x-auto">
@@ -133,7 +134,7 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
       <div class="mt-4"><AppButton variant="secondary" :loading="downloading" @click="template"><AppIcon name="download" />{{ $t('opening.template') }}</AppButton></div>
     </section>
 
-    <section class="rounded-xl border border-slate-200 bg-white p-5">
+    <section class="rounded-xl border border-slate-200 bg-surface p-5">
       <h2 class="text-base font-semibold text-slate-900">{{ $t('opening.step2') }}</h2>
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         <AppSelect v-model="yearId" :label="$t('opening.year')" :options="yearOptions" :hint="$t('opening.yearHint')" />
@@ -157,21 +158,20 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
 
     <!-- the report of the check -->
     <section v-if="report" class="space-y-4">
-      <AppAlert v-if="report.canImport" kind="success">{{ $t('opening.okNote', { date: fmt.date(report.entryDate) }) }}</AppAlert>
-      <AppAlert v-else>{{ $t('opening.badNote', { n: fmt.money(report.errorCount) }) }}</AppAlert>
+      <AppAlert v-if="!report.canImport">{{ $t('opening.badNote', { n: fmt.money(report.errorCount) }) }}</AppAlert>
 
       <div class="grid gap-3 sm:grid-cols-4">
-        <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.entryDate') }}</div><div class="rtl:text-right mt-1 font-bold" dir="ltr">{{ fmt.date(report.entryDate) }}</div></div>
-        <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.lines') }}</div><div class="mt-1 font-bold tabular-nums">{{ fmt.money(report.lineCount) }}</div></div>
-        <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalDebit') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.debit) }}</div></div>
-        <div class="rounded-xl border border-slate-200 bg-white p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalCredit') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.credit) }}</div></div>
+        <div class="rounded-xl border border-slate-200 bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.entryDate') }}</div><div class="rtl:text-right mt-1 font-bold" dir="ltr">{{ fmt.date(report.entryDate) }}</div></div>
+        <div class="rounded-xl border border-slate-200 bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.lines') }}</div><div class="mt-1 font-bold tabular-nums">{{ fmt.money(report.lineCount) }}</div></div>
+        <div class="rounded-xl border border-slate-200 bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalDebit') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.debit) }}</div></div>
+        <div class="rounded-xl border border-slate-200 bg-surface p-4"><div class="text-xs text-slate-500">{{ $t('opening.totalCredit') }}</div><div class="rtl:text-right mt-1 font-bold tabular-nums" dir="ltr">{{ fmt.money(report.totals.credit) }}</div></div>
       </div>
 
       <AppAlert v-if="report.warnings.length" kind="warning">
         <ul class="list-disc space-y-0.5 ps-5"><li v-for="(w, i) in report.warnings" :key="i">{{ text.warning(w) }}</li></ul>
       </AppAlert>
 
-      <div v-if="report.errors.length" class="overflow-x-auto rounded-xl border border-red-200 bg-white">
+      <div v-if="report.errors.length" class="overflow-x-auto rounded-xl border border-red-200 bg-surface">
         <div class="border-b border-red-100 bg-red-50 px-4 py-2 text-sm font-medium text-red-700">{{ $t('opening.errorsTitle') }}</div>
         <table class="w-full min-w-120 text-sm">
           <tbody class="divide-y divide-slate-100">
@@ -184,7 +184,7 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
         <p v-if="hiddenErrors > 0" class="border-t border-slate-100 px-4 py-2 text-xs text-slate-500">{{ $t('opening.moreErrors', { n: fmt.money(hiddenErrors) }) }}</p>
       </div>
 
-      <div v-if="report.preview.length" class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div v-if="report.preview.length" class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
         <table class="w-full min-w-160 text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
           <tr>
@@ -217,7 +217,7 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
     <section v-if="result" class="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-5">
       <h2 class="font-semibold text-emerald-800">{{ $t('opening.doneTitle') }}</h2>
       <p class="text-sm text-emerald-900">{{ $t('opening.doneNote', { n: fmt.money(result.lineCount), total: fmt.money(result.totals.debit) }) }}</p>
-      <NuxtLink :to="`/entries/${result.entryId}`" class="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800">{{ $t('opening.openEntry') }}</NuxtLink>
+      <NuxtLink :to="`/entries/${result.entryId}`" class="inline-flex items-center gap-2 rounded-lg bg-success px-4 py-2 text-sm font-medium text-white hover:bg-success">{{ $t('opening.openEntry') }}</NuxtLink>
     </section>
 
     <AppModal v-model:open="confirmOpen" :title="$t('opening.confirmTitle')">

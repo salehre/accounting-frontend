@@ -102,7 +102,7 @@ async function cancel() {
         <NuxtLink v-if="voucher.reversalEntryId && session.can('entries.read')" :to="`/entries/${voucher.reversalEntryId}`" class="underline">{{ $t('treasury.entryNo', { n: fmt.money(voucher.reversalNumber) }) }}</NuxtLink>
       </AppAlert>
 
-      <section class="grid gap-x-8 gap-y-3 rounded-xl border border-slate-200 bg-white p-5 text-sm sm:grid-cols-2">
+      <section class="grid gap-x-8 gap-y-3 rounded-xl border border-slate-200 bg-surface p-5 text-sm sm:grid-cols-2">
         <div><div class="text-xs text-slate-500">{{ $t('treasury.cols.amount') }}</div>
           <div class="text-lg font-bold tabular-nums" :class="voucher.status === 'cancelled' ? 'text-slate-400 line-through' : ''">{{ fmt.money(voucher.amount) }} <span class="text-sm font-normal text-slate-500">{{ $t('common.rial') }}</span></div></div>
         <div><div class="text-xs text-slate-500">{{ $t('treasury.vouchers.cols.date') }}</div><div dir="auto">{{ fmt.date(voucher.date) }}</div></div>
@@ -116,7 +116,7 @@ async function cancel() {
         <div v-if="voucher.description" class="sm:col-span-2"><div class="text-xs text-slate-500">{{ $t('treasury.form.description') }}</div><div>{{ voucher.description }}</div></div>
       </section>
 
-      <section class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <section class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
         <table class="w-full min-w-130 text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
           <tr>

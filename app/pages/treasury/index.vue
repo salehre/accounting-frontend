@@ -80,14 +80,14 @@ const cards = computed(() => (['received', 'issued'] as const).map((d) => ({ key
         <p class="mt-1 text-sm text-slate-600">{{ $t('treasury.subtitle') }}</p>
       </div>
       <NuxtLink v-if="canManage" to="/treasury/new"
-                class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-700">
+                class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-primary-hover">
         <AppIcon name="plus" />{{ $t('treasury.new') }}
       </NuxtLink>
     </div>
 
     <!-- what is waiting -->
     <div class="grid gap-4 md:grid-cols-2">
-      <section v-for="c in cards" :key="c.key" class="rounded-xl border border-slate-200 bg-white p-4">
+      <section v-for="c in cards" :key="c.key" class="rounded-xl border border-slate-200 bg-surface p-4">
         <h2 class="text-sm font-semibold text-slate-900">{{ $t(`treasury.direction.${c.key}`) }}</h2>
         <p v-if="!c.s" class="mt-3 text-sm text-slate-500">{{ $t('common.loading') }}</p>
         <div v-else class="mt-3 grid grid-cols-3 gap-3 text-center">
@@ -116,19 +116,19 @@ const cards = computed(() => (['received', 'issued'] as const).map((d) => ({ key
       <div class="w-48"><AppSelect v-model="status" :label="$t('treasury.filters.status')" :options="statusOptions" /></div>
       <div class="min-w-48 flex-1"><AppInput v-model="search" :label="$t('treasury.filters.search')" :hint="$t('treasury.filters.searchHint')" /></div>
       <label class="mb-6 flex items-center gap-2 text-sm text-slate-700">
-        <input v-model="overdueOnly" type="checkbox" class="size-4 rounded border-slate-300 text-indigo-600">{{ $t('treasury.filters.overdueOnly') }}
+        <input v-model="overdueOnly" type="checkbox" class="size-4 rounded border-slate-300 text-indigo-700">{{ $t('treasury.filters.overdueOnly') }}
       </label>
     </div>
 
     <ErrorToast v-if="error" :message="error" @retry="loadList" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
-    <div v-else-if="!data.items.length" class="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+    <div v-else-if="!data.items.length" class="rounded-xl border border-dashed border-slate-300 bg-surface px-6 py-12 text-center">
       <p class="font-medium text-slate-700">{{ $t('treasury.empty') }}</p>
       <p class="mt-1 text-sm text-slate-500">{{ $t('treasury.emptyHint') }}</p>
     </div>
 
-    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
       <table class="w-full min-w-205 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>

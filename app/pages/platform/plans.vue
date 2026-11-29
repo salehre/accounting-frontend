@@ -155,7 +155,7 @@ const generalError = computed(() => {
 
     <div v-else-if="data" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       <p v-if="data.data.length === 0" class="col-span-full py-10 text-center text-slate-500">{{ $t('platform.plans.empty') }}</p>
-      <section v-for="p in data.data" :key="p.code" class="flex flex-col rounded-xl border border-slate-200 bg-white p-4">
+      <section v-for="p in data.data" :key="p.code" class="flex flex-col rounded-xl border border-slate-200 bg-surface p-4">
         <div class="flex items-baseline justify-between gap-3">
           <h2 class="font-semibold text-slate-900">{{ p.name }}</h2>
           <span class="text-xs text-slate-500" dir="ltr">{{ p.code }}</span>
@@ -217,7 +217,7 @@ const generalError = computed(() => {
                 :aria-label="limitLabel(c)"
                 inputmode="numeric"
                 dir="ltr"
-                class="w-24 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm disabled:bg-slate-100"
+                class="w-24 rounded-lg border border-slate-300 bg-surface px-2 py-1.5 text-sm disabled:bg-slate-100"
             >
             <label v-if="form.limits[c]" class="flex items-center gap-1.5 text-sm text-slate-600">
               <input type="checkbox" class="h-4 w-4 accent-indigo-600" :checked="form.limits[c].unlimited" @change="setUnlimited(c, ($event.target as HTMLInputElement).checked)">

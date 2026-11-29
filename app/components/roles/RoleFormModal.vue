@@ -124,7 +124,7 @@ async function save() {
           <fieldset v-for="g in groups" :key="g.key" class="rounded-xl border border-slate-200">
             <div class="flex items-center justify-between bg-slate-50 px-4 py-2">
               <legend class="float-start text-sm font-semibold text-slate-800">{{ groupLabel(g.key) }}</legend>
-              <button type="button" class="text-xs font-medium text-indigo-600 hover:underline" @click="toggleGroup(g.list, !groupAll(g.list))">
+              <button type="button" class="text-xs font-medium text-indigo-700 hover:underline" @click="toggleGroup(g.list, !groupAll(g.list))">
                 {{ groupAll(g.list) ? $t('roles.clearGroup') : $t('roles.selectGroup') }}
               </button>
             </div>

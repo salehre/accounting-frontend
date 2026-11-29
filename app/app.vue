@@ -23,9 +23,10 @@ useHead({ htmlAttrs: { lang: locale, dir } })
 </script>
 
 <template>
+  <PageBackground />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
   <!-- every toast of the app is shown here (see composables/useNotify.ts) -->
-  <Toaster :position="toastPosition" rich-colors :dir="dir" :duration="3500" :visible-toasts="4" />
+  <Toaster :position="toastPosition" theme="dark" rich-colors :dir="dir" :duration="3500" :visible-toasts="4" />
 </template>

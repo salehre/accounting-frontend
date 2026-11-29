@@ -61,7 +61,7 @@ function change(kind: 'soft' | 'hard', oldDate: string | null, newDate: string |
 
     <template v-if="status">
       <div class="grid gap-4 md:grid-cols-2">
-        <section class="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
+        <section class="space-y-3 rounded-xl border border-slate-200 bg-surface p-5">
           <div class="flex items-center gap-2"><AppIcon name="unlock" /><h2 class="font-semibold text-slate-900">{{ $t('locks.soft.name') }}</h2></div>
           <p class="text-sm text-slate-600">{{ $t('locks.soft.short') }}</p>
           <p class="rtl:text-right text-lg font-bold text-slate-900" dir="ltr">
@@ -71,7 +71,7 @@ function change(kind: 'soft' | 'hard', oldDate: string | null, newDate: string |
           <div v-if="canSoft" class="flex justify-end"><AppButton variant="secondary" @click="softOpen = true">{{ $t('locks.soft.change') }}</AppButton></div>
         </section>
 
-        <section class="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
+        <section class="space-y-3 rounded-xl border border-slate-200 bg-surface p-5">
           <div class="flex items-center gap-2"><AppIcon name="lock" /><h2 class="font-semibold text-slate-900">{{ $t('locks.hard.name') }}</h2></div>
           <p class="text-sm text-slate-600">{{ $t('locks.hard.short') }}</p>
           <p class="rtl:text-right text-lg font-bold text-slate-900" dir="ltr">
@@ -86,7 +86,7 @@ function change(kind: 'soft' | 'hard', oldDate: string | null, newDate: string |
         {{ $t('locks.effective', { date: fmt.date(status.effectiveLockDate) }) }}
       </p>
 
-      <section class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <section class="overflow-hidden rounded-xl border border-slate-200 bg-surface">
         <h2 class="border-b border-slate-200 px-5 py-3 font-semibold text-slate-900">{{ $t('locks.history.title') }}</h2>
         <p v-if="status.events.length === 0" class="px-5 py-8 text-center text-sm text-slate-500">{{ $t('locks.history.empty') }}</p>
         <div v-else class="overflow-x-auto">

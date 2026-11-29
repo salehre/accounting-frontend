@@ -107,7 +107,7 @@ const stateColor = {
 <template>
   <div class="mx-auto max-w-5xl space-y-4">
     <div>
-      <NuxtLink to="/fiscal-years" class="text-sm text-indigo-600 hover:underline">{{ $t('yearEnd.back') }}</NuxtLink>
+      <NuxtLink to="/fiscal-years" class="text-sm text-indigo-700 hover:underline">{{ $t('yearEnd.back') }}</NuxtLink>
       <div class="mt-2 flex flex-wrap items-center gap-3">
         <h1 class="text-2xl font-bold text-slate-900">{{ titleText }}</h1>
         <span v-if="data" class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="stateColor[data.state]">{{ $t(`yearEnd.states.${data.state}`) }}</span>
@@ -137,15 +137,15 @@ const stateColor = {
       </AppAlert>
 
       <div v-if="data.summary && data.entries.length" class="grid gap-3 sm:grid-cols-3">
-        <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <div class="rounded-xl border border-slate-200 bg-surface p-4">
           <div class="text-xs text-slate-500">{{ net >= 0 ? $t('yearEnd.summary.profit') : $t('yearEnd.summary.loss') }}</div>
           <div class="mt-1 text-xl font-bold tabular-nums" :class="net >= 0 ? 'text-emerald-700' : 'text-red-600'" dir="ltr">{{ fmt.money(Math.abs(net)) }}</div>
         </div>
-        <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <div class="rounded-xl border border-slate-200 bg-surface p-4">
           <div class="text-xs text-slate-500">{{ $t('yearEnd.summary.temporary') }}</div>
           <div class="mt-1 text-xl font-bold tabular-nums text-slate-900">{{ fmt.money(data.summary.temporaryAccounts) }}</div>
         </div>
-        <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <div class="rounded-xl border border-slate-200 bg-surface p-4">
           <div class="text-xs text-slate-500">{{ $t('yearEnd.summary.permanent') }}</div>
           <div class="mt-1 text-xl font-bold tabular-nums text-slate-900">{{ fmt.money(data.summary.permanentAccounts) }}</div>
         </div>
@@ -166,10 +166,10 @@ const stateColor = {
 
       <section v-if="data.existing.length" class="space-y-2">
         <h2 class="text-base font-semibold text-slate-900">{{ $t('yearEnd.existing') }}</h2>
-        <ul class="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white text-sm">
+        <ul class="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-surface text-sm">
           <li v-for="x in data.existing" :key="x.id" class="flex items-center justify-between gap-3 px-4 py-2.5">
             <span class="min-w-0 truncate">{{ x.description ?? `#${x.id}` }}</span>
-            <NuxtLink :to="`/entries/${x.id}`" class="shrink-0 text-indigo-600 hover:underline">{{ $t('yearEnd.openEntry') }}</NuxtLink>
+            <NuxtLink :to="`/entries/${x.id}`" class="shrink-0 text-indigo-700 hover:underline">{{ $t('yearEnd.openEntry') }}</NuxtLink>
           </li>
         </ul>
       </section>

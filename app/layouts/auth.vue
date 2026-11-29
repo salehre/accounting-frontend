@@ -10,7 +10,7 @@
         </div>
         <h1 class="text-xl font-bold text-slate-900">{{ $t('app.name') }}</h1>
       </div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="rounded-2xl border border-slate-200 bg-surface p-6 shadow-sm sm:p-8">
         <slot />
       </div>
     </div>

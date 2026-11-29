@@ -102,12 +102,12 @@ function lastLogin(v: string | null): string {
         <p class="mt-1 text-sm text-slate-600">{{ $t('users.subtitle') }}</p>
       </div>
       <div class="flex justify-end gap-2">
-        <NuxtLink to="/roles" class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ $t('roles.title') }}</NuxtLink>
+        <NuxtLink to="/roles" class="inline-flex items-center rounded-lg border border-slate-300 bg-surface px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ $t('roles.title') }}</NuxtLink>
         <AppButton v-if="canManage" @click="add"><AppIcon name="plus" />{{ $t('users.add') }}</AppButton>
       </div>
     </div>
 
-    <div class="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
+    <div class="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-surface p-4">
       <div class="min-w-56 flex-1"><AppInput v-model="search" :label="$t('users.search')" /></div>
       <div class="w-48"><AppSelect v-model="status" :label="$t('users.status')" :options="statusOptions" /></div>
     </div>
@@ -115,7 +115,7 @@ function lastLogin(v: string | null): string {
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
-    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
       <table class="w-full min-w-205 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>
