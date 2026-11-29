@@ -88,7 +88,7 @@ onBeforeUnmount(() => { window.removeEventListener('resize', onResize); window.r
     <input
         ref="input" v-model="text" type="text" autocomplete="off" role="combobox"
         :aria-expanded="open" :aria-controls="listId" :aria-label="ariaLabel" :placeholder="placeholder" :disabled="disabled"
-        class="block w-full rounded-lg border bg-surface px-3 py-2 text-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40"
+        class="block h-10.5 w-full rounded-lg border bg-surface px-3 text-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40"
         :class="[invalid ? 'border-red-400' : 'border-slate-300 focus:border-indigo-500', model !== null && !disabled ? 'pe-8' : '']"
         @focus="($event.target as HTMLInputElement).select(); openList()" @input="onInput" @keydown="onKey" @blur="close()"
     >

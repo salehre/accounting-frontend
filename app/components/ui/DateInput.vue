@@ -71,7 +71,7 @@ function commit() {
 }
 const openFromKey = () => input.value?.click()
 
-const box = 'block w-full rounded-lg border bg-surface py-2.5 ps-10 pe-9 text-sm shadow-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500'
+const box = 'block h-10.5 w-full rounded-lg border bg-surface ps-10 pe-9 text-sm shadow-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500'
 </script>
 
 <template>
