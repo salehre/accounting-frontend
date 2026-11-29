@@ -8,8 +8,8 @@ const current = computed({
 </script>
 
 <template>
-  <div class="inline-flex items-center gap-1.5 text-slate-600">
-    <AppIcon name="globe" />
-    <div class="w-28"><AppSelect v-model="current" compact size="sm" :options="items" :aria-label="$t('common.language')" /></div>
+  <!-- w-32 (128px) is the width of the list that opens under it (AppSelect compact: min 128px), so both line up -->
+  <div class="w-32">
+    <AppSelect v-model="current" compact size="sm" :options="items" :aria-label="$t('common.language')" />
   </div>
 </template>

@@ -22,7 +22,7 @@ onMounted(async () => {
   try {
     const [a, d] = await Promise.all([
       api.get<Account[]>('/accounts', { activeOnly: 1 }),
-      api.get<DetailAccount[]>('/detail-accounts', { limit: 500 }),
+      api.get<DetailAccount[]>('/detail-accounts', { limit: 200 }),
     ])
     accounts.value = a.filter((x) => x.level === 3 && x.isPostable)
     details.value = (Array.isArray(d) ? d : []).filter((x) => x.isActive)

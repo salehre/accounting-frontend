@@ -82,9 +82,13 @@ onBeforeUnmount(() => clearTimeout(timer))
     </div>
 
     <div class="flex flex-wrap items-end gap-3">
+      <!-- the search comes first, then the filters; its hint sits under the box without making the column taller, so every field lines up -->
+      <div class="relative min-w-48 flex-1">
+        <AppInput v-model="search" :label="$t('treasury.filters.search')" />
+        <p class="absolute inset-s-0 top-full mt-1 text-xs text-slate-500">{{ $t('treasury.vouchers.searchHint') }}</p>
+      </div>
       <div class="w-44"><AppSelect v-model="kind" :label="$t('treasury.filters.direction')" :options="kindOptions" /></div>
       <div class="w-44"><AppSelect v-model="status" :label="$t('treasury.filters.status')" :options="statusOptions" /></div>
-      <div class="min-w-48 flex-1"><AppInput v-model="search" :label="$t('treasury.filters.search')" :hint="$t('treasury.vouchers.searchHint')" /></div>
     </div>
 
     <ErrorToast v-if="error" :message="error" @retry="load" />

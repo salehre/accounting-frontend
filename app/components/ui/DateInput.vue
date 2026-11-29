@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /**
- * A date field that opens a calendar dialog (vue3-persian-datetime-picker).
+ * A date field. Clicking it opens the "wheel" picker of vue3-persian-datetime-picker (day, month, year
+ * with a confirm and a cancel button), in a dark theme that matches the app.
  * v-model is always an ISO (Gregorian) date "YYYY-MM-DD", or "" when empty: that is what the backend stores.
- * In Persian the dialog is the Jalali calendar and the field shows the Jalali date; in English and Arabic it is Gregorian.
+ * In Persian the wheels are the Jalali calendar and the field shows the Jalali date; in English and Arabic it is Gregorian.
  *   <DateInput v-model="date" :label="..." :error="..." :hint="..." />
  * min / max (ISO) are optional.
  */
@@ -13,91 +14,173 @@ const props = defineProps<{ label: string; error?: string | null; disabled?: boo
 
 const { locale, t } = useI18n()
 const jalali = computed(() => locale.value === 'fa')
-const id = useId()
 
-// the calendar needs the browser (window): load it only when a date field is on the page
-const Picker = defineAsyncComponent(async () => {
-  const mod = (await import('vue3-persian-datetime-picker')) as unknown as { default?: { default?: unknown } }
-  return (mod.default?.default ?? mod.default ?? mod) as never
+// the picker package needs `window`, so it is loaded on the client only (this app is a pure SPA anyway)
+const PersianDatePicker = defineAsyncComponent(async () => {
+  const mod: any = await import('vue3-persian-datetime-picker')
+  return mod.default?.default ?? mod.default ?? mod
 })
 
+// a unique, selector-safe id: the picker attaches itself to the input with it
+const rawId = useId()
+const id = `date-${String(rawId).replace(/[^a-zA-Z0-9_-]/g, '')}`
+
 const pad = (n: number) => String(n).padStart(2, '0')
+const toIsoStr = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+
+// the same range the old picker had: Jalali 1300 (or 1900) up to ten years ahead
+const minDate = computed(() => props.min || (jalali.value ? '1921-03-21' : '1900-01-01'))
+const maxDate = computed(() => {
+  if (props.max) return props.max
+  const d = new Date()
+  d.setFullYear(d.getFullYear() + 10)
+  return toIsoStr(d)
+})
+
 const shown = computed(() => {
   if (!model.value) return ''
-  if (!jalali.value) return model.value
+  if (!jalali.value) return model.value.slice(0, 10)
   const j = isoToJalali(model.value)
   return j ? `${j.jy}/${pad(j.jm)}/${pad(j.jd)}` : model.value
 })
 
-// Esc closes only the calendar, never the dialog or page that holds the field
-const open = ref(false)
-function onEsc(e: KeyboardEvent) {
-  if (e.key !== 'Escape') return
-  e.stopPropagation()
-  e.preventDefault()
-  open.value = false
+function onPick(v: string | null | undefined) {
+  model.value = v ? String(v).slice(0, 10) : ''
 }
-watch(open, (v) => {
-  if (v) window.addEventListener('keydown', onEsc, true)
-  else window.removeEventListener('keydown', onEsc, true)
-})
-onBeforeUnmount(() => window.removeEventListener('keydown', onEsc, true))
 
-const input = ref<HTMLInputElement | null>(null)
-
-// Typing works too (faster than the calendar for an accountant): 1405/09/04 or 2026-11-25, Persian digits included.
-// Enter or leaving the field accepts it; Arrow Down opens the calendar for the keyboard (a mouse click opens it by itself).
-const text = ref(shown.value)
-const typedError = ref(false)
-watch(shown, (v) => { text.value = v; typedError.value = false })
-
-function commit() {
-  const t = normalizeDigits(text.value.trim())
-  if (t === '') { model.value = ''; typedError.value = false; return }
-  const m = /^(\d{3,4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(t)
-  let iso: string | null = null
-  if (m) {
-    const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])]
-    if (jalali.value) iso = jalaliToIso(y, mo, d)
-    else {
-      const dt = new Date(Date.UTC(y, mo - 1, d))
-      iso = dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d ? `${y}-${pad(mo)}-${pad(d)}` : null
-    }
-  }
-  if (iso === null || (props.min && iso < props.min) || (props.max && iso > props.max)) { typedError.value = true; return }
-  typedError.value = false
-  model.value = iso
-  text.value = shown.value
-}
-const openFromKey = () => input.value?.click()
-
-const box = 'block h-10.5 w-full rounded-lg border bg-surface ps-10 pe-9 text-sm shadow-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500'
+const box = 'block h-10.5 w-full cursor-pointer rounded-lg border bg-surface ps-10 pe-9 text-sm shadow-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500'
 </script>
 
 <template>
   <div>
     <label :for="id" class="mb-1.5 block text-sm font-medium text-slate-700">{{ label }}</label>
 
-    <div class="relative">
-      <span class="pointer-events-none absolute inset-y-0 inset-s-3 flex items-center text-slate-400"><AppIcon name="calendar" /></span>
-      <input :id="id" ref="input" v-model="text" type="text" inputmode="numeric" autocomplete="off" dir="ltr" :disabled="disabled"
-             :placeholder="placeholder ?? t('date.pick')" :aria-describedby="`${id}-msg`" :aria-invalid="error || typedError ? 'true' : undefined" aria-haspopup="dialog"
-             :class="[box, 'text-start', error || typedError ? 'border-red-400 focus:border-red-500' : 'border-slate-300 focus:border-indigo-500']"
-             @change="commit" @blur="commit" @keydown.enter.prevent="commit" @keydown.down.prevent="openFromKey">
-      <button v-if="model && !disabled" type="button" class="absolute inset-y-0 inset-e-1.5 my-auto flex size-7 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-              :aria-label="t('date.clear')" :title="t('date.clear')" @click="model = ''">
+    <div class="relative" :class="disabled ? 'pointer-events-none opacity-60' : ''">
+      <span class="pointer-events-none absolute inset-y-0 inset-s-3 z-1 flex items-center text-slate-400"><AppIcon name="calendar" /></span>
+      <input :id="id" type="text" readonly dir="ltr" autocomplete="off" :disabled="disabled" :value="shown"
+             :placeholder="placeholder ?? t('date.pick')" :aria-describedby="`${id}-msg`" :aria-invalid="error ? 'true' : undefined" aria-haspopup="dialog"
+             :class="[box, 'text-start', error ? 'border-red-400 focus:border-red-500' : 'border-slate-300 focus:border-indigo-500']">
+      <button v-if="model && !disabled" type="button" class="absolute inset-y-0 inset-e-1.5 z-1 my-auto flex size-7 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              :aria-label="t('date.clear')" :title="t('date.clear')" @click.stop="model = ''">
         <AppIcon name="x" />
       </button>
 
-      <Picker v-if="!disabled" :model-value="model" type="date" :locale="jalali ? 'fa' : 'en'" auto-submit :show-now-btn="true" color="#105e83"
-              format="YYYY-MM-DD" :display-format="jalali ? 'jYYYY/jMM/jDD' : 'YYYY-MM-DD'" :min="min" :max="max"
-              :custom-input="`#${id}`" append-to="body" :show="open" @open="open = true" @close="open = false" @update:model-value="model = ($event as string) || ''" />
+      <PersianDatePicker
+          v-if="!disabled"
+          :model-value="model"
+          type="date"
+          :locale="jalali ? 'fa' : 'en'"
+          simple
+          :show-now-btn="true"
+          color="#8fd0ee"
+          format="YYYY-MM-DD"
+          :display-format="jalali ? 'jYYYY/jMM/jDD' : 'YYYY-MM-DD'"
+          :min="minDate"
+          :max="maxDate"
+          :custom-input="`#${id}`"
+          append-to="body"
+          @update:model-value="onPick"
+      />
     </div>
 
-    <p :id="`${id}-msg`" class="mt-1 text-xs" :class="error || typedError ? 'text-red-600' : 'text-slate-500'">
+    <p :id="`${id}-msg`" class="mt-1 text-xs" :class="error ? 'text-red-600' : 'text-slate-500'">
       <template v-if="error">{{ error }}</template>
-      <template v-else-if="typedError">{{ t('date.invalid') }}</template>
       <template v-else-if="hint && !model">{{ hint }}</template>
     </p>
   </div>
 </template>
+
+<style>
+/* The picker (vue3-persian-datetime-picker) in the look of the app: dark surface (#001220), the blue
+   scale of main.css, brand blue (#105e83) for the selection. The popup is rendered in <body>
+   (append-to="body"), so these styles are global. */
+.vpd-wrapper {
+  z-index: 9999 !important; /* above the dialogs (z-50) */
+}
+
+.vpd-wrapper .vpd-content {
+  background-color: var(--color-surface) !important;
+  color: var(--color-slate-800);
+  border: 1px solid var(--color-slate-200);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important;
+  font-family: var(--font-sans),sans-serif;
+}
+
+.vpd-wrapper .vpd-header {
+  background: var(--color-brand) !important;
+  color: #fff;
+}
+
+.vpd-wrapper .vpd-simple-content .vpd-column .vpd-column-header,
+.vpd-wrapper .vpd-month-label,
+.vpd-wrapper .vpd-year-label {
+  color: var(--color-slate-900);
+  font-weight: 700;
+}
+
+.vpd-wrapper .vpd-addon-list {
+  background-color: var(--color-surface) !important;
+  border-bottom-color: var(--color-slate-200);
+}
+
+.vpd-wrapper .vpd-addon-list-item {
+  color: var(--color-slate-500);
+  border-color: transparent !important;
+  border-radius: 0.5rem;
+}
+
+.vpd-wrapper .vpd-addon-list-item:hover {
+  background-color: var(--color-slate-100) !important;
+  color: var(--color-slate-900);
+}
+
+/* the selected item: the same band the app's dropdowns use; its text colour comes from the `color` prop */
+.vpd-wrapper .vpd-addon-list-item.vpd-selected {
+  background-color: var(--color-indigo-100) !important;
+  color: var(--color-indigo-700) !important;
+  font-weight: 700;
+}
+
+.vpd-wrapper .vpd-addon-list-item[disabled='true'] {
+  color: var(--color-slate-300) !important;
+  opacity: 0.6;
+}
+
+.vpd-wrapper .vpd-up-arrow-btn,
+.vpd-wrapper .vpd-down-arrow-btn {
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-500);
+}
+
+.vpd-wrapper .vpd-actions button {
+  color: var(--color-slate-700) !important;
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+.vpd-wrapper .vpd-actions button:hover {
+  background-color: var(--color-slate-100) !important;
+  color: var(--color-slate-900) !important;
+}
+
+/* the confirm button is the primary action */
+.vpd-wrapper .vpd-actions button.vpd-ok-btn,
+.vpd-wrapper .vpd-actions button:first-child {
+  color: var(--color-indigo-700) !important;
+}
+
+.vpd-wrapper .vpd-simple-content .vpd-column .vpd-column-content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-slate-300) transparent;
+}
+
+.vpd-wrapper .vpd-simple-content .vpd-column .vpd-column-content::-webkit-scrollbar-thumb {
+  background: var(--color-slate-300);
+}
+
+.vpd-wrapper .vpd-simple-content .vpd-column .vpd-column-content::-webkit-scrollbar-track {
+  background: var(--color-slate-100);
+}
+</style>

@@ -112,10 +112,14 @@ const cards = computed(() => (['received', 'issued'] as const).map((d) => ({ key
 
     <!-- filters -->
     <div class="flex flex-wrap items-end gap-3">
+      <!-- the search comes first, then the filters; its hint sits under the box without making the column taller, so every field lines up -->
+      <div class="relative min-w-48 flex-1">
+        <AppInput v-model="search" :label="$t('treasury.filters.search')" />
+        <p class="absolute inset-s-0 top-full mt-1 text-xs text-slate-500">{{ $t('treasury.filters.searchHint') }}</p>
+      </div>
       <div class="w-44"><AppSelect v-model="direction" :label="$t('treasury.filters.direction')" :options="directionOptions" /></div>
       <div class="w-48"><AppSelect v-model="status" :label="$t('treasury.filters.status')" :options="statusOptions" /></div>
-      <div class="min-w-48 flex-1"><AppInput v-model="search" :label="$t('treasury.filters.search')" :hint="$t('treasury.filters.searchHint')" /></div>
-      <label class="mb-6 flex items-center gap-2 text-sm text-slate-700">
+      <label class="flex h-10.5 items-center gap-2 text-sm text-slate-700">
         <input v-model="overdueOnly" type="checkbox" class="size-4 rounded border-slate-300 text-indigo-700">{{ $t('treasury.filters.overdueOnly') }}
       </label>
     </div>
