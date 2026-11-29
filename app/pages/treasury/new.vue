@@ -134,8 +134,8 @@ async function submit() {
       <p class="mt-1 text-sm text-slate-600">{{ $t('treasury.newSubtitle') }}</p>
     </div>
 
-    <AppAlert v-if="lookups.error.value">{{ lookups.error.value }}</AppAlert>
-    <AppAlert v-if="formError">{{ formError }}</AppAlert>
+    <ErrorToast v-if="lookups.error.value" :message="lookups.error.value" />
+    <ErrorToast v-if="formError" :message="formError" />
 
     <form class="space-y-5 rounded-xl border border-slate-200 bg-white p-5" @submit.prevent="submit">
       <div class="grid gap-4 sm:grid-cols-2">

@@ -69,7 +69,7 @@ async function change() {
 
     <section class="rounded-xl border border-slate-200 bg-white p-5">
       <h2 class="text-base font-semibold text-slate-900">{{ $t('profile.changePassword') }}</h2>
-      <AppAlert v-if="error" class="mt-3">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
       <form class="mt-4 max-w-md space-y-4" novalidate @submit.prevent="change">
         <AppInput v-model="current" :label="$t('password.current')" type="password" ltr autocomplete="current-password" :error="errs.current" />
         <AppInput v-model="next" :label="$t('password.new')" type="password" ltr autocomplete="new-password" :hint="$t('password.rule', { n: MIN })" :error="errs.next" />

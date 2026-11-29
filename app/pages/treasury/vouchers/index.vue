@@ -87,7 +87,7 @@ onBeforeUnmount(() => clearTimeout(timer))
       <div class="min-w-48 flex-1"><AppInput v-model="search" :label="$t('treasury.filters.search')" :hint="$t('treasury.vouchers.searchHint')" /></div>
     </div>
 
-    <AppAlert v-if="error">{{ error }} <button type="button" class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="error" :message="error" @retry="load" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else-if="!data.items.length" class="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">

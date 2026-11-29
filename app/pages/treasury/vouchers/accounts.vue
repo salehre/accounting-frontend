@@ -66,11 +66,11 @@ async function save() {
       <p class="mt-1 text-sm text-slate-600">{{ $t('treasury.vouchers.money.subtitle') }}</p>
     </div>
 
-    <AppAlert v-if="loadError">{{ loadError }}</AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" />
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else-if="!loadError">
-      <AppAlert v-if="formError">{{ formError }}</AppAlert>
+      <ErrorToast v-if="formError" :message="formError" />
 
       <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
         <div v-if="canManage">

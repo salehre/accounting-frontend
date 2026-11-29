@@ -93,6 +93,7 @@ async function submit() {
       }
     }
     result.value = await api.post<PlatformCreated>('/platform/companies', body)
+    notify.success(t('platform.create.done', { name: result.value.company.name, code: result.value.company.code }))
     notify.success(t('platform.toast.created', { name: result.value.company.name }))
   } catch (e) {
     error.value = e
@@ -112,8 +113,6 @@ function finish() {
   <AppModal v-model:open="open" :title="result ? $t('platform.create.doneTitle') : $t('platform.create.title')" size="lg">
     <!-- the result: the first password is shown here once -->
     <div v-if="result" class="space-y-4">
-      <AppAlert kind="success">{{ $t('platform.create.done', { name: result.company.name, code: result.company.code }) }}</AppAlert>
-
       <div v-if="result.admin">
         <p class="mb-1 text-sm font-medium text-slate-700">{{ $t('platform.create.adminUser') }}</p>
         <SecretBox :value="result.admin.username" />
@@ -128,7 +127,7 @@ function finish() {
     </div>
 
     <form v-else class="space-y-4" novalidate @submit.prevent="submit">
-      <AppAlert v-if="topError">{{ topError }}</AppAlert>
+      <ErrorToast v-if="topError" :message="topError" />
 
       <div class="grid gap-4 sm:grid-cols-2">
         <AppInput v-model="code" :label="$t('platform.create.code')" :hint="$t('platform.create.codeHint')" :error="f('code')" ltr align-start autofocus />

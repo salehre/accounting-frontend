@@ -85,7 +85,7 @@ async function save() {
 <template>
   <AppModal v-model:open="open" :title="year ? $t('fiscal.editTitle') : $t('fiscal.addTitle')">
     <form id="fiscal-form" class="space-y-4" novalidate @submit.prevent="save">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
       <AppAlert v-if="datesLocked" kind="info">{{ $t('fiscal.datesLockedNote') }}</AppAlert>
       <AppInput v-model="title" :label="$t('fiscal.title')" :error="errs.title" :hint="$t('fiscal.titleHint')" :autofocus="true" />
       <DateInput v-model="startDate" :label="$t('fiscal.start')" :error="errs.startDate" :disabled="datesLocked" />

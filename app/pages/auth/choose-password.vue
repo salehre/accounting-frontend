@@ -3,6 +3,7 @@ definePageMeta({ layout: 'auth', path: '/choose-password' })
 
 const { t } = useI18n()
 const session = useSessionStore()
+const errorText = useErrorText()
 const logoutOpen = ref(false)
 
 const MIN = 10
@@ -21,7 +22,7 @@ async function keep() {
     await session.keepPassword()
     await navigateTo('/')
   } catch (e) {
-    error.value = toApiError(e).status === 409 ? t('password.alreadyDone') : t('errors.generic')
+    error.value = toApiError(e).status === 409 ? t('password.alreadyDone') : errorText.of(e)
     if (toApiError(e).status === 409) await navigateTo('/')
   } finally {
     loading.value = false
@@ -46,8 +47,8 @@ async function change() {
     if (err.status === 422) {
       if (err.field('currentPassword')) errs.value.current = t('password.wrongCurrent')
       else if (err.field('newPassword')) errs.value.next = err.field('newPassword')
-      else error.value = t('errors.generic')
-    } else error.value = t('errors.generic')
+      else error.value = errorText.of(e)
+    } else error.value = errorText.of(e)
   } finally {
     loading.value = false
   }
@@ -59,7 +60,7 @@ async function change() {
     <h2 class="text-lg font-semibold text-slate-900">{{ $t('password.title') }}</h2>
     <p class="text-sm text-slate-600">{{ $t('password.intro', { name: session.user?.fullName }) }}</p>
 
-    <AppAlert v-if="error">{{ error }}</AppAlert>
+    <ErrorToast v-if="error" :message="error" />
 
     <template v-if="mode === 'choose'">
       <AppButton class="w-full" :loading="loading" @click="keep">{{ $t('password.keep') }}</AppButton>

@@ -72,7 +72,7 @@ const open = (code: string) => navigateTo(`/platform/companies/${code}`)
       <div class="w-48"><AppSelect v-model="status" :label="$t('platform.companies.status')" :options="statusOptions" /></div>
     </div>
 
-    <AppAlert v-if="loadError">{{ loadError }} <button class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-white">

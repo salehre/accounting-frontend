@@ -93,7 +93,7 @@ async function submit() {
   <div class="mx-auto max-w-5xl space-y-5">
     <NuxtLink to="/treasury/books" class="inline-flex items-center gap-1 text-sm text-indigo-700 hover:underline"><AppIcon name="chevron" class="ltr:rotate-180" />{{ $t('treasury.books.title') }}</NuxtLink>
 
-    <AppAlert v-if="error">{{ error }} <button type="button" class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="error" :message="error" @retry="load" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else-if="book">
@@ -142,7 +142,7 @@ async function submit() {
 
     <AppModal v-model:open="isOpen" :title="modal === 'close' ? $t('treasury.books.closeTitle') : $t('treasury.books.voidTitle', { n: leaf?.number ?? '' })">
       <div class="space-y-4">
-        <AppAlert v-if="formError">{{ formError }}</AppAlert>
+        <ErrorToast v-if="formError" :message="formError" />
         <template v-if="modal === 'void'">
           <p class="text-sm text-slate-600">{{ $t('treasury.books.voidHint') }}</p>
           <AppInput v-model="reason" :label="$t('treasury.books.voidReason')" :error="reasonError" />

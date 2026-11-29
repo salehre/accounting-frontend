@@ -63,7 +63,7 @@ async function doClose() {
 <template>
   <AppModal v-model:open="open" :title="$t('fiscal.closeTitle', { title: year?.title ?? '' })">
     <div class="space-y-4">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
       <p v-if="loading" class="py-6 text-center text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
       <template v-if="check">
@@ -87,8 +87,8 @@ async function doClose() {
         <dl class="grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-4 text-sm">
           <div><dt class="text-xs text-slate-500">{{ $t('fiscal.posted') }}</dt><dd class="font-semibold">{{ fmt.money(check.summary.postedEntries) }}</dd></div>
           <div><dt class="text-xs text-slate-500">{{ $t('fiscal.drafts') }}</dt><dd class="font-semibold">{{ fmt.money(check.summary.draftEntries) }}</dd></div>
-          <div><dt class="text-xs text-slate-500">{{ $t('fiscal.totalDebit') }}</dt><dd class="font-semibold" dir="ltr">{{ fmt.money(check.summary.totalDebit) }}</dd></div>
-          <div><dt class="text-xs text-slate-500">{{ $t('fiscal.totalCredit') }}</dt><dd class="font-semibold" dir="ltr">{{ fmt.money(check.summary.totalCredit) }}</dd></div>
+          <div><dt class="text-xs text-slate-500">{{ $t('fiscal.totalDebit') }}</dt><dd class="rtl:text-right font-semibold" dir="ltr">{{ fmt.money(check.summary.totalDebit) }}</dd></div>
+          <div><dt class="text-xs text-slate-500">{{ $t('fiscal.totalCredit') }}</dt><dd class="rtl:text-right font-semibold" dir="ltr">{{ fmt.money(check.summary.totalCredit) }}</dd></div>
         </dl>
         <p v-if="check.canClose" class="text-sm text-slate-700">{{ $t('fiscal.closeNote') }}</p>
       </template>

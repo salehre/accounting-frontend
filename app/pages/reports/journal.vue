@@ -125,7 +125,7 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
       </div>
     </form>
 
-    <AppAlert v-if="error">{{ error }}</AppAlert>
+    <ErrorToast v-if="error" :message="error" />
 
     <template v-if="report">
       <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">

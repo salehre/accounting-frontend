@@ -150,7 +150,7 @@ const generalError = computed(() => {
       <AppButton v-if="data" @click="ask(null)">{{ $t('platform.plans.new') }}</AppButton>
     </div>
 
-    <AppAlert v-if="loadError">{{ loadError }} <button class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else-if="data" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -227,7 +227,7 @@ const generalError = computed(() => {
           <p v-if="fieldError('limits')" class="mt-1 text-xs text-red-600">{{ fieldError('limits') }}</p>
         </fieldset>
 
-        <AppAlert v-if="generalError">{{ generalError }}</AppAlert>
+        <ErrorToast v-if="generalError" :message="generalError" />
       </form>
       <template #footer>
         <AppButton variant="secondary" @click="open = false">{{ $t('common.cancel') }}</AppButton>

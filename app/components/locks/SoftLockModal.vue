@@ -66,7 +66,7 @@ async function save() {
 <template>
   <AppModal v-model:open="open" :title="$t('locks.soft.title')">
     <form class="space-y-4" novalidate @submit.prevent="save">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
       <p class="text-sm text-slate-600">{{ $t('locks.soft.explain') }}</p>
       <p v-if="current" class="text-sm text-slate-700">
         {{ $t('locks.soft.currently') }}: <b dir="ltr">{{ fmt.date(current) }}</b>

@@ -154,7 +154,7 @@ const day = (v: string) => fmt.date(v.slice(0, 10))
         </template>
         <DateInput v-model="form.until" :label="$t('platform.access.untilLabel')" :hint="$t('platform.access.untilHint')" :error="fieldError('until')" />
         <AppInput v-model="form.reason" :label="$t('platform.detail.reason')" :hint="$t('platform.detail.reasonHint')" :error="fieldError('reason')" autofocus />
-        <AppAlert v-if="generalError">{{ generalError }}</AppAlert>
+        <ErrorToast v-if="generalError" :message="generalError" />
       </form>
       <template #footer>
         <AppButton variant="secondary" @click="open = false">{{ $t('common.cancel') }}</AppButton>

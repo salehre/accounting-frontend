@@ -114,7 +114,7 @@ async function save() {
 <template>
   <AppModal v-model:open="open" size="lg" :title="editing ? $t('roles.editTitle') : $t('roles.newTitle')">
     <form id="role-form" class="space-y-5" novalidate @submit.prevent="save">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
       <AppInput v-model="name" ltr autocomplete="off" :label="$t('roles.name')" :disabled="nameLocked" :error="errs.name" :hint="nameLocked ? $t('roles.builtInFixed') : $t('roles.nameHint')" />
 
       <div>

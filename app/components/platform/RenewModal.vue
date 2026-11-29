@@ -59,7 +59,7 @@ async function submit() {
 <template>
   <AppModal v-model:open="open" :title="$t('platform.renew.title', { name: company.name })">
     <form class="space-y-4" novalidate @submit.prevent="submit">
-      <AppAlert v-if="error && !f('months') && !f('endsAt')">{{ perr.of(error) }}</AppAlert>
+      <ErrorToast :message="error && !f('months') && !f('endsAt') ? perr.of(error) : null" />
 
       <p class="text-sm text-slate-600">
         {{ company.subscription.endsAt ? $t('platform.renew.current', { date: fmt.date(company.subscription.endsAt) }) : $t('platform.renew.noEnd') }}

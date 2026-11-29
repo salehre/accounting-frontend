@@ -115,7 +115,7 @@ const danger = (a: ChequeAction) => a === 'cancel' || a === 'return' || a === 'b
   <div class="mx-auto max-w-4xl space-y-5">
     <NuxtLink to="/treasury" class="inline-flex items-center gap-1 text-sm text-indigo-700 hover:underline"><AppIcon name="chevron" class="ltr:rotate-180" />{{ $t('treasury.title') }}</NuxtLink>
 
-    <AppAlert v-if="error">{{ error }} <button type="button" class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="error" :message="error" @retry="load" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else-if="cheque">
@@ -164,7 +164,7 @@ const danger = (a: ChequeAction) => a === 'cancel' || a === 'return' || a === 'b
     <AppModal v-model:open="open" :title="action ? $t(`treasury.action.${action}`) : ''">
       <div class="space-y-4">
         <p v-if="action" class="text-sm text-slate-600">{{ $t(`treasury.actionHint.${action}`) }}</p>
-        <AppAlert v-if="formError">{{ formError }}</AppAlert>
+        <ErrorToast v-if="formError" :message="formError" />
         <DateInput v-model="date" :label="$t('treasury.form.eventDate')" :error="errs.date" />
 
         <template v-if="needsBank">

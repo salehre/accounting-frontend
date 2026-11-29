@@ -76,7 +76,7 @@ async function save() {
 <template>
   <AppModal v-model:open="open" :title="account ? $t('detail.editTitle') : $t('detail.addTitle')">
     <form id="detail-form" class="space-y-4" novalidate @submit.prevent="save">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
       <AppInput v-model="code" :label="$t('detail.code')" ltr :error="errs.code" :hint="$t('detail.codeHint')" />
       <AppInput v-model="name" :label="$t('detail.name')" :error="errs.name" :autofocus="true" />
       <AppSelect v-model="kind" :label="$t('detail.kindLabel')" :options="kindOptions" :error="errs.kind" />

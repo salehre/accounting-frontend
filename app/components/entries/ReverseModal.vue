@@ -34,7 +34,7 @@ async function submit() {
 <template>
   <AppModal v-model:open="open" :title="$t('entries.reverseTitle')">
     <form id="reverse-form" class="space-y-4" novalidate @submit.prevent="submit">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
       <p class="text-sm text-slate-700">{{ $t('entries.reverseIntro') }}</p>
       <DateInput v-model="date" :label="$t('entries.reverseDate')" :hint="$t('entries.reverseHint')" />
     </form>

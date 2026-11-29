@@ -76,7 +76,7 @@ onMounted(async () => {
       <div class="flex justify-end"><AppButton :loading="running" :disabled="ys.loading.value" @click="run">{{ $t('reports.show') }}</AppButton></div>
     </form>
 
-    <AppAlert v-if="error">{{ error }}</AppAlert>
+    <ErrorToast v-if="error" :message="error" />
 
     <template v-if="report">
       <div class="flex flex-wrap items-center justify-between gap-3">

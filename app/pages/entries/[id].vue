@@ -14,7 +14,6 @@ const id = computed(() => Number(route.params.id))
 const entry = ref<JournalEntry | null>(null)
 const loading = ref(true)
 const loadError = ref<string | null>(null)
-const notice = ref<{ kind: 'error' | 'warning'; text: string } | null>(null)
 useHead({ title: computed(() => (entry.value?.number ? t('entries.detailTitle', { n: fmt.money(entry.value.number) }) : t('entries.draftTitle'))) })
 
 const isYearEnd = computed(() => !!entry.value?.sourceType?.startsWith('year_end_'))
@@ -42,8 +41,9 @@ async function load() {
   }
 }
 onMounted(() => {
-  notice.value = flash.value
+  const n = flash.value
   flash.value = null
+  if (n) (n.kind === 'error' ? notify.error(n.text) : notify.warning(n.text))
   load()
 })
 watch(id, load)
@@ -57,7 +57,6 @@ async function doPost() {
     await api.post(`/entries/${id.value}/post`)
     notify.success(t('toast.entryPosted'))
     postOpen.value = false
-    notice.value = null
     await load()
   } catch (e) {
     postOpen.value = false
@@ -90,11 +89,10 @@ const reverseOpen = ref(false)
   <div class="mx-auto max-w-5xl space-y-4">
     <NuxtLink to="/entries" class="text-sm text-indigo-700 hover:underline">{{ $t('entries.backToList') }}</NuxtLink>
 
-    <AppAlert v-if="loadError">{{ loadError }} <button class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-else-if="loading && !entry" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-if="entry">
-      <AppAlert v-if="notice" :kind="notice.kind">{{ notice.text }}</AppAlert>
       <AppAlert v-if="isYearEnd" kind="info">{{ $t('entries.yearEndNote') }}</AppAlert>
 
       <div class="flex flex-wrap items-start justify-between gap-3">

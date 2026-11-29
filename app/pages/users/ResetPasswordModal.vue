@@ -41,7 +41,7 @@ async function save() {
 <template>
   <AppModal v-model:open="open" :title="$t('users.resetTitle', { name: user?.fullName ?? '' })">
     <form id="reset-form" class="space-y-4" novalidate @submit.prevent="save">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
       <p class="text-sm text-slate-600">{{ $t('users.resetIntro') }}</p>
       <PasswordField v-model="password" :label="$t('users.newPassword')" :error="passwordError" :hint="$t('users.passwordHint')" />
     </form>

@@ -220,14 +220,14 @@ async function save(post: boolean) {
       <p v-if="replace" class="mt-1 text-sm text-slate-600">{{ $t('entries.form.editingNote') }}</p>
     </div>
 
-    <AppAlert v-if="loadError">{{ loadError }} <button class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-else-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
     <AppAlert v-else-if="years.length === 0" kind="warning">
       {{ $t('entries.form.noOpenYear') }} <NuxtLink to="/fiscal-years" class="underline">{{ $t('menu.fiscalYears') }}</NuxtLink>
     </AppAlert>
 
     <form v-else class="space-y-4" novalidate @submit.prevent>
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
 
       <div class="grid gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
         <AppSelect v-model="yearId" :label="$t('entries.form.year')" :options="yearOptions" :error="fieldErrs.fiscalYearId" />

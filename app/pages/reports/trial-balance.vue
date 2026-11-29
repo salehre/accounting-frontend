@@ -111,7 +111,7 @@ const columns = ['opening', 'period', 'closing'] as const
       <p v-if="fieldErrs.withDetails" class="text-xs text-red-600">{{ fieldErrs.withDetails }}</p>
     </form>
 
-    <AppAlert v-if="error">{{ error }}</AppAlert>
+    <ErrorToast v-if="error" :message="error" />
     <p v-if="loadingYears" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-if="report">

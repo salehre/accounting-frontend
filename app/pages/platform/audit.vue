@@ -74,7 +74,7 @@ function detailsText(row: PlatformAuditRow): string {
       <div class="w-28"><AppSelect v-model="limit" :label="$t('platform.audit.count')" :options="limitOptions" /></div>
     </div>
 
-    <AppAlert v-if="loadError">{{ loadError }} <button class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-white">

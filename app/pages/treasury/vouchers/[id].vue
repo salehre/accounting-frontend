@@ -85,7 +85,7 @@ async function cancel() {
   <div class="mx-auto max-w-3xl space-y-5">
     <NuxtLink to="/treasury/vouchers" class="inline-flex items-center gap-1 text-sm text-indigo-700 hover:underline"><AppIcon name="chevron" class="ltr:rotate-180" />{{ $t('treasury.vouchers.title') }}</NuxtLink>
 
-    <AppAlert v-if="error">{{ error }} <button type="button" class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="error" :message="error" @retry="load" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else-if="voucher">
@@ -130,7 +130,7 @@ async function cancel() {
           <tr v-for="l in voucher.lines" :key="l.id">
             <td class="px-4 py-2.5">{{ $t(`treasury.vouchers.method.${l.method}`) }}</td>
             <td class="px-4 py-2.5"><span class="text-slate-500" dir="ltr">{{ l.accountCode }}</span> {{ l.accountName }}<span v-if="l.detailName" class="text-slate-500"> · {{ l.detailName }}</span></td>
-            <td class="px-4 py-2.5 text-slate-600" dir="ltr">{{ l.reference }}</td>
+            <td class="rtl:text-right px-4 py-2.5 text-slate-600" dir="ltr">{{ l.reference }}</td>
             <td class="px-4 py-2.5 text-end tabular-nums">{{ fmt.money(l.amount) }}</td>
           </tr>
           </tbody>
@@ -141,7 +141,7 @@ async function cancel() {
     <AppModal v-model:open="open" :title="$t('treasury.vouchers.cancelTitle')">
       <div class="space-y-4">
         <p class="text-sm text-slate-600">{{ $t('treasury.vouchers.cancelHint') }}</p>
-        <AppAlert v-if="formError">{{ formError }}</AppAlert>
+        <ErrorToast v-if="formError" :message="formError" />
         <AppInput v-model="reason" :label="$t('treasury.vouchers.cancelReason')" :error="errs.reason" :hint="$t('treasury.vouchers.cancelReasonHint')" />
         <DateInput v-model="date" :label="$t('treasury.vouchers.cancelDate')" :error="errs.date" />
       </div>

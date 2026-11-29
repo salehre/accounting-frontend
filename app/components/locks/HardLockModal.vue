@@ -135,7 +135,7 @@ async function apply() {
 <template>
   <AppModal v-model:open="open" :title="$t('locks.hard.title')">
     <div class="space-y-4">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
 
       <!-- step 1 -->
       <template v-if="step === 'pick'">
@@ -152,9 +152,9 @@ async function apply() {
 
         <dl class="grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-4 text-sm">
           <div><dt class="text-xs text-slate-500">{{ $t('fiscal.posted') }}</dt><dd class="font-semibold">{{ fmt.money(preview.summary.postedEntries) }}</dd></div>
-          <div><dt class="text-xs text-slate-500">{{ $t('locks.hard.lastEntry') }}</dt><dd class="font-semibold" dir="ltr">{{ fmt.date(preview.summary.lastEntryDate) || '—' }}</dd></div>
-          <div><dt class="text-xs text-slate-500">{{ $t('fiscal.totalDebit') }}</dt><dd class="font-semibold" dir="ltr">{{ fmt.money(preview.summary.totalDebit) }}</dd></div>
-          <div><dt class="text-xs text-slate-500">{{ $t('fiscal.totalCredit') }}</dt><dd class="font-semibold" dir="ltr">{{ fmt.money(preview.summary.totalCredit) }}</dd></div>
+          <div><dt class="text-xs text-slate-500">{{ $t('locks.hard.lastEntry') }}</dt><dd class="rtl:text-right font-semibold" dir="ltr">{{ fmt.date(preview.summary.lastEntryDate) || '—' }}</dd></div>
+          <div><dt class="text-xs text-slate-500">{{ $t('fiscal.totalDebit') }}</dt><dd class="rtl:text-right font-semibold" dir="ltr">{{ fmt.money(preview.summary.totalDebit) }}</dd></div>
+          <div><dt class="text-xs text-slate-500">{{ $t('fiscal.totalCredit') }}</dt><dd class="rtl:text-right font-semibold" dir="ltr">{{ fmt.money(preview.summary.totalCredit) }}</dd></div>
         </dl>
 
         <div v-if="preview.blockers.length" class="space-y-2">

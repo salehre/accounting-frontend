@@ -143,13 +143,40 @@ export function useErrorText() {
     return message
   }
 
-  /** One readable sentence for any error */
+  /** A 5xx answer: say what is wrong when the server tells (debug mode), otherwise say it is the server's fault */
+  function serverText(err: ApiError): string {
+    const raw = `${err.exception ?? ''} ${err.message ?? ''}`
+    if (/database "[^"]*" does not exist|SQLSTATE\[3D000\]/i.test(raw)) return t('errors.dbMissing')
+    if (/password authentication failed|SQLSTATE\[28P01\]/i.test(raw)) return t('errors.dbAuth')
+    if (/SQLSTATE\[(08006|08001|08004)\]|\[2002\]|connection refused|could not connect|connection to server/i.test(raw)) return t('errors.dbDown')
+    if (/relation "[^"]*" does not exist|SQLSTATE\[42P01\]|undefined table/i.test(raw)) return t('errors.tableMissing')
+    if (err.exception) {
+      const cls = err.exception.split('\\').pop() ?? err.exception
+      const msg = err.message.replace(/\s+/g, ' ').trim()
+      return t('errors.serverDetail', { detail: `${cls}: ${msg.length > 160 ? `${msg.slice(0, 160)}…` : msg}` })
+    }
+    return t('errors.server')
+  }
+
+  /** A message that tells the user nothing (the framework's own words, or a raw request line) */
+  const junk = (m: string) => !m || /^(request failed|server error|not found|unauthenticated\.?|bad request|forbidden|too many requests)$/i.test(m.trim()) || /^\[(GET|POST|PUT|PATCH|DELETE|HEAD)\]/.test(m)
+
+  /** One readable sentence for any error: what happened and, when it helps, what to do */
   function of(e: unknown): string {
     const err = toApiError(e)
-    if (err.status === 0) return t('errors.network')
-    if (err.status === 403) return t('errors.forbidden')
-    if (err.status === 429) return t('errors.tooManyAttempts')
-    if (err.status >= 500) return t('errors.generic')
+    const s = err.status
+    if (s === 0) return t('errors.network')
+    if (s === 401) return t('errors.sessionExpired')
+    if (s === 403) return t('errors.forbidden')
+    if (s === 413) return t('errors.tooLarge')
+    if (s === 429) return t('errors.tooManyAttempts')
+    if (s === 502 || s === 503 || s === 504) return err.exception ? serverText(err) : t('errors.unavailable')
+    if (s >= 500) return serverText(err)
+    if (s === 404 && junk(err.message)) return t('errors.notFound')
+    // a form the server rejected: say the first thing that is wrong, in the user's language
+    const first = Object.values(err.errors)[0]?.[0]
+    if (first) return text(first)
+    if (junk(err.message)) return t('errors.unknown', { status: s || '—' })
     return text(err.message)
   }
 

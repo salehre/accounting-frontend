@@ -165,8 +165,8 @@ const sign = (n: number) => (n > 0 ? 'text-emerald-700' : 'text-rose-700')
       <p class="mt-1 text-sm text-slate-600">{{ $t('bank.new_.subtitle') }}</p>
     </div>
 
-    <AppAlert v-if="loadError">{{ loadError }}</AppAlert>
-    <AppAlert v-if="formError">{{ formError }}</AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" />
+    <ErrorToast v-if="formError" :message="formError" />
 
     <!-- 1: which bank account -->
     <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-5">

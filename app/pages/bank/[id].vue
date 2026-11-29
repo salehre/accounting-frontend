@@ -135,7 +135,7 @@ const stateClass = { open: 'bg-amber-100 text-amber-800', matched: 'bg-emerald-1
   <div class="mx-auto max-w-7xl space-y-5">
     <NuxtLink to="/bank" class="inline-flex items-center gap-1 text-sm text-indigo-700 hover:underline"><AppIcon name="chevron" class="ltr:rotate-180" />{{ $t('menu.bank') }}</NuxtLink>
 
-    <AppAlert v-if="error">{{ error }} <button type="button" class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="error" :message="error" @retry="load" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else-if="statement">

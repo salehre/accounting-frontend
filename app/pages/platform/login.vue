@@ -40,7 +40,7 @@ async function submit() {
       <p class="mt-1 text-sm text-slate-600">{{ $t('platform.login.subtitle') }}</p>
     </div>
 
-    <AppAlert v-if="error">{{ error }}</AppAlert>
+    <ErrorToast v-if="error" :message="error" />
 
     <AppInput v-model="username" :label="$t('auth.username')" ltr autocomplete="username" autofocus />
     <AppInput v-model="password" :label="$t('auth.password')" type="password" no-eye ltr autocomplete="current-password" />

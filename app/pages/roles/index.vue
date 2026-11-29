@@ -76,7 +76,7 @@ async function doDelete() {
     </div>
 
     <AppAlert v-if="planLimited" kind="info">{{ $t('roles.planLimited') }}</AppAlert>
-    <AppAlert v-if="loadError">{{ loadError }} <button class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else class="grid gap-4 md:grid-cols-2">

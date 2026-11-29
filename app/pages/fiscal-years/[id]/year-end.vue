@@ -115,7 +115,7 @@ const stateColor = {
       <p class="mt-1 text-sm text-slate-600">{{ $t('yearEnd.subtitle') }}</p>
     </div>
 
-    <AppAlert v-if="loadError">{{ loadError }} <button class="underline" @click="load">{{ $t('yearEnd.retry') }}</button></AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-else-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else-if="data">

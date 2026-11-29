@@ -70,7 +70,7 @@ onMounted(async () => {
       <div class="w-44"><AppSelect v-model="status" :label="$t('entries.status')" :options="statusOptions" /></div>
     </div>
 
-    <AppAlert v-if="error">{{ error }} <button class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="error" :message="error" @retry="load" />
 
     <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
       <table class="w-full min-w-180 text-sm">

@@ -140,7 +140,7 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
       </div>
     </form>
 
-    <AppAlert v-if="error">{{ error }}</AppAlert>
+    <ErrorToast v-if="error" :message="error" />
 
     <template v-if="report">
       <div class="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm sm:grid-cols-4">

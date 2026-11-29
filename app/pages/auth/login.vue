@@ -4,6 +4,7 @@ definePageMeta({ layout: 'auth', path: '/login' })
 const { t } = useI18n()
 const config = useRuntimeConfig()
 const session = useSessionStore()
+const errorText = useErrorText()
 
 const multi = config.public.tenancy === 'multi'
 const company = ref('')
@@ -17,12 +18,13 @@ onMounted(() => { company.value = getStoredCompany() })
 
 function messageFor(e: ApiError): string {
   if (e.status === 429) return t('errors.tooManyAttempts')
+  if (e.status === 0 || e.status >= 500) return errorText.of(e)
   if (e.status === 422 && e.code === null && Object.keys(e.errors).length === 0) return t('auth.badCredentials')
   if (e.status === 401 || e.status === 422) return t('auth.badCredentials')
   if (e.status === 403 && e.code === 'account_disabled') return t('errors.accountDisabled')
   if (e.status === 0) return t('errors.network')
   if (e.status === 404 || e.status === 400) return t('auth.companyNotFound')
-  return t('errors.generic')
+  return errorText.of(e)
 }
 
 async function submit() {
@@ -49,7 +51,7 @@ async function submit() {
   <form class="space-y-4" novalidate @submit.prevent="submit">
     <h2 class="text-lg font-semibold text-slate-900">{{ $t('auth.loginTitle') }}</h2>
 
-    <AppAlert v-if="error">{{ error }}</AppAlert>
+    <ErrorToast v-if="error" :message="error" />
 
     <AppInput v-if="multi" v-model="company" :label="$t('auth.company')" :hint="$t('auth.companyHint')" ltr autocomplete="organization" />
     <AppInput v-model="username" :label="$t('auth.username')" ltr autocomplete="username" :autofocus="!multi" />

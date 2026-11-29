@@ -39,10 +39,21 @@
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
-    "network": "Could not reach the server.",
+    "network": "Could not reach the server. Check your internet connection and the server address.",
     "tooManyAttempts": "Too many failed attempts. Try again later.",
     "accountDisabled": "This account is disabled.",
-    "forbidden": "You are not allowed to do this."
+    "forbidden": "You are not allowed to do this.",
+    "server": "The server hit an internal error. Try again in a moment; if it keeps happening, contact support.",
+    "serverDetail": "Internal server error: {detail}",
+    "unavailable": "The server is temporarily unavailable (updating or busy). Try again shortly.",
+    "dbDown": "The server cannot connect to the database. Check that PostgreSQL is running and the connection settings (.env).",
+    "dbMissing": "The application database was not found on the server. Check the database name in the settings (.env) and that it has been created.",
+    "dbAuth": "The database user name or password in the server settings (.env) is wrong.",
+    "tableMissing": "The database tables have not been created. Run the migrate (or tenant:setup) command on the server.",
+    "sessionExpired": "Your session has ended. Please sign in again.",
+    "tooLarge": "The file or the data sent is larger than allowed.",
+    "notFound": "The requested item was not found; it may have been deleted.",
+    "unknown": "The request failed (error code {status}). Try again."
   },
   "limits": {
     "users": "Active users"

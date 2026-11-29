@@ -128,14 +128,14 @@ const unclassified = computed(() => groups.value.filter((g) => !g.category).leng
       <p class="mt-1 text-sm text-slate-600">{{ $t('acctSettings.subtitle') }}</p>
     </div>
 
-    <AppAlert v-if="loadError">{{ loadError }} <button class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
     <p v-else-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else>
       <section class="rounded-xl border border-slate-200 bg-white p-5">
         <h2 class="text-base font-semibold text-slate-900">{{ $t('acctSettings.technicalTitle') }}</h2>
         <p class="mt-1 text-sm text-slate-600">{{ $t('acctSettings.technicalHint') }}</p>
-        <AppAlert v-if="formError" class="mt-3">{{ formError }}</AppAlert>
+        <ErrorToast v-if="formError" :message="formError" />
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
           <div v-for="f in FIELDS" :key="f">
             <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t(`acctSettings.fields.${f}`) }}</label>

@@ -108,7 +108,7 @@ async function save() {
 <template>
   <AppModal v-model:open="open" :title="mode === 'create' ? $t('accounts.addTitle', { level: $t(`accounts.level.${level}`) }) : $t('accounts.editTitle')">
     <form id="account-form" class="space-y-4" novalidate @submit.prevent="save">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
 
       <p v-if="mode === 'create' && parent" class="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
         {{ $t('accounts.under') }}: <span dir="ltr" class="font-mono">{{ parent.code }}</span> — {{ parent.name }}

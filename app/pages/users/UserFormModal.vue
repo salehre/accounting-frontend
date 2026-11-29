@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Role, UserItem } from '~/types/api'
+import PasswordField from "~/pages/users/PasswordField.vue";
 
 const open = defineModel<boolean>('open', { default: false })
 const props = defineProps<{ user: UserItem | null; roles: Role[] }>()
@@ -86,7 +87,7 @@ async function save() {
 <template>
   <AppModal v-model:open="open" :title="editing ? $t('users.editTitle') : $t('users.newTitle')">
     <form id="user-form" class="space-y-4" novalidate @submit.prevent="save">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
       <AppInput v-model="username" ltr autocomplete="off" :label="$t('users.username')" :disabled="editing" :error="errs.username" :hint="editing ? $t('users.usernameFixed') : $t('users.usernameHint')" />
       <AppInput v-model="fullName" :label="$t('users.fullName')" :error="errs.fullName" />
       <PasswordField v-if="!editing" v-model="password" :label="$t('users.password')" :error="errs.password" :hint="$t('users.passwordHint')" />

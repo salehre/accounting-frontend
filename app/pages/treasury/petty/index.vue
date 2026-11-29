@@ -109,7 +109,7 @@ async function save() {
 
     <div class="w-44"><AppSelect v-model="status" :label="$t('treasury.filters.status')" :options="statusOptions" /></div>
 
-    <AppAlert v-if="error">{{ error }} <button type="button" class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="error" :message="error" @retry="load" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else-if="!funds.length" class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
@@ -143,7 +143,7 @@ async function save() {
 
     <AppModal v-model:open="open" :title="$t('treasury.petty.newTitle')">
       <div class="space-y-4">
-        <AppAlert v-if="formError">{{ formError }}</AppAlert>
+        <ErrorToast v-if="formError" :message="formError" />
         <AppInput v-model="name" :label="$t('treasury.petty.form.name')" :error="errs.name" />
         <div>
           <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('treasury.petty.form.account') }}</label>

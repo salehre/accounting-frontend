@@ -205,7 +205,7 @@ async function cancelExpense(x: PettyExpense) {
   <div class="mx-auto max-w-5xl space-y-5">
     <NuxtLink to="/treasury/petty" class="inline-flex items-center gap-1 text-sm text-indigo-700 hover:underline"><AppIcon name="chevron" class="ltr:rotate-180" />{{ $t('treasury.petty.title') }}</NuxtLink>
 
-    <AppAlert v-if="error">{{ error }} <button type="button" class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="error" :message="error" @retry="load" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else-if="fund">
@@ -274,7 +274,7 @@ async function cancelExpense(x: PettyExpense) {
                 <div>{{ x.description }}</div>
                 <div class="text-xs text-slate-500">{{ x.accountCode }} {{ x.accountName }}<span v-if="x.detailName"> · {{ x.detailName }}</span></div>
               </td>
-              <td class="px-3 py-2.5" dir="ltr">{{ x.receiptNo }}</td>
+              <td class="rtl:text-right px-3 py-2.5" dir="ltr">{{ x.receiptNo }}</td>
               <td class="px-3 py-2.5 text-end tabular-nums" :class="x.status === 'cancelled' ? 'line-through' : ''">{{ fmt.money(x.amount) }}</td>
               <td class="px-3 py-2.5">{{ $t(`treasury.petty.expenseStatus.${x.status}`) }}</td>
               <td class="px-3 py-2.5 text-end">
@@ -342,7 +342,7 @@ async function cancelExpense(x: PettyExpense) {
 
     <AppModal v-model:open="isOpen" :title="$t(`treasury.petty.${titleKey}`)">
       <div class="space-y-4">
-        <AppAlert v-if="formError">{{ formError }}</AppAlert>
+        <ErrorToast v-if="formError" :message="formError" />
 
         <template v-if="modal === 'fund' || modal === 'return'">
           <p class="text-sm text-slate-600">{{ modal === 'fund' ? $t('treasury.petty.fundHint', { room: fmt.money(fund?.room ?? 0) }) : $t('treasury.petty.returnHint', { cash: fmt.money(fund?.onHand ?? 0) }) }}</p>

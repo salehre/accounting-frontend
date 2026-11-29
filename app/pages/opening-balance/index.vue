@@ -115,7 +115,7 @@ const hiddenErrors = computed(() => (report.value ? report.value.errorCount - re
       <p class="mt-1 text-sm text-slate-600">{{ $t('opening.subtitle') }}</p>
     </div>
 
-    <AppAlert v-if="loadError">{{ loadError }}</AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" />
 
     <section class="rounded-xl border border-slate-200 bg-white p-5">
       <h2 class="text-base font-semibold text-slate-900">{{ $t('opening.step1') }}</h2>

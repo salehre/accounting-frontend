@@ -67,12 +67,12 @@ async function save() {
       <p class="mt-1 text-sm text-slate-600">{{ $t('treasury.settings.subtitle') }}</p>
     </div>
 
-    <AppAlert v-if="loadError">{{ loadError }}</AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <section v-else class="rounded-xl border border-slate-200 bg-white p-5">
       <AppAlert v-if="!complete" class="mb-4">{{ $t('treasury.settings.incomplete') }}</AppAlert>
-      <AppAlert v-if="formError" class="mb-4">{{ formError }}</AppAlert>
+      <ErrorToast v-if="formError" :message="formError" />
       <div class="space-y-4">
         <div v-for="k in SETTING_KEYS" :key="k">
           <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t(`treasury.settings.fields.${k}`) }}</label>

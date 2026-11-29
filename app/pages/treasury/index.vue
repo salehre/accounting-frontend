@@ -120,7 +120,7 @@ const cards = computed(() => (['received', 'issued'] as const).map((d) => ({ key
       </label>
     </div>
 
-    <AppAlert v-if="error">{{ error }} <button type="button" class="underline" @click="loadList">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="error" :message="error" @retry="loadList" />
     <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else-if="!data.items.length" class="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">

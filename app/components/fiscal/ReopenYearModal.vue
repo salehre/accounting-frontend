@@ -41,7 +41,7 @@ async function submit() {
 <template>
   <AppModal v-model:open="open" :title="$t('fiscal.reopenTitle', { title: year?.title ?? '' })">
     <form id="reopen-form" class="space-y-4" novalidate @submit.prevent="submit">
-      <AppAlert v-if="error">{{ error }}</AppAlert>
+      <ErrorToast v-if="error" :message="error" />
       <AppAlert kind="warning">{{ $t('fiscal.reopenWarning') }}</AppAlert>
       <div>
         <label for="reopen-reason" class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('fiscal.reason') }}</label>

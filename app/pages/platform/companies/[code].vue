@@ -158,7 +158,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
       <AppIcon name="chevron" class="size-4! ltr:rotate-180" />{{ $t('platform.companies.title') }}
     </NuxtLink>
 
-    <AppAlert v-if="loadError">{{ loadError }}</AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" />
     <p v-else-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else-if="company">
@@ -272,7 +272,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
       <AppModal v-model:open="renameOpen" :title="$t('platform.detail.rename')">
         <form novalidate @submit.prevent="rename">
           <AppInput v-model="renameName" :label="$t('platform.create.name')" :error="renameMsg ?? (renameError ? perr.field(renameError, 'name') : null)" autofocus />
-          <AppAlert v-if="renameError && !perr.field(renameError, 'name')" class="mt-3">{{ perr.of(renameError) }}</AppAlert>
+          <ErrorToast :message="renameError && !perr.field(renameError, 'name') ? perr.of(renameError) : null" />
         </form>
         <template #footer>
           <AppButton variant="secondary" @click="renameOpen = false">{{ $t('common.cancel') }}</AppButton>
@@ -284,7 +284,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
         <form class="space-y-3" novalidate @submit.prevent="savePlan">
           <AppSelect v-model="planValue" :label="$t('platform.create.plan')" :options="planOptions" />
           <p class="text-xs text-slate-500">{{ $t('platform.detail.planNote') }}</p>
-          <AppAlert v-if="planError">{{ perr.of(planError) }}</AppAlert>
+          <ErrorToast :message="planError ? perr.of(planError) : null" />
         </form>
         <template #footer>
           <AppButton variant="secondary" @click="planOpen = false">{{ $t('common.cancel') }}</AppButton>
@@ -296,7 +296,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
         <form class="space-y-3" novalidate @submit.prevent="suspend">
           <p class="text-sm text-slate-700">{{ $t('platform.detail.suspendMessage') }}</p>
           <AppInput v-model="suspendReason" :label="$t('platform.detail.reason')" :hint="$t('platform.detail.reasonHint')" :error="suspendMsg ?? (suspendError ? perr.field(suspendError, 'reason') : null)" autofocus />
-          <AppAlert v-if="suspendError && !perr.field(suspendError, 'reason')">{{ perr.of(suspendError) }}</AppAlert>
+          <ErrorToast :message="suspendError && !perr.field(suspendError, 'reason') ? perr.of(suspendError) : null" />
         </form>
         <template #footer>
           <AppButton variant="secondary" @click="suspendOpen = false">{{ $t('common.cancel') }}</AppButton>

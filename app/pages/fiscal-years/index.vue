@@ -79,7 +79,7 @@ async function doDelete() {
       </div>
       <AppButton v-if="canManage" @click="add"><AppIcon name="plus" />{{ $t('fiscal.add') }}</AppButton>
     </div>
-    <AppAlert v-if="loadError">{{ loadError }} <button class="underline" @click="load">{{ $t('common.retry') }}</button></AppAlert>
+    <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
 
     <div v-else class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
       <table class="w-full min-w-170 text-sm">
