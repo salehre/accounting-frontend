@@ -1,6 +1,7 @@
 export interface MenuChild {
   label: string        // full translation key, e.g. reports.trialBalance.name
   to: string
+  icon: string         // key of an icon in AppIcon.vue, shown before the label
   permission?: string
   feature?: string
 }
@@ -28,22 +29,22 @@ export const MENU: MenuItem[] = [
   {
     key: 'reports', to: '/reports', icon: 'chart', permission: 'reports.read', ready: true,
     children: [
-      { label: 'reports.trialBalance.name', to: '/reports/trial-balance' },
-      { label: 'reports.ledger.name', to: '/reports/ledger' },
-      { label: 'reports.journal.name', to: '/reports/journal' },
-      { label: 'reports.incomeStatement.name', to: '/reports/income-statement', feature: 'reports.statements' },
-      { label: 'reports.balanceSheet.name', to: '/reports/balance-sheet', feature: 'reports.statements' },
+      { label: 'reports.trialBalance.name', to: '/reports/trial-balance', icon: 'scale' },
+      { label: 'reports.ledger.name', to: '/reports/ledger', icon: 'book' },
+      { label: 'reports.journal.name', to: '/reports/journal', icon: 'journal' },
+      { label: 'reports.incomeStatement.name', to: '/reports/income-statement', icon: 'trending', feature: 'reports.statements' },
+      { label: 'reports.balanceSheet.name', to: '/reports/balance-sheet', icon: 'columns', feature: 'reports.statements' },
     ],
   },
   { key: 'bank', to: '/bank', icon: 'book', permission: 'bank.read', feature: 'bank-reconciliation', ready: true },
   {
     key: 'treasury', to: '/treasury', icon: 'book', permission: 'treasury.read', ready: true,
     children: [
-      { label: 'treasury.cheques', to: '/treasury', feature: 'treasury' },
-      { label: 'treasury.books.title', to: '/treasury/books', feature: 'treasury' },
-      { label: 'treasury.vouchers.title', to: '/treasury/vouchers', feature: 'treasury.vouchers' },
-      { label: 'treasury.petty.title', to: '/treasury/petty', feature: 'treasury.petty' },
-      { label: 'treasury.settings.title', to: '/treasury/settings', permission: 'treasury.manage', feature: 'treasury' },
+      { label: 'treasury.cheques', to: '/treasury', icon: 'cheque', feature: 'treasury' },
+      { label: 'treasury.books.title', to: '/treasury/books', icon: 'stack', feature: 'treasury' },
+      { label: 'treasury.vouchers.title', to: '/treasury/vouchers', icon: 'receipt', feature: 'treasury.vouchers' },
+      { label: 'treasury.petty.title', to: '/treasury/petty', icon: 'wallet', feature: 'treasury.petty' },
+      { label: 'treasury.settings.title', to: '/treasury/settings', icon: 'sliders', permission: 'treasury.manage', feature: 'treasury' },
     ],
   },
   { key: 'fiscalYears', to: '/fiscal-years', icon: 'calendar', permission: 'entries.read', ready: true },
@@ -53,8 +54,8 @@ export const MENU: MenuItem[] = [
   {
     key: 'users', to: '/users', icon: 'users', permission: 'users.manage', ready: true,
     children: [
-      { label: 'users.title', to: '/users' },
-      { label: 'roles.title', to: '/roles' },
+      { label: 'users.title', to: '/users', icon: 'users' },
+      { label: 'roles.title', to: '/roles', icon: 'shield' },
     ],
   },
 ]

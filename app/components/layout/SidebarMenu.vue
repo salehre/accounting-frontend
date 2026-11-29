@@ -59,9 +59,9 @@ const link = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium
             <li v-for="c in item.children" :key="c.to" class="first:pt-1">
               <NuxtLink
                   :to="c.to"
-                  class="ms-5 block rounded-lg border-s border-slate-200 py-2 pe-3 ps-4 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  class="ms-5 flex items-center gap-2.5 rounded-lg border-s border-slate-200 py-2 pe-3 ps-4 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   active-class="!border-indigo-500 !bg-indigo-50 !font-medium !text-indigo-700"
-              >{{ $t(c.label) }}</NuxtLink>
+              ><AppIcon :name="c.icon" class="size-4!" />{{ $t(c.label) }}</NuxtLink>
             </li>
           </ul>
         </div>
