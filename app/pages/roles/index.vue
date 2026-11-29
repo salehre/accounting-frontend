@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { PermissionCatalog, Role } from '~/types/api'
-import RoleFormModal from "~/pages/roles/RoleFormModal.vue";
 
 const { t, te } = useI18n()
 const api = useApi()

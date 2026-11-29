@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Role, UserItem } from '~/types/api'
-import PasswordField from "~/pages/users/PasswordField.vue";
 
 const open = defineModel<boolean>('open', { default: false })
 const props = defineProps<{ user: UserItem | null; roles: Role[] }>()

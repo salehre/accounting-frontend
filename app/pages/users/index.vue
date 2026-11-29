@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import type { Role, UserItem, UserPage } from '~/types/api'
-import UserFormModal from "~/pages/users/UserFormModal.vue";
-import ResetPasswordModal from "~/pages/users/ResetPasswordModal.vue";
 
 const { t } = useI18n()
 const api = useApi()

@@ -4,13 +4,14 @@ import { toast } from 'vue-sonner'
  * The one place that shows toasts: "saved", "deleted"... Use it like
  *   const notify = useNotify()
  *   notify.success(t('toast.accountCreated', { name }))
- * Errors that belong to a form stay inside the form; a toast is for the result of an action.
+ * A toast has the message as its id, so the same message is never shown twice at once
+ * (an error toast from <ErrorToast> and one from here share the "err:" id for that reason).
  */
 export function useNotify() {
     return {
-        success: (message: string) => toast.success(message),
-        error: (message: string) => toast.error(message, { duration: 6000 }),
-        warning: (message: string) => toast.warning(message, { duration: 6000 }),
-        info: (message: string) => toast.info(message),
+        success: (message: string) => toast.success(message, { id: message }),
+        error: (message: string) => toast.error(message, { id: `err:${message}`, duration: 6000 }),
+        warning: (message: string) => toast.warning(message, { id: message, duration: 6000 }),
+        info: (message: string) => toast.info(message, { id: message }),
     }
 }

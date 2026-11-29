@@ -94,7 +94,6 @@ async function submit() {
     }
     result.value = await api.post<PlatformCreated>('/platform/companies', body)
     notify.success(t('platform.create.done', { name: result.value.company.name, code: result.value.company.code }))
-    notify.success(t('platform.toast.created', { name: result.value.company.name }))
   } catch (e) {
     error.value = e
   } finally {
