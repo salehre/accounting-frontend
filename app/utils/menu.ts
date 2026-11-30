@@ -51,6 +51,7 @@ export const MENU: MenuItem[] = [
   { key: 'openingBalance', to: '/opening-balance', icon: 'import', permission: 'entries.write', feature: 'opening-balance', ready: true },
   { key: 'accountingSettings', to: '/settings/accounting', icon: 'settings', permission: 'accounts.read', ready: true },
   { key: 'locks', to: '/locks', icon: 'lock', permission: 'entries.read', ready: true },
+  { key: 'activity', to: '/activity', icon: 'activity', permission: 'users.manage', ready: true },
   {
     key: 'users', to: '/users', icon: 'user-cog', permission: 'users.manage', ready: true,
     children: [

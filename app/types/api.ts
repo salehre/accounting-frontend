@@ -270,6 +270,10 @@ export interface UserItem {
   id: number
   username: string
   fullName: string
+  email: string | null
+  mobile: string | null
+  jobTitle: string | null
+  note: string | null
   roleId: number
   role: string
   isActive: boolean

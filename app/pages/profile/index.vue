@@ -1,51 +1,83 @@
 <script setup lang="ts">
 import { permKey } from '~/composables/useRoleLabel'
+import type { SessionUser } from '~/types/api'
 
 const { t } = useI18n()
 const api = useApi()
 const notify = useNotify()
 const session = useSessionStore()
+const errorText = useErrorText()
 const logoutOpen = ref(false)
+const passwordOpen = ref(false)
 const roleLabel = useRoleLabel()
 useHead({ title: computed(() => t('profile.title')) })
 
-const MIN = 10
-const current = ref('')
-const next = ref('')
-const again = ref('')
-const loading = ref(false)
-const error = ref<string | null>(null)
-const errs = ref<Record<string, string | null>>({})
+// ---- my details (the job title is shown but only an administrator can change it)
+interface Details { username: string; fullName: string; email: string | null; mobile: string | null; jobTitle: string | null; note: string | null }
+const detailsLoading = ref(true)
+const detailsError = ref<string | null>(null)
+const saving = ref(false)
+const form = reactive({ username: '', fullName: '', email: '', mobile: '', jobTitle: '', note: '' })
+const original = ref<Details | null>(null)
+const derrs = ref<Record<string, string | null>>({})
+
+function fill(d: Details) {
+  original.value = d
+  form.username = d.username
+  form.fullName = d.fullName
+  form.email = d.email ?? ''
+  form.mobile = d.mobile ?? ''
+  form.jobTitle = d.jobTitle ?? ''
+  form.note = d.note ?? ''
+}
+
+onMounted(async () => {
+  try { fill(await api.get<Details>('/auth/profile')) } catch (e) { detailsError.value = errorText.of(e) } finally { detailsLoading.value = false }
+})
+
+const cleanMobile = (v: string) => normalizeDigits(v.trim()).replace(/[\s()-]/g, '')
+
+function validateDetails(): boolean {
+  derrs.value = {}
+  const u = form.username.trim().toLowerCase()
+  form.username = u
+  if (!/^[a-z0-9][a-z0-9._-]{2,49}$/.test(u)) derrs.value.username = t('users.errors.username')
+  if (!form.fullName.trim()) derrs.value.fullName = t('users.errors.nameRequired')
+  else if (form.fullName.length > 150) derrs.value.fullName = t('users.errors.nameLong')
+  if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) derrs.value.email = t('users.errors.email')
+  if (form.mobile.trim() && !/^\+?[0-9]{6,15}$/.test(cleanMobile(form.mobile))) derrs.value.mobile = t('users.errors.mobile')
+  if (form.note.length > 500) derrs.value.note = t('users.errors.noteLong')
+  return !Object.values(derrs.value).some(Boolean)
+}
+
+async function saveDetails() {
+  detailsError.value = null
+  if (!original.value || !validateDetails()) return
+  const next = {
+    username: form.username, fullName: form.fullName.trim(),
+    email: form.email.trim() || null, mobile: cleanMobile(form.mobile) || null, note: form.note.trim() || null,
+  }
+  const body: Record<string, unknown> = {}
+  for (const k of Object.keys(next) as Array<keyof typeof next>) if (next[k] !== original.value[k]) body[k] = next[k]
+  if (Object.keys(body).length === 0) return
+
+  saving.value = true
+  try {
+    fill(await api.patch<Details>('/auth/profile', body))
+    session.user = await api.get<SessionUser>('/auth/me') // the name in the header and above follows
+    notify.success(t('toast.profileSaved'))
+  } catch (e) {
+    const err = toApiError(e)
+    if (err.status === 422 && Object.keys(err.errors).length > 0) {
+      for (const [field, msgs] of Object.entries(err.errors)) derrs.value[field] = errorText.text(msgs[0] ?? '')
+    } else detailsError.value = errorText.of(e)
+  } finally {
+    saving.value = false
+  }
+}
 
 const all = computed(() => session.user?.permissions.includes('*') ?? false)
 const perms = computed(() => (session.user?.permissions ?? []).filter((p) => p !== '*'))
-
-async function change() {
-  error.value = null
-  errs.value = {}
-  if (!current.value) errs.value.current = t('password.required')
-  if (next.value.length < MIN) errs.value.next = t('password.tooShort', { n: MIN })
-  else if (next.value === current.value) errs.value.next = t('password.sameAsOld')
-  if (again.value !== next.value) errs.value.again = t('password.mismatch')
-  if (Object.values(errs.value).some(Boolean)) return
-
-  loading.value = true
-  try {
-    await api.post('/auth/change-password', { currentPassword: current.value, newPassword: next.value })
-    notify.success(t('toast.passwordChanged'))
-    current.value = next.value = again.value = ''
-  } catch (e) {
-    const err = toApiError(e)
-    if (err.status === 422) {
-      if (err.field('currentPassword')) errs.value.current = t('password.wrongCurrent')
-      else if (err.field('newPassword')) errs.value.next = err.field('newPassword')
-      else error.value = useErrorText().of(e)
-    } else if (err.status === 429) notify.error(t('errors.tooManyAttempts'))
-    else error.value = useErrorText().of(e)
-  } finally {
-    loading.value = false
-  }
-}
 </script>
 
 <template>
@@ -68,14 +100,33 @@ async function change() {
     </section>
 
     <section class="rounded-xl bg-surface p-5">
-      <h2 class="text-base font-semibold text-slate-900">{{ $t('profile.changePassword') }}</h2>
-      <ErrorToast v-if="error" :message="error" />
-      <form class="mt-4 max-w-md space-y-4" novalidate @submit.prevent="change">
-        <AppInput v-model="current" :label="$t('password.current')" type="password" ltr autocomplete="current-password" :error="errs.current" />
-        <AppInput v-model="next" :label="$t('password.new')" type="password" ltr autocomplete="new-password" :hint="$t('password.rule', { n: MIN })" :error="errs.next" />
-        <AppInput v-model="again" :label="$t('password.repeat')" type="password" ltr autocomplete="new-password" :error="errs.again" />
-        <div class="flex justify-end"><AppButton type="submit" :loading="loading">{{ $t('common.save') }}</AppButton></div>
+      <h2 class="text-base font-semibold text-slate-900">{{ $t('profile.details') }}</h2>
+      <p class="mt-1 text-sm text-slate-600">{{ $t('profile.detailsHint') }}</p>
+      <ErrorToast v-if="detailsError" :message="detailsError" class="mt-3" />
+      <p v-if="detailsLoading" class="mt-4 text-sm text-slate-500">{{ $t('common.loading') }}</p>
+      <form v-else-if="original" class="mt-4 space-y-4" novalidate @submit.prevent="saveDetails">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <AppInput v-model="form.fullName" :label="$t('users.fullName')" :error="derrs.fullName" />
+          <AppInput v-model="form.username" ltr autocomplete="off" :label="$t('users.username')" :error="derrs.username" :hint="$t('profile.usernameChange')" />
+          <AppInput v-model="form.email" ltr alignStart autocomplete="email" :label="$t('users.email')" :error="derrs.email" />
+          <AppInput v-model="form.mobile" ltr alignStart autocomplete="tel" :label="$t('users.mobile')" :error="derrs.mobile" />
+        </div>
+        <AppInput v-model="form.jobTitle" disabled :label="$t('users.jobTitle')" :hint="$t('profile.jobTitleLocked')" />
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-slate-700" for="profile-note">{{ $t('users.note') }}</label>
+          <textarea id="profile-note" v-model="form.note" rows="3" maxlength="500"
+                    class="block w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40" />
+          <p v-if="derrs.note" class="mt-1 text-xs text-red-600">{{ derrs.note }}</p>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <AppButton variant="secondary" type="button" @click="passwordOpen = true"><AppIcon name="lock" />{{ $t('profile.changePassword') }}</AppButton>
+          <AppButton type="submit" :loading="saving">{{ $t('common.save') }}</AppButton>
+        </div>
       </form>
     </section>
+
+    <div class="flex justify-end"><AppButton variant="secondary" @click="logoutOpen = true"><AppIcon name="logout" />{{ $t('auth.logout') }}</AppButton></div>
+    <LogoutConfirm v-model:open="logoutOpen" />
+    <ChangePasswordDialog v-model:open="passwordOpen" />
   </div>
 </template>

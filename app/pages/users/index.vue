@@ -116,11 +116,12 @@ function lastLogin(v: string | null): string {
     <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else class="overflow-x-auto rounded-xl bg-surface">
-      <table class="w-full min-w-205 text-sm">
+      <table class="w-full min-w-240 text-sm">
         <thead class="bg-slate-50 text-xs text-slate-500">
         <tr>
           <th class="px-4 py-3 text-start font-medium">{{ $t('users.fullName') }}</th>
           <th class="px-4 py-3 text-start font-medium">{{ $t('users.username') }}</th>
+          <th class="px-4 py-3 text-start font-medium">{{ $t('users.contact') }}</th>
           <th class="px-4 py-3 text-start font-medium">{{ $t('users.role') }}</th>
           <th class="px-4 py-3 text-start font-medium">{{ $t('users.status') }}</th>
           <th class="px-4 py-3 text-start font-medium">{{ $t('users.lastLogin') }}</th>
@@ -128,10 +129,18 @@ function lastLogin(v: string | null): string {
         </tr>
         </thead>
         <tbody>
-        <tr v-if="data.items.length === 0"><td colspan="6" class="px-4 py-10 text-center text-slate-500">{{ $t('users.empty') }}</td></tr>
+        <tr v-if="data.items.length === 0"><td colspan="7" class="px-4 py-10 text-center text-slate-500">{{ $t('users.empty') }}</td></tr>
         <tr v-for="u in data.items" :key="u.id" class="border-t border-slate-100 hover:bg-slate-50/60" :class="u.isActive ? '' : 'text-slate-400'">
-          <td class="px-4 py-2.5 font-medium">{{ u.fullName }}<span v-if="u.id === session.user?.id" class="ms-2 rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] font-normal text-indigo-700">{{ $t('users.you') }}</span></td>
+          <td class="px-4 py-2.5 font-medium">
+            {{ u.fullName }}<span v-if="u.id === session.user?.id" class="ms-2 rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] font-normal text-indigo-700">{{ $t('users.you') }}</span>
+            <span v-if="u.jobTitle" class="block text-xs font-normal text-slate-500">{{ u.jobTitle }}</span>
+          </td>
           <td class="rtl:text-right px-4 py-2.5" dir="ltr">{{ u.username }}</td>
+          <td class="px-4 py-3.5 text-xs text-slate-600" :title="u.note ?? undefined">
+            <span v-if="u.mobile" class="block" dir="ltr">{{ u.mobile }}</span>
+            <span v-if="u.email" class="block" dir="ltr">{{ u.email }}</span>
+            <span v-if="!u.mobile && !u.email" class="text-slate-300">—</span>
+          </td>
           <td class="px-4 py-2.5"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-700">{{ roleLabel(u.role) }}</span></td>
           <td class="px-4 py-2.5">
             <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="u.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'">{{ u.isActive ? $t('users.active') : $t('users.inactive') }}</span>

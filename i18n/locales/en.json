@@ -35,7 +35,8 @@
     "accountingSettings": "Accounting settings",
     "openingBalance": "Opening balances",
     "bank": "Bank reconciliation",
-    "treasury": "Treasury"
+    "treasury": "Treasury",
+    "activity": "Activity log"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -94,7 +95,9 @@
     "wrongCurrent": "The current password is wrong.",
     "alreadyDone": "This choice has already been made.",
     "show": "Show password",
-    "hide": "Hide password"
+    "hide": "Hide password",
+    "ruleMax": "At most {n} bytes",
+    "ruleDifferent": "Different from the current password"
   },
   "home": {
     "welcome": "Hello {name}",
@@ -633,6 +636,7 @@
     "categorySaved": "The type of group “{name}” was saved.",
     "openingImported": "The opening balance draft entry was created.",
     "passwordChanged": "Your password was changed.",
+    "profileSaved": "Your details were saved.",
     "noAccess": "You do not have access to this page."
   },
   "users": {
@@ -655,8 +659,13 @@
     "newPassword": "New password",
     "newTitle": "New user",
     "editTitle": "Edit user",
-    "usernameHint": "Lowercase letters, digits, dot, dash or underscore; 3 to 50 characters. It cannot be changed later.",
-    "usernameFixed": "The username cannot be changed.",
+    "usernameHint": "Lower-case Latin letters, digits, dot, dash or underscore; 3 to 50 characters.",
+    "usernameChangeHint": "After a change the user must sign in with the new user name. Their entries and history stay as they are.",
+    "email": "Email",
+    "mobile": "Mobile",
+    "jobTitle": "Job title",
+    "note": "Notes",
+    "contact": "Contact",
     "passwordHint": "At least 10 characters. The user chooses their own password at the first sign-in.",
     "showPassword": "Show",
     "generate": "Generate a password",
@@ -674,7 +683,11 @@
       "passwordLong": "The password is too long (72 bytes at most).",
       "nameRequired": "Write the full name.",
       "nameLong": "The name is too long (150 characters at most).",
-      "roleRequired": "Choose a role."
+      "roleRequired": "Choose a role.",
+      "email": "This email is not valid.",
+      "mobile": "The mobile number must be 6 to 15 digits (it may start with +).",
+      "jobTitleLong": "The job title is too long (at most 100 characters).",
+      "noteLong": "The notes are too long (at most 500 characters)."
     }
   },
   "roles": {
@@ -1007,7 +1020,18 @@
     "role": "Role",
     "permissions": "Permissions",
     "allPermissions": "All permissions (system administrator)",
-    "changePassword": "Change password"
+    "changePassword": "Change password",
+    "details": "My details",
+    "detailsHint": "Complete your contact and personal details here. Only an administrator can change your role and permissions.",
+    "usernameChange": "If you change your user name, you must sign in with the new one next time.",
+    "jobTitleLocked": "Only an administrator can set or change the job title.",
+    "pw": {
+      "step1": "Current", "step2": "New", "step3": "Repeat",
+      "intro1": "To make sure it is you, enter your current password.",
+      "intro2": "Write a new password. When every rule is green you can continue.",
+      "intro3": "Write the new password once more to be sure it was typed correctly.",
+      "next": "Next", "back": "Back", "submit": "Change password"
+    }
   },
   "errorPage": {
     "title": "Something went wrong",
@@ -1743,5 +1767,25 @@
     "closedError": "This ticket is closed.",
     "status": { "open": "Open", "answered": "Answered", "closed": "Closed" },
     "category": { "general": "General", "technical": "Technical", "billing": "Billing", "suggestion": "Suggestion" }
+  },
+  "activity": {
+    "subtitle": "Every change the users of this company make is written here; only the names of the fields are kept, never their values.",
+    "user": "User", "allUsers": "All users", "area": "Area", "allAreas": "All areas",
+    "from": "From date", "to": "To date", "time": "Time", "what": "What was done", "fields": "Fields", "ip": "IP",
+    "empty": "No activity yet.",
+    "resource": {
+      "accounts": "Account", "detail-accounts": "Detail account", "entries": "Entry", "fiscal-years": "Fiscal year",
+      "bank-statements": "Bank statement", "cheques": "Cheque", "cheque-books": "Cheque book", "petty-funds": "Petty cash fund",
+      "petty-expenses": "Petty expense", "petty-settlements": "Petty settlement", "treasury-vouchers": "Voucher",
+      "treasury": "Treasury", "opening-balance": "Opening balance", "period-locks": "Period lock", "account-categories": "Account category",
+      "accounting-settings": "Accounting settings", "users": "User", "roles": "Role", "auth": "Account"
+    },
+    "action": {
+      "create": "Created", "update": "Edited", "delete": "Deleted", "post": "Posted", "reverse": "Reversed", "close": "Closed",
+      "reopen": "Reopened", "cancel": "Cancelled", "void": "Voided leaf", "generate": "Generated", "import": "Imported", "preview": "Previewed",
+      "match": "Matched", "unmatch": "Unmatched", "auto-match": "Auto-matched", "clear": "Cleared", "unclear": "Uncleared", "finish": "Finished",
+      "fund": "Funded", "return": "Returned money", "settle": "Settled", "expenses": "Added expense", "settings": "Changed settings", "profile": "Edited own details",
+      "hard": "Hard lock", "soft": "Soft lock", "reset-password": "Reset password", "change-password": "Changed password", "keep-password": "Kept password", "logout": "Logged out"
+    }
   }
 }
