@@ -671,7 +671,7 @@
     "generate": "Generate a password",
     "selfRole": "You cannot change your own role.",
     "resetBtn": "Reset password",
-    "resetTitle": "Reset the password of {name}",
+    "resetSection": "Reset password",
     "resetIntro": "Type a temporary password and give it to the user. All their sessions are signed out now.",
     "disable": "Disable",
     "enable": "Enable",

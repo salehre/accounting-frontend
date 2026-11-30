@@ -24,8 +24,15 @@ const saving = ref(false)
 const error = ref<string | null>(null)
 const errs = ref<Record<string, string | null>>({})
 
+// ---- reset the password of the user being edited
+const resetPassword = ref('')
+const resetVisible = ref(false)
+const resetting = ref(false)
+const resetError = ref<string | null>(null)
+
 const editing = computed(() => props.user !== null)
 const isSelf = computed(() => props.user?.id === session.user?.id)
+const canReset = computed(() => editing.value && !isSelf.value)
 const roleOptions = computed(() => props.roles.map((r) => ({ value: String(r.id), label: roleLabel(r.name) })))
 
 watch(open, (v) => {
@@ -33,6 +40,9 @@ watch(open, (v) => {
   error.value = null
   errs.value = {}
   password.value = ''
+  resetPassword.value = ''
+  resetVisible.value = false
+  resetError.value = null
   username.value = props.user?.username ?? ''
   fullName.value = props.user?.fullName ?? ''
   email.value = props.user?.email ?? ''
@@ -106,6 +116,30 @@ async function save() {
     saving.value = false
   }
 }
+
+function generateReset() {
+  resetPassword.value = generatePassword()
+  resetVisible.value = true // the administrator has to see it to pass it on
+}
+
+async function doReset() {
+  if (!props.user || resetting.value) return
+  resetError.value = null
+  if (resetPassword.value.length < 10) { resetError.value = t('users.errors.passwordShort'); return }
+  if (byteLength(resetPassword.value) > 72) { resetError.value = t('users.errors.passwordLong'); return }
+  resetting.value = true
+  try {
+    await api.post(`/users/${props.user.id}/reset-password`, { newPassword: resetPassword.value })
+    notify.success(t('toast.passwordReset', { name: props.user.fullName }))
+    resetPassword.value = ''
+  } catch (e) {
+    const err = toApiError(e)
+    if (err.status === 422 && err.field('newPassword')) resetError.value = errorText.text(err.field('newPassword') ?? '')
+    else resetError.value = errorText.of(e)
+  } finally {
+    resetting.value = false
+  }
+}
 </script>
 
 <template>
@@ -118,9 +152,11 @@ async function save() {
         <AppInput v-model="email" ltr alignStart autocomplete="off" :label="$t('users.email')" :error="errs.email" />
         <AppInput v-model="mobile" ltr alignStart autocomplete="off" :label="$t('users.mobile')" :error="errs.mobile" />
       </div>
-      <AppInput v-model="jobTitle" :label="$t('users.jobTitle')" :error="errs.jobTitle" />
       <PasswordField v-if="!editing" v-model="password" :label="$t('users.password')" :error="errs.password" :hint="$t('users.passwordHint')" />
-      <AppSelect v-model="roleId" :label="$t('users.role')" :options="roleOptions" :disabled="isSelf" :error="errs.roleId" :hint="isSelf ? $t('users.selfRole') : undefined" />
+      <div class="grid gap-4 sm:grid-cols-2">
+        <AppInput v-model="jobTitle" :label="$t('users.jobTitle')" :error="errs.jobTitle" />
+        <AppSelect v-model="roleId" :label="$t('users.role')" :options="roleOptions" :disabled="isSelf" :error="errs.roleId" :hint="isSelf ? $t('users.selfRole') : undefined" />
+      </div>
       <div>
         <label class="mb-1.5 block text-sm font-medium text-slate-700" for="user-note">{{ $t('users.note') }}</label>
         <textarea id="user-note" v-model="note" rows="3" maxlength="500"
@@ -128,6 +164,26 @@ async function save() {
         <p v-if="errs.note" class="mt-1 text-xs text-red-600">{{ errs.note }}</p>
       </div>
     </form>
+
+    <!-- outside the form: its own button, so Enter here resets the password and does not save the user -->
+    <div v-if="canReset" class="mt-5 space-y-2 border-t border-slate-200 pt-5" @keydown.enter.prevent="doReset">
+      <div>
+        <h3 class="text-sm font-semibold text-slate-900">{{ $t('users.resetSection') }}</h3>
+        <p class="mt-1 text-xs text-slate-500">{{ $t('users.resetIntro') }}</p>
+      </div>
+      <div class="flex items-start gap-2">
+        <div class="min-w-0 flex-1">
+          <AppInput v-model="resetPassword" v-model:reveal="resetVisible" type="password" ltr autocomplete="new-password" :label="$t('users.newPassword')" :error="resetError" />
+        </div>
+        <AppButton variant="secondary" type="button" class="mt-6.5 h-10.5 shrink-0" :loading="resetting" :disabled="!resetPassword" @click="doReset">{{ $t('users.resetBtn') }}</AppButton>
+      </div>
+      <!-- the subtitle row of the field: the rule on one side, the random password on the other (under the reset button) -->
+      <div class="flex items-center justify-between gap-3 text-xs">
+        <span class="text-slate-500">{{ $t('users.passwordHint') }}</span>
+        <button type="button" class="shrink-0 font-medium text-indigo-700 hover:underline" @click="generateReset">{{ $t('users.generate') }}</button>
+      </div>
+    </div>
+
     <template #footer>
       <AppButton variant="secondary" @click="open = false">{{ $t('common.cancel') }}</AppButton>
       <AppButton type="submit" form="user-form" :loading="saving">{{ $t('common.save') }}</AppButton>

@@ -61,9 +61,6 @@ const formOpen = ref(false)
 const formUser = ref<UserItem | null>(null)
 function add() { formUser.value = null; formOpen.value = true }
 function edit(u: UserItem) { formUser.value = u; formOpen.value = true }
-const resetOpen = ref(false)
-const resetUser = ref<UserItem | null>(null)
-function askReset(u: UserItem) { resetUser.value = u; resetOpen.value = true }
 
 // ---- disable / enable
 const busyId = ref<number | null>(null)
@@ -125,7 +122,7 @@ function lastLogin(v: string | null): string {
           <th class="px-4 py-3 text-start font-medium">{{ $t('users.role') }}</th>
           <th class="px-4 py-3 text-start font-medium">{{ $t('users.status') }}</th>
           <th class="px-4 py-3 text-start font-medium">{{ $t('users.lastLogin') }}</th>
-          <th v-if="canManage" class="px-4 py-2.5" />
+          <th v-if="canManage" class="w-28 px-4 py-2.5" />
         </tr>
         </thead>
         <tbody>
@@ -147,14 +144,13 @@ function lastLogin(v: string | null): string {
           </td>
           <td class="rtl:text-right whitespace-nowrap px-4 py-2.5" dir="ltr">{{ lastLogin(u.lastLoginAt) }}</td>
           <td v-if="canManage" class="px-4 py-2.5">
-            <div class="flex justify-end gap-1">
-              <button class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" :title="$t('common.edit')" @click="edit(u)"><AppIcon name="edit" /></button>
-              <template v-if="u.id !== session.user?.id">
-                <button class="rounded-lg px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100" @click="askReset(u)">{{ $t('users.resetBtn') }}</button>
-                <button class="rounded-lg px-2.5 py-1.5 text-xs hover:bg-slate-100" :class="u.isActive ? 'text-red-600' : 'text-emerald-700'" :disabled="busyId === u.id" @click="toggle(u)">
-                  {{ u.isActive ? $t('users.disable') : $t('users.enable') }}
-                </button>
-              </template>
+            <div class="flex items-center gap-1">
+              <button v-if="u.id !== session.user?.id" class="rounded-lg p-2 hover:bg-slate-100 disabled:opacity-50"
+                      :class="u.isActive ? 'text-red-600' : 'text-emerald-700'" :disabled="busyId === u.id"
+                      :title="u.isActive ? $t('users.disable') : $t('users.enable')" :aria-label="u.isActive ? $t('users.disable') : $t('users.enable')" @click="toggle(u)">
+                <AppIcon name="power" />
+              </button>
+              <button class="ms-auto rounded-lg p-2 text-slate-500 hover:bg-slate-100" :title="$t('common.edit')" :aria-label="$t('common.edit')" @click="edit(u)"><AppIcon name="edit" /></button>
             </div>
           </td>
         </tr>
@@ -165,7 +161,6 @@ function lastLogin(v: string | null): string {
     <AppPagination v-if="data.total > PAGE_SIZE" v-model:page="page" :page-size="PAGE_SIZE" :total="data.total" />
 
     <UserFormModal v-model:open="formOpen" :user="formUser" :roles="roles" @saved="load" />
-    <ResetPasswordModal v-model:open="resetOpen" :user="resetUser" />
     <ConfirmDialog
         v-model:open="disableOpen"
         :title="$t('users.disableTitle', { name: disableTarget?.fullName ?? '' })"
