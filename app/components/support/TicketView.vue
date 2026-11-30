@@ -20,6 +20,7 @@ const loading = ref(true)
 const loadError = ref<string | null>(null)
 const body = ref('')
 const sending = ref(false)
+const isClosed = computed(() => ticket.value?.status === 'closed')
 
 const when = (iso: string) => new Date(iso).toLocaleString(locale.value, { dateStyle: 'medium', timeStyle: 'short' })
 
@@ -37,7 +38,7 @@ onMounted(load)
 
 async function send() {
   const text = body.value.trim()
-  if (!text) return
+  if (!text || isClosed.value) return
   sending.value = true
   try {
     ticket.value = await http.post<Ticket>(`${base}/${props.ticketId}/messages`, { body: text })
@@ -45,6 +46,7 @@ async function send() {
     notify.success(t('support.sent'))
   } catch (e) {
     notify.error(errOf(e))
+    await load() // e.g. the ticket was closed meanwhile: show its real state
   } finally {
     sending.value = false
   }
@@ -81,7 +83,7 @@ async function setClosed(closed: boolean) {
         </div>
         <div class="flex items-center gap-2">
           <TicketStatus :status="ticket.status" />
-          <AppButton v-if="ticket.status !== 'closed'" variant="secondary" @click="setClosed(true)">{{ $t('support.close') }}</AppButton>
+          <AppButton v-if="!isClosed" variant="secondary" @click="setClosed(true)">{{ $t('support.close') }}</AppButton>
           <AppButton v-else-if="platform" variant="secondary" @click="setClosed(false)">{{ $t('support.reopen') }}</AppButton>
         </div>
       </div>
@@ -96,7 +98,11 @@ async function setClosed(closed: boolean) {
         </div>
       </div>
 
-      <form class="space-y-3 rounded-xl bg-surface p-5" @submit.prevent="send">
+      <p v-if="isClosed" class="rounded-xl bg-surface px-5 py-4 text-center text-sm text-slate-600">
+        {{ $t(platform ? 'support.closedNotePlatform' : 'support.closedNote') }}
+      </p>
+
+      <form v-else class="space-y-3 rounded-xl bg-surface p-5" @submit.prevent="send">
         <textarea v-model="body" rows="4" maxlength="5000" :placeholder="$t('support.replyPlaceholder')" :aria-label="$t('support.replyPlaceholder')"
                   class="block w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40" />
         <div class="flex justify-end">

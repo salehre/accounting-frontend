@@ -11,7 +11,7 @@ const links = [
   { to: '/platform', label: 'platform.nav.companies', icon: 'globe', match: (p: string) => p === '/platform' || p.startsWith('/platform/companies') },
   { to: '/platform/plans', label: 'platform.nav.plans', icon: 'list', match: (p: string) => p === '/platform/plans' },
   { to: '/platform/tickets', label: 'platform.nav.tickets', icon: 'support', match: (p: string) => p.startsWith('/platform/tickets') },
-  { to: '/platform/audit', label: 'platform.nav.audit', icon: 'search', match: (p: string) => p === '/platform/audit' },
+  { to: '/platform/audit', label: 'platform.nav.audit', icon: 'history', match: (p: string) => p === '/platform/audit' },
 ]
 
 // On a small screen the menu is a drawer: while it is closed it must not be reachable with the Tab key

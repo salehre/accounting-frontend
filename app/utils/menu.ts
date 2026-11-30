@@ -23,22 +23,22 @@ export interface MenuItem {
  */
 export const MENU: MenuItem[] = [
   { key: 'dashboard', to: '/', icon: 'home', ready: true },
-  { key: 'accounts', to: '/accounts', icon: 'list', permission: 'accounts.read', ready: true },
-  { key: 'detailAccounts', to: '/detail-accounts', icon: 'users', permission: 'accounts.read', ready: true },
+  { key: 'accounts', to: '/accounts', icon: 'tree', permission: 'accounts.read', ready: true },
+  { key: 'detailAccounts', to: '/detail-accounts', icon: 'contacts', permission: 'accounts.read', ready: true },
   { key: 'entries', to: '/entries', icon: 'book', permission: 'entries.read', ready: true },
   {
     key: 'reports', to: '/reports', icon: 'chart', permission: 'reports.read', ready: true,
     children: [
       { label: 'reports.trialBalance.name', to: '/reports/trial-balance', icon: 'scale' },
-      { label: 'reports.ledger.name', to: '/reports/ledger', icon: 'book' },
+      { label: 'reports.ledger.name', to: '/reports/ledger', icon: 'ledger' },
       { label: 'reports.journal.name', to: '/reports/journal', icon: 'journal' },
       { label: 'reports.incomeStatement.name', to: '/reports/income-statement', icon: 'trending', feature: 'reports.statements' },
       { label: 'reports.balanceSheet.name', to: '/reports/balance-sheet', icon: 'columns', feature: 'reports.statements' },
     ],
   },
-  { key: 'bank', to: '/bank', icon: 'book', permission: 'bank.read', feature: 'bank-reconciliation', ready: true },
+  { key: 'bank', to: '/bank', icon: 'bank', permission: 'bank.read', feature: 'bank-reconciliation', ready: true },
   {
-    key: 'treasury', to: '/treasury', icon: 'book', permission: 'treasury.read', ready: true,
+    key: 'treasury', to: '/treasury', icon: 'coins', permission: 'treasury.read', ready: true,
     children: [
       { label: 'treasury.cheques', to: '/treasury', icon: 'cheque', feature: 'treasury' },
       { label: 'treasury.books.title', to: '/treasury/books', icon: 'stack', feature: 'treasury' },
@@ -48,11 +48,11 @@ export const MENU: MenuItem[] = [
     ],
   },
   { key: 'fiscalYears', to: '/fiscal-years', icon: 'calendar', permission: 'entries.read', ready: true },
-  { key: 'openingBalance', to: '/opening-balance', icon: 'download', permission: 'entries.write', feature: 'opening-balance', ready: true },
-  { key: 'accountingSettings', to: '/settings/accounting', icon: 'menu', permission: 'accounts.read', ready: true },
+  { key: 'openingBalance', to: '/opening-balance', icon: 'import', permission: 'entries.write', feature: 'opening-balance', ready: true },
+  { key: 'accountingSettings', to: '/settings/accounting', icon: 'settings', permission: 'accounts.read', ready: true },
   { key: 'locks', to: '/locks', icon: 'lock', permission: 'entries.read', ready: true },
   {
-    key: 'users', to: '/users', icon: 'users', permission: 'users.manage', ready: true,
+    key: 'users', to: '/users', icon: 'user-cog', permission: 'users.manage', ready: true,
     children: [
       { label: 'users.title', to: '/users', icon: 'users' },
       { label: 'roles.title', to: '/roles', icon: 'shield' },

@@ -991,7 +991,8 @@
       "noRows": "The file has no row with an amount.",
       "notBalanced": "The balances do not add up: total debit {debit}, total credit {credit} (difference {diff}).",
       "ticket_not_found": "Ticket not found.",
-      "company_not_found": "Company not found."
+      "company_not_found": "Company not found.",
+      "ticket_closed": "This ticket is closed; reopen it first."
     },
     "warnings": {
       "earlier_year_exists": "An earlier fiscal year exists. Normally its year-end entries create the opening balances of this year.",
@@ -1737,6 +1738,9 @@
     "empty": "You have not opened any ticket yet.", "emptyPlatform": "No tickets.",
     "openCount": "{n} ticket(s) waiting for your answer.", "all": "All", "search": "Search (subject, company, user)", "company": "Company",
     "notFound": "Ticket not found.", "unavailable": "Tickets are not available in this installation; use the contact details.",
+    "closedNote": "This ticket is closed and cannot receive messages. If you need more help, open a new ticket.",
+    "closedNotePlatform": "This ticket is closed. Reopen it before replying.",
+    "closedError": "This ticket is closed.",
     "status": { "open": "Open", "answered": "Answered", "closed": "Closed" },
     "category": { "general": "General", "technical": "Technical", "billing": "Billing", "suggestion": "Suggestion" }
   }
