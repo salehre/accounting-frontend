@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Account, DetailAccount } from '~/types/api'
+import type { Account } from '~/types/api'
 import type { BankStatement } from '~/types/bank'
 import type { Mapping } from '~/utils/bankImport'
 
@@ -12,28 +12,20 @@ useHead({ title: computed(() => t('bank.newTitle')) })
 
 // ---- the account of the bank
 const accounts = ref<Account[]>([])
-const details = ref<DetailAccount[]>([])
 const loadError = ref<string | null>(null)
 const accountId = ref<number | string | null>(null)
-const detailId = ref<number | string | null>(null)
+const detailId = ref<number | null>(null)
 const title = ref('')
 
 onMounted(async () => {
   try {
-    const [a, d] = await Promise.all([
-      api.get<Account[]>('/accounts', { activeOnly: 1 }),
-      api.get<DetailAccount[]>('/detail-accounts', { limit: 200 }),
-    ])
+    const a = await api.get<Account[]>('/accounts', { activeOnly: 1 })
     accounts.value = a.filter((x) => x.level === 3 && x.isPostable)
-    details.value = (Array.isArray(d) ? d : []).filter((x) => x.isActive)
   } catch (e) {
     loadError.value = errorText.of(e)
   }
 })
 const accountOptions = computed(() => accounts.value.map((a) => ({ value: a.id, label: `${a.code} ${a.name}` })))
-const detailOptions = computed(() => [...details.value]
-    .sort((x, y) => Number(y.kind === 'bank') - Number(x.kind === 'bank'))
-    .map((d) => ({ value: d.id, label: `${d.code} ${d.name}`, sub: d.kind === 'bank' ? t('bank.new_.bankKind') : undefined })))
 
 // ---- the file
 const fileInput = ref<HTMLInputElement | null>(null)
@@ -169,7 +161,7 @@ const sign = (n: number) => (n > 0 ? 'text-emerald-700' : 'text-rose-700')
     <ErrorToast v-if="formError" :message="formError" />
 
     <!-- 1: which bank account -->
-    <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
+    <section class="space-y-4 rounded-xl bg-surface p-5">
       <h2 class="text-base font-semibold text-slate-900">{{ $t('bank.new_.step1') }}</h2>
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
@@ -180,7 +172,7 @@ const sign = (n: number) => (n > 0 ? 'text-emerald-700' : 'text-rose-700')
         </div>
         <div>
           <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('bank.new_.detail') }}</label>
-          <ComboBox v-model="detailId" :options="detailOptions" :aria-label="$t('bank.new_.detail')" :placeholder="$t('bank.new_.detailPlaceholder')" />
+          <DetailPicker v-model="detailId" :aria-label="$t('bank.new_.detail')" :placeholder="$t('bank.new_.detailPlaceholder')" />
           <p class="mt-1 text-xs text-slate-500">{{ $t('bank.new_.detailHint') }}</p>
         </div>
         <div class="sm:col-span-2">
@@ -190,7 +182,7 @@ const sign = (n: number) => (n > 0 ? 'text-emerald-700' : 'text-rose-700')
     </section>
 
     <!-- 2: the file -->
-    <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
+    <section class="space-y-4 rounded-xl bg-surface p-5">
       <h2 class="text-base font-semibold text-slate-900">{{ $t('bank.new_.step2') }}</h2>
       <p class="text-sm text-slate-600">{{ $t('bank.new_.signHint') }}</p>
 

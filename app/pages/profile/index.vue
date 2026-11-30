@@ -77,8 +77,5 @@ async function change() {
         <div class="flex justify-end"><AppButton type="submit" :loading="loading">{{ $t('common.save') }}</AppButton></div>
       </form>
     </section>
-
-    <div class="flex justify-end"><AppButton variant="secondary" @click="logoutOpen = true"><AppIcon name="logout" />{{ $t('auth.logout') }}</AppButton></div>
-    <LogoutConfirm v-model:open="logoutOpen" />
   </div>
 </template>

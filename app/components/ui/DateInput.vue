@@ -57,7 +57,7 @@ const box = 'block h-10.5 w-full cursor-pointer rounded-lg border bg-surface ps-
 
     <div class="relative" :class="disabled ? 'pointer-events-none opacity-60' : ''">
       <span class="pointer-events-none absolute inset-y-0 inset-s-3 z-1 flex items-center text-slate-400"><AppIcon name="calendar" /></span>
-      <input :id="id" type="text" readonly dir="ltr" autocomplete="off" :disabled="disabled" :value="shown"
+      <input :id="id" type="text" readonly autocomplete="off" :disabled="disabled" :value="shown"
              :placeholder="placeholder ?? t('date.pick')" :aria-describedby="`${id}-msg`" :aria-invalid="error ? 'true' : undefined" aria-haspopup="dialog"
              :class="[box, 'text-start', error ? 'border-red-400 focus:border-red-500' : 'border-slate-300 focus:border-indigo-500']">
       <button v-if="model && !disabled" type="button" class="absolute inset-y-0 inset-e-1.5 z-1 my-auto flex size-7 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700"

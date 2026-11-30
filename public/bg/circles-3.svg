@@ -1,1 +1,12 @@
-<svg id="visual" viewBox="0 0 900 600" width="900" height="600" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"><rect x="0" y="0" width="900" height="600" fill="#002641"></rect><g fill="#105e83"><circle r="104" cx="236" cy="351"></circle><circle r="20" cx="774" cy="320"></circle><circle r="77" cx="490" cy="488"></circle><circle r="40" cx="803" cy="593"></circle><circle r="98" cx="154" cy="567"></circle><circle r="57" cx="270" cy="62"></circle></g></svg>
+<svg id="visual" viewBox="0 0 900 600" width="900" height="600" xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
+    <rect x="0" y="0" width="900" height="600" fill="#00182b"></rect>
+    <g fill="#093d57">
+        <circle r="104" cx="236" cy="351"></circle>
+        <circle r="20" cx="774" cy="320"></circle>
+        <circle r="77" cx="490" cy="488"></circle>
+        <circle r="40" cx="803" cy="593"></circle>
+        <circle r="98" cx="154" cy="567"></circle>
+        <circle r="57" cx="270" cy="62"></circle>
+    </g>
+</svg>

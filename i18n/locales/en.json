@@ -989,7 +989,9 @@
       "yearClosed": "This fiscal year is closed. Reopen it first.",
       "already": "Opening balances were already imported into this fiscal year. Delete that draft entry first to import again.",
       "noRows": "The file has no row with an amount.",
-      "notBalanced": "The balances do not add up: total debit {debit}, total credit {credit} (difference {diff})."
+      "notBalanced": "The balances do not add up: total debit {debit}, total credit {credit} (difference {diff}).",
+      "ticket_not_found": "Ticket not found.",
+      "company_not_found": "Company not found."
     },
     "warnings": {
       "earlier_year_exists": "An earlier fiscal year exists. Normally its year-end entries create the opening balances of this year.",
@@ -1043,7 +1045,8 @@
     "nav": {
       "companies": "Companies",
       "plans": "Plans",
-      "audit": "Change log"
+      "audit": "Change log",
+      "tickets": "Tickets"
     },
     "state": {
       "active": "Active",
@@ -1721,5 +1724,20 @@
         "closed": "Cheque book closed."
       }
     }
+  },
+  "support": {
+    "title": "Contact us",
+    "platformTitle": "Support tickets",
+    "subtitle": "Open a ticket for any question or problem; the answer appears here.",
+    "email": "Email", "phone": "Phone", "hours": "Support hours",
+    "newTicket": "New ticket", "subject": "Subject", "categoryLabel": "Category", "statusLabel": "Status", "lastActivity": "Last activity",
+    "bodyPlaceholder": "Describe your problem or question…", "replyPlaceholder": "Write your reply…",
+    "send": "Send", "sent": "Message sent.", "created": "Ticket created.",
+    "close": "Close ticket", "reopen": "Reopen", "team": "Support team",
+    "empty": "You have not opened any ticket yet.", "emptyPlatform": "No tickets.",
+    "openCount": "{n} ticket(s) waiting for your answer.", "all": "All", "search": "Search (subject, company, user)", "company": "Company",
+    "notFound": "Ticket not found.", "unavailable": "Tickets are not available in this installation; use the contact details.",
+    "status": { "open": "Open", "answered": "Answered", "closed": "Closed" },
+    "category": { "general": "General", "technical": "Technical", "billing": "Billing", "suggestion": "Suggestion" }
   }
 }

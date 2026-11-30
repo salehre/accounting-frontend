@@ -6,7 +6,7 @@
 
   /* The look of the app: a dark blue page (#002641) with circles (#105e83); cards, dialogs and the
      layout are darker (#001220); #105e83 is also the focus colour. */
-  --color-page: #002641;
+  --color-page: #00182b;
   --color-surface: #001220;
   --color-brand: #105e83;
   --color-primary-hover: #0c4a66;
@@ -269,4 +269,67 @@
     scrollbar-width: thin;
     scrollbar-color: var(--color-slate-300) transparent;
   }
+}
+
+
+/* ---- checkboxes and radio buttons: our own look instead of the browser's.
+   Not inside a @layer on purpose: it must also win over size-4 / rounded / border-slate-300 classes that are already on the inputs. */
+input[type='checkbox'],
+input[type='radio'] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  flex-shrink: 0;
+  place-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  vertical-align: middle;
+  cursor: pointer;
+  border: 1.5px solid #6389a8;
+  border-radius: 0.3125rem;
+  background-color: #002641;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+input[type='radio'] { border-radius: 9999px; }
+
+input[type='checkbox']:hover:not(:disabled),
+input[type='radio']:hover:not(:disabled) { border-color: #8fb0c8; }
+
+input[type='checkbox']:checked,
+input[type='radio']:checked,
+input[type='checkbox']:indeterminate {
+  border-color: #105e83;
+  background-color: #105e83;
+}
+input[type='checkbox']:checked:hover:not(:disabled),
+input[type='radio']:checked:hover:not(:disabled),
+input[type='checkbox']:indeterminate:hover:not(:disabled) {
+  border-color: #3d9cc7;
+  background-color: #0c4a66;
+}
+
+/* the white tick, the dash for "some are selected", and the dot of a radio button */
+input[type='checkbox']:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 8.4l2.7 2.7 5.7-6.2'/%3E%3C/svg%3E");
+}
+input[type='checkbox']:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4.5 8h7'/%3E%3C/svg%3E");
+}
+input[type='radio']:checked {
+  background-image: radial-gradient(circle, #fff 0 32%, transparent 36%);
+}
+
+input[type='checkbox']:focus-visible,
+input[type='radio']:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(16 94 131 / 0.55);
+}
+input[type='checkbox']:disabled,
+input[type='radio']:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
