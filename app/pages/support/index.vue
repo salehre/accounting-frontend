@@ -58,9 +58,18 @@ async function submit() {
     <ErrorToast v-if="error" :message="error" @retry="load" />
 
     <section v-if="info" class="grid gap-4 rounded-xl bg-surface p-5 text-sm sm:grid-cols-3">
-      <div v-if="info.email"><div class="text-xs text-slate-500">{{ $t('support.email') }}</div><a :href="`mailto:${info.email}`" class="font-medium text-indigo-700 hover:underline" dir="ltr">{{ info.email }}</a></div>
-      <div v-if="info.phone"><div class="text-xs text-slate-500">{{ $t('support.phone') }}</div><a :href="`tel:${info.phone}`" class="font-medium text-indigo-700 hover:underline" dir="ltr">{{ info.phone }}</a></div>
-      <div v-if="info.hours"><div class="text-xs text-slate-500">{{ $t('support.hours') }}</div><div class="font-medium text-slate-800">{{ info.hours }}</div></div>
+      <div v-if="info.email" class="flex items-start gap-3">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700"><AppIcon name="mail" /></span>
+        <div class="min-w-0"><div class="text-xs pb-1 text-slate-500">{{ $t('support.email') }}</div><a :href="`mailto:${info.email}`" class="block truncate font-medium text-indigo-700 hover:underline" dir="ltr">{{ info.email }}</a></div>
+      </div>
+      <div v-if="info.phone" class="flex items-start gap-3">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700"><AppIcon name="phone" /></span>
+        <div class="min-w-0"><div class="text-xs pb-1 text-slate-500">{{ $t('support.phone') }}</div><a :href="`tel:${info.phone}`" class="block font-medium text-indigo-700 hover:underline" dir="ltr">{{ info.phone }}</a></div>
+      </div>
+      <div v-if="info.hours" class="flex items-start gap-3">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700"><AppIcon name="clock" /></span>
+        <div class="min-w-0"><div class="text-xs pb-1 text-slate-500">{{ $t('support.hours') }}</div><div class="font-medium text-slate-800">{{ info.hours }}</div></div>
+      </div>
     </section>
 
     <form v-if="formOpen && info?.enabled" class="space-y-4 rounded-xl bg-surface p-5" @submit.prevent="submit">
