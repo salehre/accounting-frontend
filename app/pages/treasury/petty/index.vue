@@ -41,7 +41,7 @@ watch(status, () => { void load() })
 const open = ref(false)
 const name = ref('')
 const accountId = ref<number | string | null>(null)
-const custodianId = ref<number | string | null>(null)
+const custodianId = ref<number | null>(null)
 const ceiling = ref<number | null>(null)
 const busy = ref(false)
 const formError = ref<string | null>(null)
@@ -110,25 +110,7 @@ async function save() {
     <div class="w-44"><AppSelect v-model="status" :label="$t('treasury.filters.status')" :options="statusOptions" /></div>
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
-    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div v-for="i in 6" :key="i" class="space-y-3 rounded-xl bg-surface p-5 shadow-sm">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex-1">
-              <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 55%" />
-              <div class="bg-slate-200 h-3 rounded mt-1" style="width: 35%" />
-            </div>
-            <div class="bg-slate-200 h-6 rounded-full" style="width: 4rem" />
-          </div>
-          <div>
-            <div class="bg-slate-200 h-3 rounded" style="width: 4rem" />
-            <div class="bg-slate-200 h-7 rounded mt-1" style="width: 60%" />
-          </div>
-          <div class="bg-slate-200 h-2 rounded-full" style="width: 100%" />
-          <div class="flex justify-between"><div class="bg-slate-200 h-3 rounded" style="width: 30%" /><div class="bg-slate-200 h-3 rounded" style="width: 30%" /></div>
-        </div>
-      </div>
-    </div>
+    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else-if="!funds.length" class="rounded-xl border border-dashed border-slate-300 bg-surface p-10 text-center">
       <p class="font-medium text-slate-800">{{ $t('treasury.petty.empty') }}</p>
@@ -171,7 +153,7 @@ async function save() {
         </div>
         <div>
           <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('treasury.petty.form.custodian') }}</label>
-          <ComboBox v-model="custodianId" :options="lookups.detailOptions.value" :invalid="!!errs.custodianDetailId"
+          <DetailPicker v-model="custodianId" :invalid="!!errs.custodianDetailId"
                     :aria-label="$t('treasury.petty.form.custodian')" :placeholder="$t('treasury.form.detailPlaceholder')" />
           <p v-if="errs.custodianDetailId" class="mt-1 text-xs text-red-600">{{ errs.custodianDetailId }}</p>
         </div>

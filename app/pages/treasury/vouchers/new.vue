@@ -27,7 +27,7 @@ const todayIso = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60
 const kind = ref<VoucherKind>(route.query.kind === 'payment' ? 'payment' : 'receipt')
 const date = ref(todayIso())
 const partyAccountId = ref<number | string | null>(null)
-const partyDetailId = ref<number | string | null>(null)
+const partyDetailId = ref<number | null>(null)
 const description = ref('')
 
 // One id for this form: a second click, or a retry after a lost answer, returns the first voucher instead of making another.
@@ -122,7 +122,7 @@ async function submit() {
         </div>
         <div>
           <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('treasury.form.partyDetail') }}</label>
-          <ComboBox v-model="partyDetailId" :options="lookups.detailOptions.value" :invalid="!!errs.partyDetailId"
+          <DetailPicker v-model="partyDetailId" :invalid="!!errs.partyDetailId"
                     :aria-label="$t('treasury.form.partyDetail')" :placeholder="$t('treasury.form.detailPlaceholder')" />
           <p v-if="errs.partyDetailId" class="mt-1 text-xs text-red-600">{{ errs.partyDetailId }}</p>
         </div>

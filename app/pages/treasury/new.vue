@@ -57,9 +57,9 @@ const issueDate = ref(todayIso())
 const dueDate = ref('')
 const date = ref(todayIso())
 const counterpartyAccountId = ref<number | string | null>(null)
-const counterpartyDetailId = ref<number | string | null>(null)
+const counterpartyDetailId = ref<number | null>(null)
 const bankAccountId = ref<number | string | null>(null)
-const bankDetailId = ref<number | string | null>(null)
+const bankDetailId = ref<number | null>(null)
 const description = ref('')
 
 const issued = computed(() => direction.value === 'issued')
@@ -168,7 +168,7 @@ async function submit() {
         </div>
         <div>
           <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('treasury.form.partyDetail') }}</label>
-          <ComboBox v-model="counterpartyDetailId" :options="lookups.detailOptions.value" :invalid="!!errs.counterpartyDetailId"
+          <DetailPicker v-model="counterpartyDetailId" :invalid="!!errs.counterpartyDetailId"
                     :aria-label="$t('treasury.form.partyDetail')" :placeholder="$t('treasury.form.detailPlaceholder')" />
           <p v-if="errs.counterpartyDetailId" class="mt-1 text-xs text-red-600">{{ errs.counterpartyDetailId }}</p>
         </div>
@@ -182,7 +182,7 @@ async function submit() {
           </div>
           <div>
             <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('treasury.form.bankDetail') }}</label>
-            <ComboBox v-model="bankDetailId" :options="lookups.bankDetailOptions.value" :aria-label="$t('treasury.form.bankDetail')" :placeholder="$t('treasury.form.detailPlaceholder')" />
+            <DetailPicker v-model="bankDetailId" :aria-label="$t('treasury.form.bankDetail')" :placeholder="$t('treasury.form.detailPlaceholder')" />
           </div>
         </template>
 

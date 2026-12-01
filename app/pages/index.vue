@@ -65,10 +65,14 @@ const actions = computed(() => [
       <p class="mt-1 text-sm text-slate-600">{{ $t('home.subtitle') }}</p>
     </div>
 
-    <div v-if="actions.length" class="flex flex-wrap gap-2">
+    <div v-if="actions.length" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
       <NuxtLink v-for="a in actions" :key="a.to" :to="a.to"
-                class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-surface px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700">
-        <AppIcon :name="a.icon" />{{ $t(a.label) }}
+                class="group relative flex min-h-36 flex-col justify-between overflow-hidden rounded-xl bg-brand p-5 text-white transition hover:-translate-y-0.5 hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+        <!-- decorative corner -->
+        <span class="pointer-events-none absolute -inset-e-7 -top-7 size-24 rounded-full bg-white/10 transition group-hover:scale-110" aria-hidden="true" />
+        <span class="pointer-events-none absolute -inset-e-5 -top-5 size-16 rounded-full bg-[#2a8fb8]/70" aria-hidden="true" />
+        <AppIcon :name="a.icon" class="size-8!" />
+        <span class="text-base font-semibold leading-snug">{{ $t(a.label) }}</span>
       </NuxtLink>
     </div>
 

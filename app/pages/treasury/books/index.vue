@@ -42,7 +42,7 @@ const name = ref('')
 const bankName = ref('')
 const branch = ref('')
 const accountId = ref<number | string | null>(null)
-const detailId = ref<number | string | null>(null)
+const detailId = ref<number | null>(null)
 const firstNumber = ref('')
 const leafCount = ref('25')
 const busy = ref(false)
@@ -119,26 +119,7 @@ async function save() {
     <div class="w-44"><AppSelect v-model="status" :label="$t('treasury.filters.status')" :options="statusOptions" /></div>
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
-    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div v-for="i in 6" :key="i" class="space-y-3 rounded-xl bg-surface p-5 shadow-sm">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex-1">
-              <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 50%" />
-              <div class="bg-slate-200 h-3 rounded mt-1" style="width: 65%" />
-            </div>
-            <div class="bg-slate-200 h-6 rounded-full" style="width: 4rem" />
-          </div>
-          <div class="flex gap-1">
-            <div class="bg-slate-200 h-2 rounded-full" style="width: 30%" />
-            <div class="bg-slate-200 h-2 rounded-full" style="width: 8%" />
-            <div class="bg-slate-200 h-2 flex-1 rounded-full" style="width: 0" />
-          </div>
-          <div class="flex justify-between"><div class="bg-slate-200 h-3 rounded" style="width: 22%" /><div class="bg-slate-200 h-3 rounded" style="width: 22%" /><div class="bg-slate-200 h-3 rounded" style="width: 22%" /></div>
-          <div class="bg-slate-200 h-3 rounded" style="width: 30%" />
-        </div>
-      </div>
-    </div>
+    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else-if="!books.length" class="rounded-xl border border-dashed border-slate-300 bg-surface p-10 text-center">
       <p class="font-medium text-slate-800">{{ $t('treasury.books.empty') }}</p>
@@ -183,7 +164,7 @@ async function save() {
         </div>
         <div>
           <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('treasury.form.bankDetail') }}</label>
-          <ComboBox v-model="detailId" :options="lookups.bankDetailOptions.value" :aria-label="$t('treasury.form.bankDetail')" :placeholder="$t('treasury.form.detailPlaceholder')" />
+          <DetailPicker v-model="detailId" :aria-label="$t('treasury.form.bankDetail')" :placeholder="$t('treasury.form.detailPlaceholder')" />
         </div>
         <div class="grid grid-cols-2 gap-4">
           <AppInput v-model="firstNumber" ltr :label="$t('treasury.books.form.firstNumber')" :error="errs.firstNumber" />
