@@ -116,7 +116,36 @@ const stateColor = {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-else-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse space-y-4">
+      <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 60%" />
+      <div class="grid gap-3 sm:grid-cols-3">
+        <div v-for="i in 3" :key="i" class="rounded-xl bg-surface p-4">
+          <div class="bg-slate-200 h-3 rounded my-0.5" style="width: 45%" />
+          <div class="bg-slate-200 h-5 rounded mt-1 mb-1" style="width: 60%" />
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-end gap-3"><div class="bg-slate-200 h-10 rounded-lg" style="width: 9rem" /></div>
+      <section class="space-y-3">
+        <div class="bg-slate-200 h-4 rounded my-1" style="width: 10rem" />
+        <div v-for="i in 3" :key="i" class="rounded-xl bg-surface">
+          <header class="flex flex-wrap items-start justify-between gap-3 p-4">
+            <div class="flex min-w-0 flex-1 gap-3">
+              <div class="bg-slate-200 h-7 rounded-full" style="width: 1.75rem; aspect-ratio: 1" />
+              <div class="min-w-0 flex-1">
+                <div class="bg-slate-200 h-4 rounded my-1" style="width: 40%" />
+                <div class="bg-slate-200 h-3 rounded mt-0.5 mb-0.5" style="width: 70%" />
+                <div class="bg-slate-200 h-3 rounded mt-1 mb-0.5" style="width: 35%" />
+              </div>
+            </div>
+            <div class="flex flex-col items-end">
+              <div class="bg-slate-200 h-3 rounded my-0.5" style="width: 3rem" />
+              <div class="bg-slate-200 h-4 rounded my-1" style="width: 6rem" />
+              <div class="bg-slate-200 h-3 rounded mt-1 mb-0.5" style="width: 4rem" />
+            </div>
+          </header>
+        </div>
+      </section>
+    </div>
 
     <template v-else-if="data">
       <p class="text-sm text-slate-600">{{ $t(`yearEnd.stateHint.${data.state}`) }}</p>

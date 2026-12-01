@@ -75,7 +75,26 @@ function detailsText(row: PlatformAuditRow): string {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <div class="overflow-x-auto rounded-xl bg-surface">
+        <table class="w-full min-w-205 text-sm">
+          <thead class="bg-slate-50">
+          <tr>
+            <th v-for="(w, i) in ['40%', '40%', '45%', '40%', '35%']" :key="i" class="px-4 py-3.5"><div class="bg-slate-200 h-3 rounded my-0.5" :style="{ width: w }" /></th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr v-for="r in 8" :key="r" class="border-t border-slate-100 align-top">
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 7.5rem" /></td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 70%" /></td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 5rem" /></td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-3 rounded my-1" style="width: 85%" /></td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-3 rounded my-1" style="width: 5.5rem" /></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
     <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-205 text-sm">

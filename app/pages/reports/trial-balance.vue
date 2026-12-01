@@ -112,7 +112,48 @@ const columns = ['opening', 'period', 'closing'] as const
     </form>
 
     <ErrorToast v-if="error" :message="error" />
-    <p v-if="loadingYears" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-if="loadingYears" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+    <div class="space-y-4">
+      <!-- period line, export button, balanced badge -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-slate-200 h-4 rounded" style="width: 20rem" />
+        <div class="bg-slate-200 h-9 rounded-lg" style="width: 7rem" />
+        <div class="bg-slate-200 h-6 rounded-full" style="width: 5rem" />
+      </div>
+
+      <!-- the table: code, name, then opening / period / closing with debit and credit -->
+      <div class="overflow-x-auto rounded-xl bg-surface">
+        <table class="w-full min-w-240 text-sm">
+          <thead class="bg-slate-50">
+          <tr>
+            <th rowspan="2" class="px-3 py-2.5"><div class="bg-slate-200 h-3 rounded" style="width: 2.5rem" /></th>
+            <th rowspan="2" class="px-3 py-2.5"><div class="bg-slate-200 h-3 rounded" style="width: 3.5rem" /></th>
+            <th v-for="c in 3" :key="c" colspan="2" class="border-s border-slate-200 px-3 py-2"><div class="flex justify-center"><div class="bg-slate-200 h-3 rounded" style="width: 4rem" /></div></th>
+          </tr>
+          <tr>
+            <template v-for="c in 3" :key="c">
+              <th class="border-s border-slate-200 px-3 py-2"><div class="flex justify-end"><div class="bg-slate-200 h-3 rounded" style="width: 2.5rem" /></div></th>
+              <th class="px-3 py-2"><div class="flex justify-end"><div class="bg-slate-200 h-3 rounded" style="width: 2.5rem" /></div></th>
+            </template>
+          </tr>
+          </thead>
+          <tbody>
+          <tr v-for="r in 10" :key="r" class="border-t border-slate-100">
+            <td class="px-3 py-2"><div class="bg-slate-200 h-4 rounded" style="width: 3.5rem" /></td>
+            <td class="px-3 py-2"><div class="bg-slate-200 h-4 rounded" style="width: 65%" /></td>
+            <td v-for="c in 6" :key="c" class="px-3 py-2" :class="c % 2 ? 'border-s border-slate-100' : ''"><div class="flex justify-end"><div class="bg-slate-200 h-4 rounded" style="width: 5.5rem" /></div></td>
+          </tr>
+          </tbody>
+          <tfoot class="border-t-2 border-slate-300 bg-slate-50">
+          <tr>
+            <td colspan="2" class="px-3 py-2.5"><div class="bg-slate-200 h-4 rounded" style="width: 4rem" /></td>
+            <td v-for="c in 6" :key="c" class="px-3 py-2.5" :class="c % 2 ? 'border-s border-slate-200' : ''"><div class="flex justify-end"><div class="bg-slate-200 h-4 rounded" style="width: 6rem" /></div></td>
+          </tr>
+          </tfoot>
+        </table>
+      </div>
+      </div>
+    </div>
 
     <template v-if="report">
       <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">

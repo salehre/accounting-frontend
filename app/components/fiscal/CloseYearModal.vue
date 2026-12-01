@@ -64,7 +64,14 @@ async function doClose() {
   <AppModal v-model:open="open" :title="$t('fiscal.closeTitle', { title: year?.title ?? '' })">
     <div class="space-y-4">
       <ErrorToast v-if="error" :message="error" />
-      <p v-if="loading" class="py-6 text-center text-sm text-slate-500">{{ $t('common.loading') }}</p>
+      <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+        <dl class="grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-4">
+          <div v-for="i in 4" :key="i">
+            <div class="bg-slate-200 h-3 rounded my-0.5" style="width: 45%" />
+            <div class="bg-slate-200 h-4 rounded mt-1 mb-0.5" style="width: 55%" />
+          </div>
+        </dl>
+      </div>
 
       <template v-if="check">
         <div v-if="check.blockers.length" class="space-y-2">

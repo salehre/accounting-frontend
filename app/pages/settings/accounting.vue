@@ -129,7 +129,37 @@ const unclassified = computed(() => groups.value.filter((g) => !g.category).leng
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-else-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse space-y-6">
+      <section class="rounded-xl bg-surface p-5">
+        <div class="bg-slate-200 h-4 rounded my-1" style="width: 12rem" />
+        <div class="bg-slate-200 h-4 rounded mt-1 mb-0.5" style="width: 70%" />
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div v-for="i in 6" :key="i">
+            <div class="bg-slate-200 h-4 rounded mb-1.5 mt-0.5" style="width: 40%" />
+            <div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" />
+            <div class="bg-slate-200 h-3 rounded mt-1" style="width: 65%" />
+          </div>
+        </div>
+        <div class="mt-5 flex justify-end"><div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" /></div>
+      </section>
+      <section class="rounded-xl bg-surface">
+        <div class="p-5 pb-3">
+          <div class="bg-slate-200 h-4 rounded my-1" style="width: 10rem" />
+          <div class="bg-slate-200 h-4 rounded mt-1 mb-0.5" style="width: 65%" />
+        </div>
+        <table class="w-full min-w-130 text-sm">
+          <thead class="bg-slate-50">
+          <tr><th class="px-5 py-3.5"><div class="bg-slate-200 h-3 rounded" style="width: 30%" /></th><th class="w-56 px-5 py-3.5"><div class="bg-slate-200 h-3 rounded" style="width: 40%" /></th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+          <tr v-for="i in 5" :key="i">
+            <td class="px-5 py-3.5"><div class="bg-slate-200 h-4 rounded" style="width: 55%" /></td>
+            <td class="w-56 px-5 py-3.5"><div class="bg-slate-200 h-9 rounded-lg" style="width: 100%" /></td>
+          </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
 
     <template v-else>
       <section class="rounded-xl bg-surface p-5">

@@ -114,7 +114,19 @@ const actions = computed(() => [
       <!-- fiscal year -->
       <section v-if="canReadEntries" class="rounded-xl bg-surface p-5">
         <h2 class="text-sm font-semibold text-slate-900">{{ $t('dashboard.fiscalYear') }}</h2>
-        <p v-if="years === null" class="mt-4 text-sm text-slate-500">{{ $t('common.loading') }}</p>
+        <div v-if="years === null" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse mt-3 space-y-3">
+          <div class="rounded-lg bg-slate-50 p-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="bg-slate-200 h-4 rounded my-1" style="width: 45%" />
+              <div class="bg-slate-200 h-3 rounded" style="width: 3.5rem" />
+            </div>
+            <div class="bg-slate-200 h-3 rounded mt-1 mb-0.5" style="width: 55%" />
+            <div class="mt-2 flex gap-4">
+              <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 5rem" />
+              <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 4rem" />
+            </div>
+          </div>
+        </div>
         <template v-else-if="openYears.length === 0">
           <p class="mt-4 text-sm text-slate-600">{{ $t('dashboard.noOpenYear') }}</p>
           <NuxtLink v-if="session.can('fiscal-years.manage')" to="/fiscal-years" class="mt-2 inline-block text-sm text-indigo-700 hover:underline">{{ $t('menu.fiscalYears') }}</NuxtLink>

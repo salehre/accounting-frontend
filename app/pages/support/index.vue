@@ -85,7 +85,25 @@ async function submit() {
     </form>
 
     <template v-if="info?.enabled">
-      <p v-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+      <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+        <div class="overflow-x-auto rounded-xl bg-surface">
+          <table class="w-full min-w-120 text-sm">
+            <thead class="bg-slate-50 text-xs">
+            <tr>
+              <th v-for="(w, i) in ['40%', '45%', '40%', '50%']" :key="i" class="px-4 py-3"><div class="bg-slate-200 h-3 rounded my-0.5" :style="{ width: w }" /></th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+            <tr v-for="r in 5" :key="r">
+              <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 80%" /></td>
+              <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 5rem" /></td>
+              <td class="px-4 py-3.5"><div class="bg-slate-200 h-5 rounded-full" style="width: 4rem" /></td>
+              <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 6rem" /></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
       <div v-else-if="!rows.length" class="rounded-xl border border-dashed border-slate-300 bg-surface px-6 py-10 text-center text-sm text-slate-500">{{ $t('support.empty') }}</div>
       <div v-else class="overflow-x-auto rounded-xl bg-surface">
         <table class="w-full min-w-120 text-sm">

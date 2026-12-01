@@ -136,7 +136,80 @@ const stateClass = { open: 'bg-amber-100 text-amber-800', matched: 'bg-emerald-1
     <NuxtLink to="/bank" class="inline-flex items-center gap-1 text-sm text-indigo-700 hover:underline"><AppIcon name="chevron" class="ltr:rotate-180" />{{ $t('menu.bank') }}</NuxtLink>
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+    <div class="space-y-5">
+      <!-- title, status, period and the buttons -->
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="bg-slate-200 h-8 rounded" style="width: 13rem" />
+            <div class="bg-slate-200 h-6 rounded-full" style="width: 4.5rem" />
+          </div>
+          <div class="bg-slate-200 h-4 rounded mt-2.5 mb-0.5" style="width: 11rem" />
+        </div>
+        <div class="flex gap-2">
+          <div class="bg-slate-200 h-10 rounded-lg" style="width: 6rem" />
+          <div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" />
+          <div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" />
+        </div>
+      </div>
+
+      <!-- summary: four tiles and the difference bar -->
+      <div class="space-y-3">
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div v-for="i in 4" :key="i" class="rounded-xl bg-surface p-4">
+            <div class="bg-slate-200 h-3 rounded" style="width: 50%" />
+            <div class="bg-slate-200 h-4 rounded mt-2.5" style="width: 65%" />
+            <div v-if="i > 2" class="bg-slate-200 h-3 rounded mt-2" style="width: 35%" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3.5">
+          <div class="bg-slate-200 h-4 rounded" style="width: 45%" />
+          <div class="bg-slate-200 h-4 rounded" style="width: 9rem" />
+        </div>
+      </div>
+
+      <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 55%" />
+
+      <!-- selection bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <div class="bg-slate-200 h-4 rounded" style="width: 8rem" /><div class="bg-slate-200 h-4 rounded" style="width: 9rem" />
+        </div>
+        <div class="flex gap-2">
+          <div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" /><div class="bg-slate-200 h-10.5 rounded-lg" style="width: 5rem" />
+        </div>
+      </div>
+
+      <!-- bank side and books side -->
+      <div class="grid gap-5 lg:grid-cols-2">
+        <section class="overflow-hidden rounded-xl bg-surface">
+          <div class="border-b border-slate-200 bg-slate-50 px-4 py-3"><div class="bg-slate-200 h-4 rounded" style="width: 7rem" /></div>
+          <div class="divide-y divide-slate-100">
+            <div v-for="i in 8" :key="i" class="flex items-start gap-3 px-3 py-2">
+              <div class="bg-slate-200 h-3 rounded mt-1 shrink-0" style="width: 5.5rem" />
+              <div class="flex-1 space-y-1.5"><div class="bg-slate-200 h-4 rounded" style="width: 75%" /><div class="bg-slate-200 h-3 rounded" style="width: 30%" /></div>
+              <div class="bg-slate-200 h-4 rounded shrink-0" style="width: 5rem" />
+              <div class="bg-slate-200 h-4 rounded shrink-0" style="width: 3.5rem" />
+            </div>
+          </div>
+        </section>
+        <section class="overflow-hidden rounded-xl bg-surface">
+          <div class="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3">
+            <div class="bg-slate-200 h-4 rounded" style="width: 7rem" /><div class="bg-slate-200 h-3 rounded" style="width: 6rem" />
+          </div>
+          <div class="divide-y divide-slate-100">
+            <div v-for="i in 8" :key="i" class="flex items-start gap-3 px-3 py-2">
+              <div class="bg-slate-200 h-4 rounded mt-0.5 shrink-0" style="width: 1rem" />
+              <div class="bg-slate-200 h-3 rounded mt-1 shrink-0" style="width: 5.5rem" />
+              <div class="flex-1 space-y-1.5"><div class="bg-slate-200 h-4 rounded" style="width: 55%" /><div class="bg-slate-200 h-3 rounded" style="width: 70%" /></div>
+              <div class="bg-slate-200 h-4 rounded shrink-0" style="width: 5rem" />
+            </div>
+          </div>
+        </section>
+      </div>
+      </div>
+    </div>
 
     <template v-else-if="statement">
       <div class="flex flex-wrap items-start justify-between gap-3">

@@ -76,7 +76,23 @@ async function doDelete() {
 
     <AppAlert v-if="planLimited" kind="info">{{ $t('roles.planLimited') }}</AppAlert>
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse grid gap-4 md:grid-cols-2">
+      <section v-for="i in 4" :key="i" class="flex flex-col gap-3 rounded-xl bg-surface p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex-1">
+            <div class="bg-slate-200 h-4 rounded my-1" style="width: 40%" />
+            <div class="bg-slate-200 h-3 rounded mt-0.5 mb-0.5" style="width: 25%" />
+          </div>
+          <div class="bg-slate-200 h-6 rounded-full" style="width: 4rem" />
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <div v-for="w in ['4.5rem', '6rem', '5rem', '5.5rem', '4rem', '6.5rem']" :key="w" class="bg-slate-200 h-6 rounded-md" :style="{ width: w }" />
+        </div>
+        <div class="mt-auto flex justify-end gap-2 pt-1">
+          <div class="bg-slate-200 h-10 rounded-lg" style="width: 4.5rem" /><div class="bg-slate-200 h-10 rounded-lg" style="width: 4.5rem" />
+        </div>
+      </section>
+    </div>
 
     <div v-else class="grid gap-4 md:grid-cols-2">
       <section v-for="r in roles" :key="r.id" class="flex flex-col gap-3 rounded-xl bg-surface p-5">

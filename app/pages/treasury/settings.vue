@@ -68,7 +68,18 @@ async function save() {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" />
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <section class="rounded-xl bg-surface p-5">
+        <div class="space-y-4">
+          <div v-for="i in 3" :key="i">
+            <div class="bg-slate-200 h-4 rounded mb-1.5 mt-0.5" style="width: 9rem" />
+            <div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" />
+            <div class="bg-slate-200 h-3 rounded mt-1.5" style="width: 70%" />
+          </div>
+        </div>
+        <div class="mt-5 flex justify-end"><div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" /></div>
+      </section>
+    </div>
 
     <section v-else class="rounded-xl bg-surface p-5">
       <AppAlert v-if="!complete" class="mb-4">{{ $t('treasury.settings.incomplete') }}</AppAlert>

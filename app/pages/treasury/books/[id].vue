@@ -94,7 +94,39 @@ async function submit() {
     <NuxtLink to="/treasury/books" class="inline-flex items-center gap-1 text-sm text-indigo-700 hover:underline"><AppIcon name="chevron" class="ltr:rotate-180" />{{ $t('treasury.books.title') }}</NuxtLink>
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="bg-slate-200 h-8 rounded" style="width: 11rem" />
+              <div class="bg-slate-200 h-6 rounded-full" style="width: 4.5rem" />
+            </div>
+            <div class="bg-slate-200 h-4 rounded mt-2.5 mb-0.5" style="width: 20rem" />
+          </div>
+          <div class="flex gap-2">
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 7rem" />
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" />
+          </div>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-4">
+          <div v-for="i in 4" :key="i" class="rounded-xl bg-surface p-4">
+            <div class="bg-slate-200 h-3 rounded" style="width: 50%" />
+            <div class="bg-slate-200 h-6 rounded mt-1" style="width: 40%" />
+          </div>
+        </div>
+
+        <div class="bg-slate-200 h-3 rounded my-0.5" style="width: 45%" />
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div v-for="i in 25" :key="i" class="rounded-lg border border-slate-100 bg-surface p-3">
+            <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 60%" />
+            <div class="bg-slate-200 h-3 rounded mt-1" style="width: 40%" />
+          </div>
+        </div>
+      </div>
+    </div>
 
     <template v-else-if="book">
       <div class="flex flex-wrap items-start justify-between gap-3">

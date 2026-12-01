@@ -67,7 +67,21 @@ async function save() {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" />
-    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <section class="space-y-4 rounded-xl bg-surface p-5">
+        <div>
+          <div class="bg-slate-200 h-4 rounded mb-1.5 mt-0.5" style="width: 8rem" />
+          <div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" />
+        </div>
+        <div class="divide-y divide-slate-100 rounded-lg border border-slate-200">
+          <div v-for="i in 4" :key="i" class="flex items-center justify-between gap-3 px-3 py-2">
+            <div class="bg-slate-200 h-4 rounded" :style="{ width: i % 2 ? '45%' : '35%' }" />
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 4.5rem" />
+          </div>
+        </div>
+        <div class="flex justify-end"><div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" /></div>
+      </section>
+    </div>
 
     <template v-else-if="!loadError">
       <ErrorToast v-if="formError" :message="formError" />

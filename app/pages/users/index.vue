@@ -110,7 +110,31 @@ function lastLogin(v: string | null): string {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <div class="overflow-x-auto rounded-xl bg-surface">
+        <table class="w-full min-w-240 text-sm">
+          <thead class="bg-slate-50 text-xs">
+          <tr>
+            <th v-for="(w, i) in ['45%', '50%', '40%', '35%', '40%', '55%']" :key="i" class="px-4 py-3"><div class="bg-slate-200 h-3 rounded my-0.5" :style="{ width: w }" /></th>
+            <th v-if="canManage" class="w-28 px-4 py-2.5" />
+          </tr>
+          </thead>
+          <tbody>
+          <tr v-for="r in 8" :key="r" class="border-t border-slate-100">
+            <td class="px-4 py-2.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 60%" /><div class="bg-slate-200 h-3 rounded my-0.5" style="width: 35%" /></td>
+            <td class="px-4 py-2.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 70%" /></td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-3 rounded my-0.5" style="width: 75%" /><div class="bg-slate-200 h-3 rounded my-0.5" style="width: 85%" /></td>
+            <td class="px-4 py-2.5"><div class="bg-slate-200 h-5 rounded-full" style="width: 4.5rem" /></td>
+            <td class="px-4 py-2.5"><div class="bg-slate-200 h-5 rounded-full" style="width: 3.5rem" /></td>
+            <td class="px-4 py-2.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 8.5rem" /></td>
+            <td v-if="canManage" class="px-4 py-2.5">
+              <div class="flex items-center justify-between gap-1"><div class="bg-slate-200 h-9 rounded-lg" style="width: 2.25rem" /><div class="bg-slate-200 h-9 rounded-lg" style="width: 2.25rem" /></div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
     <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-240 text-sm">

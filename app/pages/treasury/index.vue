@@ -89,7 +89,15 @@ const cards = computed(() => (['received', 'issued'] as const).map((d) => ({ key
     <div class="grid gap-4 md:grid-cols-2">
       <section v-for="c in cards" :key="c.key" class="rounded-xl bg-surface p-4">
         <h2 class="text-sm font-semibold text-slate-900">{{ $t(`treasury.direction.${c.key}`) }}</h2>
-        <p v-if="!c.s" class="mt-3 text-sm text-slate-500">{{ $t('common.loading') }}</p>
+        <div v-if="!c.s" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+          <div class="mt-3 grid grid-cols-3 gap-3 text-center">
+            <div v-for="i in 3" :key="i" class="rounded-lg bg-slate-50 p-2">
+              <div class="flex justify-center"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></div>
+              <div class="mt-1.5 flex justify-center"><div class="bg-slate-200 h-5 rounded" style="width: 30%" /></div>
+              <div class="mt-1 flex justify-center"><div class="bg-slate-200 h-3 rounded" style="width: 50%" /></div>
+            </div>
+          </div>
+        </div>
         <div v-else class="mt-3 grid grid-cols-3 gap-3 text-center">
           <button type="button" class="rounded-lg p-2 transition hover:bg-red-50" :class="c.s.overdue.count ? 'bg-red-50' : 'bg-slate-50'" @click="showOverdue(c.key)">
             <div class="text-xs text-slate-500">{{ $t('treasury.summary.overdue') }}</div>
@@ -125,7 +133,30 @@ const cards = computed(() => (['received', 'issued'] as const).map((d) => ({ key
     </div>
 
     <ErrorToast v-if="error" :message="error" @retry="loadList" />
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <div class="overflow-x-auto rounded-xl bg-surface">
+        <table class="w-full min-w-205 text-sm">
+          <thead class="bg-slate-50">
+          <tr>
+            <th class="px-4 py-3"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></th>
+            <th class="px-4 py-3"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></th>
+            <th class="px-4 py-3"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></th>
+            <th class="px-4 py-2.5"><div class="flex justify-end"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></div></th>
+            <th class="px-4 py-3"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></th>
+          </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+          <tr v-for="r in 8" :key="r">
+            <td class="px-4 py-2.5"><div class="space-y-1.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 6rem" /><div class="bg-slate-200 h-3 rounded" style="width: 70%" /></div></td>
+            <td class="px-4 py-2.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 60%" /></td>
+            <td class="px-4 py-2.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 6rem" /></td>
+            <td class="px-4 py-3.5"><div class="flex justify-end"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 6rem" /></div></td>
+            <td class="px-4 py-2.5"><div class="bg-slate-200 h-6 rounded-full" style="width: 5rem" /></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
     <div v-else-if="!data.items.length" class="rounded-xl border border-dashed border-slate-300 bg-surface px-6 py-12 text-center">
       <p class="font-medium text-slate-700">{{ $t('treasury.empty') }}</p>

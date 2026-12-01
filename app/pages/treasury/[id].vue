@@ -116,7 +116,46 @@ const danger = (a: ChequeAction) => a === 'cancel' || a === 'return' || a === 'b
     <NuxtLink to="/treasury" class="inline-flex items-center gap-1 text-sm text-indigo-700 hover:underline"><AppIcon name="chevron" class="ltr:rotate-180" />{{ $t('treasury.title') }}</NuxtLink>
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="bg-slate-200 h-8 rounded" style="width: 11rem" />
+              <div class="bg-slate-200 h-6 rounded-full" style="width: 5rem" />
+            </div>
+            <div class="bg-slate-200 h-4 rounded mt-2.5 mb-0.5" style="width: 14rem" />
+          </div>
+          <div class="flex gap-2">
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 6rem" />
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 6rem" />
+          </div>
+        </div>
+
+        <section class="grid gap-x-8 gap-y-3 rounded-xl bg-surface p-5 sm:grid-cols-2">
+          <div><div class="bg-slate-200 h-3 rounded" style="width: 4rem" /><div class="bg-slate-200 h-6 rounded mt-1.5" style="width: 9rem" /></div>
+          <div><div class="bg-slate-200 h-3 rounded" style="width: 4rem" /><div class="bg-slate-200 h-4 rounded mt-1.5" style="width: 7rem" /></div>
+          <div><div class="bg-slate-200 h-3 rounded" style="width: 4rem" /><div class="bg-slate-200 h-4 rounded mt-1.5" style="width: 7rem" /></div>
+          <div><div class="bg-slate-200 h-3 rounded" style="width: 4rem" /><div class="bg-slate-200 h-4 rounded mt-1.5" style="width: 10rem" /></div>
+          <div><div class="bg-slate-200 h-3 rounded" style="width: 5rem" /><div class="bg-slate-200 h-4 rounded mt-1.5" style="width: 55%" /></div>
+          <div><div class="bg-slate-200 h-3 rounded" style="width: 5rem" /><div class="bg-slate-200 h-4 rounded mt-1.5" style="width: 45%" /></div>
+          <div class="sm:col-span-2"><div class="bg-slate-200 h-3 rounded" style="width: 4rem" /><div class="bg-slate-200 h-4 rounded mt-1.5" style="width: 70%" /></div>
+        </section>
+
+        <section class="rounded-xl bg-surface p-5">
+          <div class="bg-slate-200 h-5 rounded mb-3" style="width: 6rem" />
+          <div class="space-y-3">
+            <div v-for="i in 3" :key="i" class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3 last:border-0 last:pb-0">
+              <div class="flex-1 space-y-1.5">
+                <div class="flex items-center gap-2"><div class="bg-slate-200 h-4 rounded" style="width: 5rem" /><div class="bg-slate-200 h-6 rounded-full" style="width: 4rem" /></div>
+                <div class="bg-slate-200 h-3 rounded" style="width: 40%" />
+              </div>
+              <div class="space-y-1.5"><div class="bg-slate-200 h-3 rounded" style="width: 5rem" /><div class="bg-slate-200 h-3 rounded" style="width: 4rem" /></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
 
     <template v-else-if="cheque">
       <div class="flex flex-wrap items-start justify-between gap-3">

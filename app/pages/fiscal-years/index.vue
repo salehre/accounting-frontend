@@ -94,7 +94,11 @@ async function doDelete() {
         </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-        <tr v-if="loading"><td colspan="6" class="px-4 py-10 text-center text-slate-500">{{ $t('common.loading') }}</td></tr>
+        <template v-if="loading">
+          <tr v-for="r in 6" :key="r" class="animate-pulse" aria-hidden="true">
+            <td v-for="(w, c) in ['60%', '6rem', '6rem', '7rem', '4.5rem', '7rem']" :key="c" class="px-4 py-3.5"><div class="h-4 rounded bg-slate-200" :style="{ width: w }" /></td>
+          </tr>
+        </template>
         <tr v-else-if="years.length === 0"><td colspan="6" class="px-4 py-10 text-center text-slate-500">{{ $t('fiscal.empty') }}</td></tr>
         <tr v-for="y in years" :key="y.id">
           <td class="px-4 py-2.5 font-medium">{{ y.title }}</td>

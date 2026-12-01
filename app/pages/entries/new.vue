@@ -221,7 +221,37 @@ async function save(post: boolean) {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-else-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse space-y-4">
+      <div class="grid gap-4 rounded-xl bg-surface p-4 sm:grid-cols-2 sm:p-5">
+        <div><div class="mb-2 h-3 rounded bg-slate-200" style="width: 4rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
+        <div><div class="mb-2 h-3 rounded bg-slate-200" style="width: 4rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
+        <div class="sm:col-span-2"><div class="mb-2 h-3 rounded bg-slate-200" style="width: 6rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
+      </div>
+      <div class="overflow-x-auto rounded-xl bg-surface">
+        <div class="min-w-230">
+          <div class="grid grid-cols-[2.5rem_minmax(220px,2fr)_minmax(170px,1.4fr)_minmax(140px,1.4fr)_9.5rem_9.5rem_2.5rem] gap-2 bg-slate-50 px-3 py-2.5">
+            <div class="bg-slate-200 h-4 rounded" style="width: 1rem" /><div class="bg-slate-200 h-4 rounded" style="width: 35%" /><div class="bg-slate-200 h-4 rounded" style="width: 35%" /><div class="bg-slate-200 h-4 rounded" style="width: 40%" />
+            <div class="flex justify-end"><div class="bg-slate-200 h-4 rounded" style="width: 50%" /></div><div class="flex justify-end"><div class="bg-slate-200 h-4 rounded" style="width: 50%" /></div><span />
+          </div>
+          <div v-for="i in 2" :key="i" class="border-t border-slate-100 px-3 py-2">
+            <div class="grid grid-cols-[2.5rem_minmax(220px,2fr)_minmax(170px,1.4fr)_minmax(140px,1.4fr)_9.5rem_9.5rem_2.5rem] items-center gap-2">
+              <div class="bg-slate-200 h-4 rounded" style="width: 1rem" /><div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" /><div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" /><div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" />
+              <div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" /><div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" /><div class="bg-slate-200 h-8 rounded" style="width: 2rem" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-3 py-3">
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 8rem" />
+            <div class="flex items-center gap-6">
+              <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 7rem" /><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 7rem" /><div class="bg-slate-200 h-6 rounded-full" style="width: 5rem" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-slate-200 h-3 rounded my-0.5" style="width: 55%" />
+      <div class="flex flex-wrap justify-end gap-3">
+        <div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" /><div class="bg-slate-200 h-10 rounded-lg" style="width: 8rem" /><div class="bg-slate-200 h-10 rounded-lg" style="width: 8rem" />
+      </div>
+    </div>
     <AppAlert v-else-if="years.length === 0" kind="warning">
       {{ $t('entries.form.noOpenYear') }} <NuxtLink to="/fiscal-years" class="underline">{{ $t('menu.fiscalYears') }}</NuxtLink>
     </AppAlert>

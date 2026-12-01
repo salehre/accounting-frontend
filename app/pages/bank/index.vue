@@ -42,7 +42,9 @@ onMounted(load)
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
 
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <div class="overflow-x-auto rounded-xl bg-surface"><table class="w-full text-sm min-w-180"><thead class="bg-slate-50"><tr><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex justify-end"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th></tr></thead><tbody class="divide-y divide-slate-100"><tr v-for="r in 6" :key="r"><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 55%" /></div></td><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 70%" /></div></td><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 8.5rem" /></div></td><td class="px-4 py-3.5"><div class="flex justify-end"><div class="h-4 rounded bg-slate-200" style="width: 4rem" /></div></td><td class="px-4 py-3.5"><div class="flex"><div class="h-6 rounded-full bg-slate-200" style="width: 4.5rem" /></div></td></tr></tbody></table></div>
+    </div>
 
     <div v-else-if="!rows.length" class="rounded-xl border border-dashed border-slate-300 bg-surface px-6 py-12 text-center">
       <p class="font-medium text-slate-700">{{ $t('bank.empty') }}</p>

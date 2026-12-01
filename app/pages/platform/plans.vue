@@ -151,7 +151,29 @@ const generalError = computed(() => {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <section v-for="n in 6" :key="n" class="flex flex-col rounded-xl bg-surface p-4">
+          <div class="flex items-baseline justify-between gap-3">
+            <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 45%" />
+            <div class="bg-slate-200 h-3 rounded" style="width: 3rem" />
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <div v-for="w in ['4.5rem', '5.5rem', '4rem']" :key="w" class="bg-slate-200 h-5 rounded-full" :style="{ width: w }" />
+          </div>
+          <ul class="mt-3 flex-1 space-y-1">
+            <li v-for="m in 3" :key="m" class="flex justify-between gap-3">
+              <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 40%" /><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 2.5rem" />
+            </li>
+          </ul>
+          <div class="bg-slate-200 h-3 rounded mt-3 mb-0.5" style="width: 30%" />
+          <div class="mt-3 flex flex-wrap justify-end gap-2">
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 4.5rem" />
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 4.5rem" />
+          </div>
+        </section>
+      </div>
+    </div>
 
     <div v-else-if="data" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       <p v-if="data.data.length === 0" class="col-span-full py-10 text-center text-slate-500">{{ $t('platform.plans.empty') }}</p>

@@ -206,7 +206,74 @@ async function cancelExpense(x: PettyExpense) {
     <NuxtLink to="/treasury/petty" class="inline-flex items-center gap-1 text-sm text-indigo-700 hover:underline"><AppIcon name="chevron" class="ltr:rotate-180" />{{ $t('treasury.petty.title') }}</NuxtLink>
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="bg-slate-200 h-8 rounded" style="width: 11rem" />
+              <div class="bg-slate-200 h-6 rounded-full" style="width: 4.5rem" />
+            </div>
+            <div class="bg-slate-200 h-4 rounded mt-2.5 mb-0.5" style="width: 16rem" />
+          </div>
+          <div class="flex gap-2">
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" />
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 6rem" />
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 7rem" />
+            <div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" />
+          </div>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-4">
+          <div v-for="i in 4" :key="i" class="rounded-xl bg-surface p-4">
+            <div class="bg-slate-200 h-3 rounded" style="width: 50%" />
+            <div class="bg-slate-200 rounded mt-1" :class="i === 1 ? 'h-7' : 'h-6'" style="width: 55%" />
+          </div>
+        </div>
+
+        <!-- tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200">
+          <div v-for="w in ['5rem', '5.5rem', '5rem']" :key="w" class="px-4 py-2.5"><div class="bg-slate-200 h-4 rounded" :style="{ width: w }" /></div>
+        </div>
+
+        <!-- expenses tab -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="w-44"><div><div class="mb-2 h-3 rounded bg-slate-200" style="width: 3.5rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div></div>
+            <div class="flex gap-2">
+              <div class="bg-slate-200 h-10 rounded-lg" style="width: 8rem" />
+              <div class="bg-slate-200 h-10 rounded-lg" style="width: 6rem" />
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl bg-surface">
+            <table class="w-full min-w-[640px] text-sm">
+              <thead class="bg-slate-50">
+              <tr>
+                <th class="w-10 px-3 py-3"><div class="bg-slate-200 h-4 rounded" style="width: 1rem" /></th>
+                <th class="px-3 py-3.5"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></th>
+                <th class="px-3 py-3.5"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></th>
+                <th class="px-3 py-3.5"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></th>
+                <th class="px-3 py-3.5"><div class="flex justify-end"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></div></th>
+                <th class="px-3 py-3.5"><div class="bg-slate-200 h-3 rounded" style="width: 55%" /></th>
+                <th class="w-12 px-3 py-3" />
+              </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+              <tr v-for="r in 5" :key="r">
+                <td class="px-3 py-2.5"><div class="bg-slate-200 h-4 rounded" style="width: 1rem" /></td>
+                <td class="px-3 py-2.5"><div class="bg-slate-200 h-4 rounded" style="width: 5.5rem" /></td>
+                <td class="px-3 py-2.5"><div class="space-y-1.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 70%" /><div class="bg-slate-200 h-3 rounded" style="width: 50%" /></div></td>
+                <td class="px-3 py-2.5"><div class="bg-slate-200 h-4 rounded" style="width: 4rem" /></td>
+                <td class="px-3 py-2.5"><div class="flex justify-end"><div class="bg-slate-200 h-4 rounded" style="width: 5.5rem" /></div></td>
+                <td class="px-3 py-2.5"><div class="bg-slate-200 h-4 rounded" style="width: 3.5rem" /></td>
+                <td class="px-3 py-2.5"><div class="flex justify-end"><div class="bg-slate-200 h-8 rounded-lg" style="width: 2rem" /></div></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <template v-else-if="fund">
       <div class="flex flex-wrap items-start justify-between gap-3">

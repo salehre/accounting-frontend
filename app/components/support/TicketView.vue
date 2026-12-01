@@ -70,7 +70,32 @@ async function setClosed(closed: boolean) {
     </NuxtLink>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-surface p-5">
+        <div class="min-w-0 flex-1">
+          <div class="bg-slate-200 h-6 rounded my-0.5" style="width: 55%" />
+          <div class="bg-slate-200 h-4 rounded mt-1.5 mb-0.5" style="width: 40%" />
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="bg-slate-200 h-5 rounded-full" style="width: 4rem" />
+          <div class="bg-slate-200 h-10 rounded-lg" style="width: 5.5rem" />
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div v-for="(b, i) in [ { end: false, w: '70%', lines: 2 }, { end: true, w: '60%', lines: 3 }, { end: false, w: '50%', lines: 1 }, ]" :key="i" class="flex" :class="b.end ? 'justify-end' : 'justify-start'">
+          <div class="w-[85%] rounded-2xl px-4 py-3" :class="b.end ? 'bg-indigo-100' : 'bg-surface'">
+            <div class="bg-slate-200 h-3 rounded mt-0.5 mb-1.5" style="width: 45%" />
+            <div class="space-y-1"><div v-for="n in b.lines" :key="n" class="bg-slate-200 h-4 rounded my-0.5" :style="{ width: n === b.lines ? b.w : '100%' }" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3 rounded-xl bg-surface p-5">
+        <div class="bg-slate-200 h-24.5 rounded-lg" style="width: 100%" />
+        <div class="flex justify-end"><div class="bg-slate-200 h-10 rounded-lg" style="width: 6rem" /></div>
+      </div>
+    </div>
 
     <template v-else-if="ticket">
       <div class="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-surface p-5">

@@ -73,7 +73,29 @@ const open = (code: string) => navigateTo(`/platform/companies/${code}`)
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <div class="overflow-x-auto rounded-xl bg-surface">
+        <table class="w-full min-w-215 text-sm">
+          <thead class="bg-slate-50">
+          <tr>
+            <th v-for="w in ['45%', '35%', '40%', '50%', '35%', '40%']" :key="w" class="px-4 py-3.5"><div class="bg-slate-200 h-3 rounded my-0.5" :style="{ width: w }" /></th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr v-for="r in 8" :key="r" class="border-t border-slate-100">
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 65%" /></td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 4rem" /></td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 55%" /></td>
+            <td class="px-4 py-3.5">
+              <div class="flex h-5 items-center gap-2"><div class="bg-slate-200 h-5 rounded-full" style="width: 3.5rem" /><div class="bg-slate-200 h-3 rounded" style="width: 4.5rem" /></div>
+            </td>
+            <td class="px-4 py-3.5"><div class="flex h-5 items-center"><div class="bg-slate-200 h-5 rounded-full" style="width: 3.5rem" /></div></td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 4rem" /></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
     <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-215 text-sm">

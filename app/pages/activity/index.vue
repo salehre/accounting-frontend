@@ -63,7 +63,28 @@ watch(page, () => { void load() })
     </div>
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
+      <div class="overflow-x-auto rounded-xl bg-surface">
+        <table class="w-full min-w-190 text-sm">
+          <thead class="bg-slate-50 text-xs">
+          <tr>
+            <th v-for="(w, i) in ['45%', '40%', '40%', '45%', '30%']" :key="i" class="px-4 py-3"><div class="bg-slate-200 h-3 rounded my-0.5" :style="{ width: w }" /></th>
+          </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+          <tr v-for="r in 10" :key="r">
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 9rem" /></td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 65%" /></td>
+            <td class="px-4 py-3.5">
+              <div class="flex items-center gap-2"><div class="bg-slate-200 h-5 rounded-full" style="width: 4rem" /><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 35%" /></div>
+            </td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-3 rounded my-0.5" style="width: 70%" /></td>
+            <td class="px-4 py-3.5"><div class="bg-slate-200 h-3 rounded my-0.5" style="width: 6rem" /></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
     <div v-else-if="!data.items.length" class="rounded-xl border border-dashed border-slate-300 bg-surface px-6 py-10 text-center text-sm text-slate-500">{{ $t('activity.empty') }}</div>
 
     <div v-else class="overflow-x-auto rounded-xl bg-surface">
