@@ -1,3 +1,58 @@
+<script lang="ts">
+let pickerFixes = false
+function installPickerFixes() {
+  if (pickerFixes || typeof document === 'undefined') return
+  pickerFixes = true
+  const SEL = '.vpd-wrapper .vpd-column-content'
+  const columns = (w: Element) => Array.from(w.querySelectorAll<HTMLElement>('.vpd-column-content'))
+  const items = (c: Element) => Array.from(c.querySelectorAll<HTMLElement>('.vpd-addon-list-item'))
+  const usable = (e: HTMLElement) => e.getAttribute('disabled') !== 'true'
+
+  function rememberDay(w: HTMLElement) {
+    const day = columns(w)[2]?.querySelector('.vpd-selected')?.textContent?.trim()
+    if (day) w.dataset.day = day
+  }
+  function restoreDay(w: HTMLElement) {
+    setTimeout(() => {
+      const day = columns(w)[2]
+      if (!day || day.querySelector('.vpd-selected')) return
+      const list = items(day).filter(usable)
+      ;(list.find((e) => e.textContent?.trim() === w.dataset.day) ?? list[list.length - 1])?.click()
+    }, 60)
+  }
+
+  // a click on a year or month item
+  document.addEventListener('click', (ev) => {
+    const el = ev.target instanceof Element ? ev.target.closest<HTMLElement>('.vpd-wrapper .vpd-addon-list-item') : null
+    const w = el?.closest<HTMLElement>('.vpd-wrapper')
+    const col = el?.closest('.vpd-column-content')
+    if (!el || !w || !col) return
+    if (columns(w).indexOf(col as HTMLElement) < 2) { rememberDay(w); restoreDay(w) }
+  }, true)
+
+  // scrolling a column selects the item that rests in its middle
+  const timers = new WeakMap<Element, ReturnType<typeof setTimeout>>()
+  document.addEventListener('scroll', (ev) => {
+    const col = ev.target instanceof Element ? ev.target.closest(SEL) : null
+    if (!col) return
+    clearTimeout(timers.get(col))
+    timers.set(col, setTimeout(() => {
+      const box = col.getBoundingClientRect()
+      const mid = box.top + box.height / 2
+      let best: HTMLElement | null = null
+      let bestDist = Infinity
+      for (const el of items(col)) {
+        const r = el.getBoundingClientRect()
+        const d = Math.abs(r.top + r.height / 2 - mid)
+        if (d < bestDist) { bestDist = d; best = el }
+      }
+      const el = best as HTMLElement | null
+      if (el && !el.classList.contains('vpd-selected') && usable(el)) el.click() // the click handler above restores the day
+    }, 160))
+  }, true)
+}
+</script>
+
 <script setup lang="ts">
 /**
  * A date field. Clicking it opens the "wheel" picker of vue3-persian-datetime-picker (day, month, year
@@ -14,6 +69,7 @@ const props = defineProps<{ label: string; error?: string | null; disabled?: boo
 
 const { locale, t } = useI18n()
 const jalali = computed(() => locale.value === 'fa')
+onMounted(installPickerFixes)
 
 // the picker package needs `window`, so it is loaded on the client only (this app is a pure SPA anyway)
 const PersianDatePicker = defineAsyncComponent(async () => {
