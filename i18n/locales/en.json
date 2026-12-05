@@ -684,8 +684,8 @@
       "nameRequired": "Write the full name.",
       "nameLong": "The name is too long (150 characters at most).",
       "roleRequired": "Choose a role.",
-      "email": "This email is not valid.",
-      "mobile": "The mobile number must be 6 to 15 digits (it may start with +).",
+      "email": "Enter a valid email like name@example.com.",
+      "mobile": "The mobile number is not valid. Example: 09123456789, or with a country code like +491701234567.",
       "jobTitleLong": "The job title is too long (at most 100 characters).",
       "noteLong": "The notes are too long (at most 500 characters)."
     }

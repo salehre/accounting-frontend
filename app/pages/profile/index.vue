@@ -35,7 +35,16 @@ onMounted(async () => {
   try { fill(await api.get<Details>('/auth/profile')) } catch (e) { detailsError.value = errorText.of(e) } finally { detailsLoading.value = false }
 })
 
-const cleanMobile = (v: string) => normalizeDigits(v.trim()).replace(/[\s()-]/g, '')
+// the e-mail and the mobile number are checked while typing too (half a second after the last key)
+function checkEmail() {
+  derrs.value.email = form.email.trim() && !cleanEmail(form.email) ? t('users.errors.email') : null
+}
+function checkMobile() {
+  derrs.value.mobile = form.mobile.trim() && !cleanMobile(form.mobile) ? t('users.errors.mobile') : null
+}
+const later = (fn: () => void) => { let id: ReturnType<typeof setTimeout>; return () => { clearTimeout(id); id = setTimeout(fn, 500) } }
+watch(() => form.email, later(checkEmail))
+watch(() => form.mobile, later(checkMobile))
 
 function validateDetails(): boolean {
   derrs.value = {}
@@ -44,8 +53,8 @@ function validateDetails(): boolean {
   if (!/^[a-z0-9][a-z0-9._-]{2,49}$/.test(u)) derrs.value.username = t('users.errors.username')
   if (!form.fullName.trim()) derrs.value.fullName = t('users.errors.nameRequired')
   else if (form.fullName.length > 150) derrs.value.fullName = t('users.errors.nameLong')
-  if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) derrs.value.email = t('users.errors.email')
-  if (form.mobile.trim() && !/^\+?[0-9]{6,15}$/.test(cleanMobile(form.mobile))) derrs.value.mobile = t('users.errors.mobile')
+  checkEmail()
+  checkMobile()
   if (form.note.length > 500) derrs.value.note = t('users.errors.noteLong')
   return !Object.values(derrs.value).some(Boolean)
 }
@@ -55,7 +64,7 @@ async function saveDetails() {
   if (!original.value || !validateDetails()) return
   const next = {
     username: form.username, fullName: form.fullName.trim(),
-    email: form.email.trim() || null, mobile: cleanMobile(form.mobile) || null, note: form.note.trim() || null,
+    email: cleanEmail(form.email), mobile: cleanMobile(form.mobile), note: form.note.trim() || null,
   }
   const body: Record<string, unknown> = {}
   for (const k of Object.keys(next) as Array<keyof typeof next>) if (next[k] !== original.value[k]) body[k] = next[k]
@@ -103,22 +112,7 @@ const perms = computed(() => (session.user?.permissions ?? []).filter((p) => p !
       <h2 class="text-base font-semibold text-slate-900">{{ $t('profile.details') }}</h2>
       <p class="mt-1 text-sm text-slate-600">{{ $t('profile.detailsHint') }}</p>
       <ErrorToast v-if="detailsError" :message="detailsError" class="mt-3" />
-      <div v-if="detailsLoading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse mt-4 space-y-4">
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div><div class="mb-2 h-3 rounded bg-slate-200" style="width: 4rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
-          <div><div><div class="mb-2 h-3 rounded bg-slate-200" style="width: 4.5rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div><div class="bg-slate-200 h-3 rounded mt-1.5" style="width: 55%" /></div>
-          <div><div class="mb-2 h-3 rounded bg-slate-200" style="width: 3.5rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
-          <div><div class="mb-2 h-3 rounded bg-slate-200" style="width: 4rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
-        </div>
-        <div><div><div class="mb-2 h-3 rounded bg-slate-200" style="width: 5rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div><div class="bg-slate-200 h-3 rounded mt-1.5" style="width: 45%" /></div>
-        <div>
-          <div class="bg-slate-200 h-3 rounded mb-2" style="width: 3rem" />
-          <div class="bg-slate-200 h-19.5 rounded-lg" style="width: 100%" />
-        </div>
-        <div class="flex flex-wrap justify-end gap-2">
-          <div class="bg-slate-200 h-10 rounded-lg" style="width: 9rem" /><div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" />
-        </div>
-      </div>
+      <p v-if="detailsLoading" class="mt-4 text-sm text-slate-500">{{ $t('common.loading') }}</p>
       <form v-else-if="original" class="mt-4 space-y-4" novalidate @submit.prevent="saveDetails">
         <div class="grid gap-4 sm:grid-cols-2">
           <AppInput v-model="form.fullName" :label="$t('users.fullName')" :error="derrs.fullName" />

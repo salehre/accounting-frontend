@@ -53,7 +53,6 @@ watch(open, (v) => {
 })
 
 /** Persian/Arabic digits become Latin; spaces, dashes and brackets are dropped. */
-const cleanMobile = (v: string) => normalizeDigits(v.trim()).replace(/[\s()-]/g, '')
 
 function validate(): boolean {
   errs.value = {}
@@ -66,8 +65,8 @@ function validate(): boolean {
   }
   if (!fullName.value.trim()) errs.value.fullName = t('users.errors.nameRequired')
   else if (fullName.value.length > 150) errs.value.fullName = t('users.errors.nameLong')
-  if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) errs.value.email = t('users.errors.email')
-  if (mobile.value.trim() && !/^\+?[0-9]{6,15}$/.test(cleanMobile(mobile.value))) errs.value.mobile = t('users.errors.mobile')
+  if (email.value.trim() && !cleanEmail(email.value)) errs.value.email = t('users.errors.email')
+  if (mobile.value.trim() && !cleanMobile(mobile.value)) errs.value.mobile = t('users.errors.mobile')
   if (jobTitle.value.length > 100) errs.value.jobTitle = t('users.errors.jobTitleLong')
   if (note.value.length > 500) errs.value.note = t('users.errors.noteLong')
   if (!roleId.value) errs.value.roleId = t('users.errors.roleRequired')
@@ -80,8 +79,8 @@ async function save() {
   saving.value = true
   let message: string | null = null
   const details = {
-    email: email.value.trim() || null,
-    mobile: cleanMobile(mobile.value) || null,
+    email: cleanEmail(email.value),
+    mobile: cleanMobile(mobile.value),
     jobTitle: jobTitle.value.trim() || null,
     note: note.value.trim() || null,
   }
