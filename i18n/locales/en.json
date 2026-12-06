@@ -64,6 +64,12 @@
     "expired": "Your subscription has ended. The system is read-only and you can still export. Renew to continue working.",
     "suspended": "Your account is suspended. Contact support."
   },
+  "site": {
+    "title": "Sign in to your accounting",
+    "hint": "Enter your company code to go to your company's own address.",
+    "go": "Continue",
+    "invalid": "The company code may only have English letters, digits and hyphens."
+  },
   "auth": {
     "loginTitle": "Sign in",
     "company": "Company code",
@@ -684,7 +690,7 @@
       "nameRequired": "Write the full name.",
       "nameLong": "The name is too long (150 characters at most).",
       "roleRequired": "Choose a role.",
-      "email": "Enter a valid email like name@example.com.",
+      "email": "Enter a valid email like name{'@'}example.com.",
       "mobile": "The mobile number is not valid. Example: 09123456789, or with a country code like +491701234567.",
       "jobTitleLong": "The job title is too long (at most 100 characters).",
       "noteLong": "The notes are too long (at most 500 characters)."

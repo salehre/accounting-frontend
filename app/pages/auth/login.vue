@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {currentSite} from "~/utils/site.ts";
+
 definePageMeta({ layout: 'auth', path: '/login' })
 
 const { t } = useI18n()
@@ -7,14 +9,16 @@ const session = useSessionStore()
 const errorText = useErrorText()
 
 const multi = config.public.tenancy === 'multi'
-const company = ref('')
+const site = currentSite() // on a company's own address the company is already known
+const askCompany = multi && site.kind !== 'company'
+const company = ref(site.kind === 'company' ? site.code : '')
 const username = ref('')
 const password = ref('')
 const loading = ref(false)
 const error = ref<string | null>(null)
 const fieldErrors = ref<Record<string, string | null>>({})
 
-onMounted(() => { company.value = getStoredCompany() })
+onMounted(() => { if (askCompany) company.value = getStoredCompany() })
 
 function messageFor(e: ApiError): string {
   if (e.status === 429) return t('errors.tooManyAttempts')
@@ -30,7 +34,7 @@ function messageFor(e: ApiError): string {
 async function submit() {
   error.value = null
   fieldErrors.value = {}
-  if ((multi && !company.value.trim()) || !username.value.trim() || !password.value) {
+  if ((askCompany && !company.value.trim()) || !username.value.trim() || !password.value) {
     error.value = t('auth.fillAll')
     return
   }
@@ -53,8 +57,8 @@ async function submit() {
 
     <ErrorToast v-if="error" :message="error" />
 
-    <AppInput v-if="multi" v-model="company" :label="$t('auth.company')" :hint="$t('auth.companyHint')" ltr autocomplete="organization" />
-    <AppInput v-model="username" :label="$t('auth.username')" ltr autocomplete="username" :autofocus="!multi" />
+    <AppInput v-if="askCompany" v-model="company" :label="$t('auth.company')" :hint="$t('auth.companyHint')" ltr autocomplete="organization" />
+    <AppInput v-model="username" :label="$t('auth.username')" ltr autocomplete="username" :autofocus="!askCompany" />
     <AppInput v-model="password" :label="$t('auth.password')" type="password" no-eye ltr autocomplete="current-password" />
 
     <AppButton type="submit" class="w-full" :loading="loading">{{ $t('auth.login') }}</AppButton>

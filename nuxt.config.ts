@@ -21,6 +21,7 @@ export default defineNuxtConfig({
     public: {
       apiBase: '/api',
       tenancy: 'multi', // overridden by NUXT_PUBLIC_TENANCY
+      rootDomain: '', // example.com: company panels are code.example.com, the platform panel admin.example.com (NUXT_PUBLIC_ROOT_DOMAIN)
     },
   },
 

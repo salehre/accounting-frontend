@@ -3,6 +3,8 @@ import type { FetchOptions } from 'ofetch'
 const COMPANY_KEY = 'acc_company'
 
 export function getStoredCompany(): string {
+  const site = currentSite()
+  if (site.kind === 'company') return site.code // the address says which company this is
   try { return localStorage.getItem(COMPANY_KEY) ?? '' } catch { return '' }
 }
 export function storeCompany(code: string) {
@@ -23,9 +25,13 @@ function xsrfToken(): string | null {
 export function useApi() {
   const config = useRuntimeConfig()
 
+  // When the API lives on its own address (apiBase = https://api.example.com/api) the cookie routes (/sanctum/...)
+  // are on that address too, and the browser must be told to keep and send the cookies across the two addresses.
+  const apiOrigin = /^https?:\/\//.test(config.public.apiBase) ? new URL(config.public.apiBase).origin : ''
+
   async function ensureCsrf(force = false) {
     if (force || !xsrfToken()) {
-      await $fetch('/sanctum/csrf-cookie', { headers: companyHeaders() })
+      await $fetch('/sanctum/csrf-cookie', { baseURL: apiOrigin, credentials: 'include', headers: companyHeaders() })
     }
   }
 
@@ -49,7 +55,7 @@ export function useApi() {
     if (token) headers['X-XSRF-TOKEN'] = token
 
     try {
-      return await $fetch<T>(path, { ...(options as any), baseURL: config.public.apiBase, headers }) as T
+      return await $fetch<T>(path, { ...(options as any), baseURL: config.public.apiBase, credentials: 'include', headers }) as T
     } catch (e) {
       const err = toApiError(e)
 
@@ -80,7 +86,7 @@ export function useApi() {
 
     let res
     try {
-      res = await $fetch.raw<Blob>(path, { baseURL: config.public.apiBase, headers, query: query as any, responseType: 'blob' })
+      res = await $fetch.raw<Blob>(path, { baseURL: config.public.apiBase, credentials: 'include', headers, query: query as any, responseType: 'blob' })
     } catch (e) {
       // with a blob response an error body is a blob too: read the JSON out of it
       const err = e as { data?: unknown; response?: { _data?: unknown; status?: number } }
