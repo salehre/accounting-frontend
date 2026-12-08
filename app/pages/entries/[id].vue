@@ -90,24 +90,7 @@ const reverseOpen = ref(false)
     <NuxtLink to="/entries" class="text-sm text-indigo-700 hover:underline">{{ $t('entries.backToList') }}</NuxtLink>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <div v-else-if="loading && !entry" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse space-y-4">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-3">
-            <div class="bg-slate-200 h-7 rounded" style="width: 12rem" />
-            <div class="bg-slate-200 h-6 rounded-full" style="width: 4.5rem" />
-          </div>
-          <div class="bg-slate-200 h-4 rounded mt-3 mb-0.5" style="width: 10rem" />
-          <div class="bg-slate-200 h-4 rounded mt-2 mb-0.5" style="width: 60%" />
-        </div>
-        <div class="flex gap-2">
-          <div class="bg-slate-200 h-10 rounded-lg" style="width: 6rem" />
-          <div class="bg-slate-200 h-10 rounded-lg" style="width: 7rem" />
-          <div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" />
-        </div>
-      </div>
-      <div class="overflow-x-auto rounded-xl bg-surface"><table class="w-full text-sm min-w-180"><thead class="bg-slate-50"><tr><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex justify-end"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex justify-end"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th></tr></thead><tbody class="divide-y divide-slate-100"><tr v-for="r in 2" :key="r"><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 1.5rem" /></div></td><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 70%" /></div></td><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 50%" /></div></td><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 65%" /></div></td><td class="px-4 py-3.5"><div class="flex justify-end"><div class="h-4 rounded bg-slate-200" style="width: 6rem" /></div></td><td class="px-4 py-3.5"><div class="flex justify-end"><div class="h-4 rounded bg-slate-200" style="width: 6rem" /></div></td></tr></tbody></table></div>
-    </div>
+    <p v-else-if="loading && !entry" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-if="entry">
       <AppAlert v-if="isYearEnd" kind="info">{{ $t('entries.yearEndNote') }}</AppAlert>
@@ -144,7 +127,7 @@ const reverseOpen = ref(false)
         <table class="w-full min-w-180 text-sm">
           <thead class="bg-slate-50 text-xs text-slate-500">
           <tr>
-            <th class="px-4 py-3 text-start font-medium">#</th>
+            <th class="px-4 py-3 text-start font-medium">{{ $t('common.rowId') }}</th>
             <th class="px-4 py-3 text-start font-medium">{{ $t('entries.form.account') }}</th>
             <th class="px-4 py-3 text-start font-medium">{{ $t('entries.form.detail') }}</th>
             <th class="px-4 py-3 text-start font-medium">{{ $t('entries.form.lineDescription') }}</th>

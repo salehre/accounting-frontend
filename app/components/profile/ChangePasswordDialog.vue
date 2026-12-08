@@ -14,6 +14,8 @@ const current = ref('')
 const next = ref('')
 const again = ref('')
 const saving = ref(false)
+// the current password that the server has already confirmed (the next step opens only after that)
+const verified = ref<string | null>(null)
 const error = ref<string | null>(null)
 const currentError = ref<string | null>(null)
 
@@ -39,6 +41,7 @@ watch(open, (v) => {
   if (!v) return
   step.value = 1
   current.value = next.value = again.value = ''
+  verified.value = null
   error.value = null
   currentError.value = null
 })
@@ -56,8 +59,30 @@ function back() {
 
 async function advance() {
   if (!done.value[step.value - 1]) return
+  if (step.value === 1 && verified.value !== current.value) {
+    if (!(await checkCurrent())) return
+  }
   if (step.value < 3) { step.value++; return }
   await submit()
+}
+
+/** Step 1: the server says whether the current password is right; a wrong one keeps the person on this step */
+async function checkCurrent(): Promise<boolean> {
+  saving.value = true
+  error.value = null
+  try {
+    await api.post('/auth/check-password', { currentPassword: current.value })
+    verified.value = current.value
+    return true
+  } catch (e) {
+    const err = toApiError(e)
+    if (err.status === 422 && err.field('currentPassword')) currentError.value = t('password.wrongCurrent')
+    else if (err.status === 429) currentError.value = t('errors.tooManyAttempts')
+    else error.value = errorText.of(e)
+    return false
+  } finally {
+    saving.value = false
+  }
 }
 
 async function submit() {
@@ -71,6 +96,7 @@ async function submit() {
     const err = toApiError(e)
     if (err.status === 422 && err.field('currentPassword')) {
       currentError.value = t('password.wrongCurrent')
+      verified.value = null
       step.value = 1
     } else if (err.status === 422 && err.field('newPassword')) {
       error.value = err.field('newPassword')

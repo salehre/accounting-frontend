@@ -221,7 +221,7 @@ const sign = (n: number) => (n > 0 ? 'text-emerald-700' : 'text-rose-700')
     </section>
 
     <!-- 3: what was read -->
-    <section v-if="mapping" class="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
+    <section v-if="mapping" class="space-y-4 rounded-xl bg-surface p-5">
       <h2 class="text-base font-semibold text-slate-900">{{ $t('bank.new_.step3') }}</h2>
 
       <AppAlert v-if="parsed.issues.length" kind="warning">
@@ -274,7 +274,7 @@ const sign = (n: number) => (n > 0 ? 'text-emerald-700' : 'text-rose-700')
       <AppAlert v-else-if="balanceOk" kind="success">{{ $t('bank.new_.balanceOk') }}</AppAlert>
 
       <div class="flex justify-end gap-3">
-        <NuxtLink to="/bank" class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ $t('common.cancel') }}</NuxtLink>
+        <NuxtLink to="/bank" class="inline-flex items-center rounded-lg border border-slate-300 bg-surface px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ $t('common.cancel') }}</NuxtLink>
         <AppButton :loading="saving" :disabled="!canSubmit" @click="submit">{{ $t('bank.new_.import') }}</AppButton>
       </div>
     </section>

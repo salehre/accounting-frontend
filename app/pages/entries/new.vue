@@ -221,37 +221,7 @@ async function save(post: boolean) {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse space-y-4">
-      <div class="grid gap-4 rounded-xl bg-surface p-4 sm:grid-cols-2 sm:p-5">
-        <div><div class="mb-2 h-3 rounded bg-slate-200" style="width: 4rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
-        <div><div class="mb-2 h-3 rounded bg-slate-200" style="width: 4rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
-        <div class="sm:col-span-2"><div class="mb-2 h-3 rounded bg-slate-200" style="width: 6rem" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
-      </div>
-      <div class="overflow-x-auto rounded-xl bg-surface">
-        <div class="min-w-230">
-          <div class="grid grid-cols-[2.5rem_minmax(220px,2fr)_minmax(170px,1.4fr)_minmax(140px,1.4fr)_9.5rem_9.5rem_2.5rem] gap-2 bg-slate-50 px-3 py-2.5">
-            <div class="bg-slate-200 h-4 rounded" style="width: 1rem" /><div class="bg-slate-200 h-4 rounded" style="width: 35%" /><div class="bg-slate-200 h-4 rounded" style="width: 35%" /><div class="bg-slate-200 h-4 rounded" style="width: 40%" />
-            <div class="flex justify-end"><div class="bg-slate-200 h-4 rounded" style="width: 50%" /></div><div class="flex justify-end"><div class="bg-slate-200 h-4 rounded" style="width: 50%" /></div><span />
-          </div>
-          <div v-for="i in 2" :key="i" class="border-t border-slate-100 px-3 py-2">
-            <div class="grid grid-cols-[2.5rem_minmax(220px,2fr)_minmax(170px,1.4fr)_minmax(140px,1.4fr)_9.5rem_9.5rem_2.5rem] items-center gap-2">
-              <div class="bg-slate-200 h-4 rounded" style="width: 1rem" /><div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" /><div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" /><div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" />
-              <div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" /><div class="bg-slate-200 h-10.5 rounded-lg" style="width: 100%" /><div class="bg-slate-200 h-8 rounded" style="width: 2rem" />
-            </div>
-          </div>
-          <div class="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-3 py-3">
-            <div class="bg-slate-200 h-10 rounded-lg" style="width: 8rem" />
-            <div class="flex items-center gap-6">
-              <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 7rem" /><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 7rem" /><div class="bg-slate-200 h-6 rounded-full" style="width: 5rem" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="bg-slate-200 h-3 rounded my-0.5" style="width: 55%" />
-      <div class="flex flex-wrap justify-end gap-3">
-        <div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" /><div class="bg-slate-200 h-10 rounded-lg" style="width: 8rem" /><div class="bg-slate-200 h-10 rounded-lg" style="width: 8rem" />
-      </div>
-    </div>
+    <p v-else-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
     <AppAlert v-else-if="years.length === 0" kind="warning">
       {{ $t('entries.form.noOpenYear') }} <NuxtLink to="/fiscal-years" class="underline">{{ $t('menu.fiscalYears') }}</NuxtLink>
     </AppAlert>
@@ -259,7 +229,7 @@ async function save(post: boolean) {
     <form v-else class="space-y-4" novalidate @submit.prevent>
       <ErrorToast v-if="error" :message="error" />
 
-      <div class="grid gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
+      <div class="grid gap-4 rounded-xl bg-surface p-4 sm:grid-cols-2 sm:p-5">
         <AppSelect v-model="yearId" :label="$t('entries.form.year')" :options="yearOptions" :error="fieldErrs.fiscalYearId" />
         <DateInput v-model="entryDate" :label="$t('entries.form.date')" :error="fieldErrs.entryDate" />
         <div class="sm:col-span-2">
@@ -267,14 +237,14 @@ async function save(post: boolean) {
         </div>
       </div>
 
-      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div class="overflow-x-auto rounded-xl bg-surface">
         <div class="min-w-230">
-          <div class="grid grid-cols-[2.5rem_minmax(220px,2fr)_minmax(170px,1.4fr)_minmax(140px,1.4fr)_9.5rem_9.5rem_2.5rem] gap-2 bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-500">
-            <span>#</span><span>{{ $t('entries.form.account') }}</span><span>{{ $t('entries.form.detail') }}</span><span>{{ $t('entries.form.lineDescription') }}</span>
+          <div class="grid grid-cols-[3.5rem_minmax(220px,2fr)_minmax(170px,1.4fr)_minmax(140px,1.4fr)_9.5rem_9.5rem_2.5rem] gap-2 bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-500">
+            <span>{{ $t('common.rowId') }}</span><span>{{ $t('entries.form.account') }}</span><span>{{ $t('entries.form.detail') }}</span><span>{{ $t('entries.form.lineDescription') }}</span>
             <span class="text-end">{{ $t('entries.form.debit') }}</span><span class="text-end">{{ $t('entries.form.credit') }}</span><span />
           </div>
           <div v-for="(l, i) in lines" :key="l.key" :data-line="i" class="border-t border-slate-100 px-3 py-2">
-            <div class="grid grid-cols-[2.5rem_minmax(220px,2fr)_minmax(170px,1.4fr)_minmax(140px,1.4fr)_9.5rem_9.5rem_2.5rem] items-center gap-2">
+            <div class="grid grid-cols-[3.5rem_minmax(220px,2fr)_minmax(170px,1.4fr)_minmax(140px,1.4fr)_9.5rem_9.5rem_2.5rem] items-center gap-2">
               <span class="text-sm text-slate-500">{{ fmt.money(i + 1) }}</span>
               <ComboBox v-model="l.accountId" :options="accountOptions" :invalid="!!lineErrs[i]" :aria-label="$t('entries.form.account')"
                         :placeholder="$t('entries.form.searchAccount')" @update:model-value="onAccountChange(l)" />
@@ -282,13 +252,13 @@ async function save(post: boolean) {
                             :invalid="!!l.accountId && !!accountById.get(l.accountId)?.requiresDetail && l.detailId === null"
                             :placeholder="accountById.get(l.accountId ?? -1)?.requiresDetail ? $t('entries.form.detailRequiredShort') : $t('entries.form.optional')" />
               <input v-model="l.description" type="text" :aria-label="$t('entries.form.lineDescription')"
-                     class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40">
+                     class="block h-10.5 w-full rounded-lg border border-slate-300 bg-surface px-3 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40">
               <MoneyInput :model-value="l.debit" :aria-label="$t('entries.form.debit')" :invalid="!!lineErrs[i]" @update:model-value="onDebit(l, $event)" @keydown.enter.prevent="onAmountEnter(i)" />
               <MoneyInput :model-value="l.credit" :aria-label="$t('entries.form.credit')" :invalid="!!lineErrs[i]" @update:model-value="onCredit(l, $event)" @keydown.enter.prevent="onAmountEnter(i)" />
               <button type="button" class="rounded p-1.5 text-slate-400 hover:bg-slate-100 hover:text-red-600 disabled:opacity-30" :disabled="lines.length <= 2"
                       :title="$t('entries.form.removeLine')" @click="removeLine(i)"><AppIcon name="trash" /></button>
             </div>
-            <p v-if="lineErrs[i]" class="mt-1 ps-10 text-xs text-red-600">{{ lineErrs[i] }}</p>
+            <p v-if="lineErrs[i]" class="mt-1 ps-14 text-xs text-red-600">{{ lineErrs[i] }}</p>
           </div>
 
           <div class="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-3 py-3">

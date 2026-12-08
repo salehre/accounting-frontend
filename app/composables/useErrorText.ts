@@ -2,7 +2,7 @@
  * The backend answers in English. Known messages are translated here (by pattern, with the
  * dynamic part passed along); anything unknown is shown as the server wrote it.
  */
-const PATTERNS: Array<[RegExp, string, ((m: RegExpMatchArray) => Record<string, string>)?]> = [
+const PATTERNS: Array<[RegExp, string, ((m: RegExpMatchArray, date: (d: string) => string) => Record<string, string>)?]> = [
   [/^This account is in use\. Disable it instead/, 'serverMsg.accountInUseDelete'],
   [/^This account is already in use: only its name/, 'serverMsg.accountInUseEdit'],
   [/^Disable the child accounts first/, 'serverMsg.disableChildrenFirst'],
@@ -25,6 +25,8 @@ const PATTERNS: Array<[RegExp, string, ((m: RegExpMatchArray) => Record<string, 
   [/^The fiscal year cannot be closed yet/, 'serverMsg.yearCannotClose'],
   [/^The end date must be after the start date/, 'serverMsg.endAfterStart'],
   [/^A fiscal year cannot be longer than (\d+) days/, 'serverMsg.yearTooLong', (m) => ({ n: m[1]! })],
+  [/^This fiscal year overlaps fiscal year "(.+?)" \((\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})\)/, 'serverMsg.yearOverlap', (m, date) => ({ title: m[1]!, from: date(m[2]!), to: date(m[3]!) })],
+  [/^This fiscal year overlaps another one/, 'serverMsg.yearOverlapOther'],
   [/^Fiscal year not found/, 'serverMsg.yearNotFound'],
   [/^Each line must have either a debit or a credit/, 'serverMsg.lineAmount'],
   [/^The fiscal year does not exist or is closed/, 'serverMsg.entryYearClosed'],
@@ -137,11 +139,12 @@ const PATTERNS: Array<[RegExp, string, ((m: RegExpMatchArray) => Record<string, 
 
 export function useErrorText() {
   const { t } = useI18n()
+  const fmt = useFormat()
 
   function text(message: string): string {
     for (const [re, key, params] of PATTERNS) {
       const m = message.match(re)
-      if (m) return t(key, params ? params(m) : {})
+      if (m) return t(key, params ? params(m, fmt.date) : {})
     }
     return message
   }

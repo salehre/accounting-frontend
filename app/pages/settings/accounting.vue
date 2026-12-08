@@ -37,7 +37,7 @@ async function load() {
       api.get<AccountingSettings>('/accounting-settings'),
     ])
     accounts.value = acc
-    groups.value = cats.map((g) => ({ ...g, id: Number(g.id) }))
+    groups.value = cats.map((g) => ({ ...g, id: Number((g as any).accountId ?? g.id) }))
     for (const f of FIELDS) {
       form[f] = idOf(s[f])
       const v = s[f]

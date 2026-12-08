@@ -345,6 +345,7 @@ export type AccountCategory = (typeof ACCOUNT_CATEGORIES)[number]
 
 /** A level 1 group and the type (asset, liability...) the year-end entries use for it */
 export interface AccountCategoryRow {
+  accountId?: number
   id: number
   code: string
   name?: string

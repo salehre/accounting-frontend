@@ -16,6 +16,9 @@ const search = ref('')
 const showInactive = ref(true)
 const expanded = ref<Set<number>>(new Set())
 
+// one colour, the brand blue of the site, in three strengths: the higher the level, the stronger (lighter) the row
+const levelTint: Record<number, string> = { 1: 'bg-brand/5', 2: 'bg-brand/15', 3: 'bg-brand/25' }
+
 const canManage = computed(() => session.can('accounts.manage') && !session.readOnly)
 
 async function load() {
@@ -186,7 +189,7 @@ async function doDelete() {
         <tr v-else-if="rows.length === 0">
           <td colspan="5" class="px-4 py-10 text-center text-slate-500">{{ query ? $t('accounts.noMatch') : $t('accounts.empty') }}</td>
         </tr>
-        <tr v-for="a in rows" :key="a.id" :class="a.isActive ? '' : 'bg-slate-50 text-slate-400'">
+        <tr v-for="a in rows" :key="a.id" :class="a.isActive ? levelTint[a.level] : 'bg-slate-50 text-slate-400'">
           <td class="px-4 py-3.5">
             <div class="flex items-center gap-1" :style="{ paddingInlineStart: `${(a.level - 1) * 1.5}rem` }">
               <button v-if="a.hasChildren && !visibleIds" class="rounded p-0.5 text-slate-500 hover:bg-slate-100"
