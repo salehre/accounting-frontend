@@ -187,22 +187,6 @@
    its title and its values, is centred. A table that must keep its own alignment gets the class "table-keep". */
 table:not(.table-keep) :is(th, td):not(:first-child) { text-align: center; }
 
-/* Wide tables scroll sideways on a phone: the first column stays in view so the person always knows which row they read */
-@media (max-width: 639px) {
-  .overflow-x-auto > table :is(th, td):first-child {
-    position: sticky;
-    inset-inline-start: 0;
-    z-index: 1;
-    background-color: var(--color-surface);
-    /* rows that carry a tint (--row-tint) keep it in the pinned column too */
-    background-image: linear-gradient(var(--row-tint, transparent), var(--row-tint, transparent));
-    border-inline-end: 1px solid var(--color-slate-100);
-  }
-
-  .overflow-x-auto > table thead :is(th, td):first-child {
-    background-color: var(--color-slate-50);
-  }
-}
 
 /* Filter bars: on a phone each fixed-width field (type, status...) takes the full row instead of leaving ragged gaps */
 @media (max-width: 639px) {

@@ -8,9 +8,11 @@ const session = useSessionStore()
 const errorText = useErrorText()
 useHead({ title: computed(() => t('menu.detailAccounts')) })
 
-const LIMIT = 200
+const PAGE_SIZE = 200
 
 const items = ref<DetailAccount[]>([])
+const page = ref(1)
+const total = ref(0)
 const loading = ref(true)
 const loadError = ref<string | null>(null)
 
@@ -26,14 +28,17 @@ async function load() {
   const mine = ++seq
   loadError.value = null
   try {
-    const query: Record<string, unknown> = { limit: LIMIT }
+    const query: Record<string, unknown> = { limit: PAGE_SIZE, page: page.value }
     const q = normalizeDigits(search.value.trim())
     if (q) query.search = q
     if (kind.value) query.kind = kind.value
     if (includeInactive.value) query.includeInactive = 1
-    const list = await api.get<any[]>('/detail-accounts', query)
+    const res = await api.get<{ data: any[], total: number }>('/detail-accounts', query)
     if (mine !== seq) return // a newer request is on its way
-    items.value = list.map((d) => ({
+    // the last item of the last page was deleted: go back one page
+    if (res.data.length === 0 && page.value > 1) { page.value = Math.max(1, Math.ceil(res.total / PAGE_SIZE)); return }
+    total.value = res.total
+    items.value = res.data.map((d) => ({
       id: Number(d.id),
       code: String(d.code),
       name: String(d.name),
@@ -48,8 +53,9 @@ async function load() {
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined
-watch(search, () => { clearTimeout(timer); timer = setTimeout(load, 300) })
-watch([kind, includeInactive], load)
+watch(search, () => { clearTimeout(timer); timer = setTimeout(() => { page.value = 1; void load() }, 300) })
+watch([kind, includeInactive], () => { page.value = 1; void load() })
+watch(page, () => { void load() })
 onMounted(load)
 onBeforeUnmount(() => clearTimeout(timer))
 
@@ -132,11 +138,7 @@ async function doDelete() {
         </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-        <template v-if="loading">
-          <tr v-for="r in 6" :key="r" class="animate-pulse" aria-hidden="true">
-            <td v-for="(w, c) in ['55%', '20%', '25%', '7rem']" :key="c" class="px-4 py-3.5"><div class="h-4 rounded bg-slate-200" :style="{ width: w }" /></td>
-          </tr>
-        </template>
+        <tr v-if="loading"><td colspan="4" class="px-4 py-10 text-center text-slate-500">{{ $t('common.loading') }}</td></tr>
         <tr v-else-if="items.length === 0">
           <td colspan="4" class="px-4 py-10 text-center text-slate-500">{{ search || kind ? $t('accounts.noMatch') : $t('detail.empty') }}</td>
         </tr>
@@ -159,7 +161,7 @@ async function doDelete() {
         </tbody>
       </table>
     </div>
-    <p v-if="items.length >= LIMIT" class="text-xs text-slate-500">{{ $t('detail.limitNote', { n: LIMIT }) }}</p>
+    <AppPagination v-if="total > PAGE_SIZE" v-model:page="page" :page-size="PAGE_SIZE" :total="total" />
 
     <DetailFormModal v-model:open="formOpen" :account="formAccount" @saved="load" />
     <ConfirmDialog v-model:open="deleteOpen" :title="$t('detail.deleteTitle')"
