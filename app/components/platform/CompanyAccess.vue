@@ -114,31 +114,31 @@ const day = (v: string) => fmt.date(v.slice(0, 10))
     </div>
 
     <ul class="divide-y divide-slate-100">
-      <li v-for="f in features" :key="f.code" class="flex flex-wrap items-center gap-3 px-4 py-2.5 text-sm">
+      <li v-for="f in features" :key="f.code" class="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 text-sm">
         <span class="min-w-40 flex-1">{{ featureLabel(f.code) }}</span>
-        <span class="rounded-full px-2.5 py-0.5 text-xs" :class="f.on ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'">{{ f.on ? $t('platform.on') : $t('platform.off') }}</span>
-        <span class="min-w-40 text-xs text-slate-500">
+        <span class="w-16 shrink-0 rounded-full px-2.5 py-0.5 text-center text-xs" :class="f.on ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'">{{ f.on ? $t('platform.on') : $t('platform.off') }}</span>
+        <span class="w-72 max-w-full shrink-0 wrap-break-word text-xs text-slate-500">
           <template v-if="f.override && !f.expired">{{ $t('platform.access.special') }}<template v-if="f.override.until"> · {{ $t('platform.access.until', { date: day(f.override.until) }) }}</template> · {{ f.override.reason }}</template>
           <template v-else-if="f.override">{{ $t('platform.access.expired', { date: day(f.override.until ?? '') }) }}</template>
           <template v-else>{{ $t('platform.access.fromPlan') }}</template>
         </span>
-        <span class="flex gap-2">
-          <AppButton variant="secondary" :disabled="busy" @click="askFeature(f.code, !f.on)">{{ f.on ? $t('platform.access.turnOff') : $t('platform.access.turnOn') }}</AppButton>
-          <AppButton v-if="f.override" variant="secondary" :disabled="busy" @click="clear(f.code)">{{ $t('platform.access.remove') }}</AppButton>
+        <span class="flex w-60 shrink-0 gap-2">
+          <AppButton variant="secondary" class="w-28 px-2! whitespace-nowrap" :disabled="busy" @click="askFeature(f.code, !f.on)">{{ f.on ? $t('platform.access.turnOff') : $t('platform.access.turnOn') }}</AppButton>
+          <AppButton v-if="f.override" variant="secondary" class="w-28 px-2! whitespace-nowrap" :disabled="busy" @click="clear(f.code)">{{ $t('platform.access.remove') }}</AppButton>
         </span>
       </li>
 
-      <li v-for="l in limits" :key="l.code" class="flex flex-wrap items-center gap-3 px-4 py-2.5 text-sm">
+      <li v-for="l in limits" :key="l.code" class="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 text-sm">
         <span class="min-w-40 flex-1">{{ limitLabel(l.code) }}</span>
-        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs text-indigo-700">{{ l.max === null ? $t('platform.unlimited') : l.max }}</span>
-        <span class="min-w-40 text-xs text-slate-500">
+        <span class="w-16 shrink-0 rounded-full bg-indigo-50 px-2.5 py-0.5 text-center text-xs text-indigo-700">{{ l.max === null ? $t('platform.unlimited') : l.max }}</span>
+        <span class="w-72 max-w-full shrink-0 wrap-break-word text-xs text-slate-500">
           <template v-if="l.override && !l.expired">{{ $t('platform.access.special') }}<template v-if="l.override.until"> · {{ $t('platform.access.until', { date: day(l.override.until) }) }}</template> · {{ l.override.reason }}</template>
           <template v-else-if="l.override">{{ $t('platform.access.expired', { date: day(l.override.until ?? '') }) }}</template>
           <template v-else>{{ $t('platform.access.fromPlan') }}</template>
         </span>
-        <span class="flex gap-2">
-          <AppButton variant="secondary" :disabled="busy" @click="askLimit(l.code, l.max)">{{ $t('platform.access.changeLimit') }}</AppButton>
-          <AppButton v-if="l.override" variant="secondary" :disabled="busy" @click="clear(l.code)">{{ $t('platform.access.remove') }}</AppButton>
+        <span class="flex w-60 shrink-0 gap-2">
+          <AppButton variant="secondary" class="w-28 px-2! whitespace-nowrap" :disabled="busy" @click="askLimit(l.code, l.max)">{{ $t('platform.access.changeLimit') }}</AppButton>
+          <AppButton v-if="l.override" variant="secondary" class="w-28 px-2! whitespace-nowrap" :disabled="busy" @click="clear(l.code)">{{ $t('platform.access.remove') }}</AppButton>
         </span>
       </li>
     </ul>
