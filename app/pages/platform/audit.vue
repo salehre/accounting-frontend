@@ -32,7 +32,7 @@ const actionOptions = computed(() => [
 const limitOptions = [{ value: '50', label: '50' }, { value: '100', label: '100' }, { value: '200', label: '200' }]
 
 const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.action.${a}`) : a)
-const dayTime = (v: string | null | undefined) => (v ? `${fmt.date(v.slice(0, 10))} ${/[T ](\d{2}:\d{2})/.exec(v)?.[1] ?? ''}` : '—')
+const dayTime = (v: string | null | undefined) => (v ? fmt.dateTime(v) : '—')
 
 let seq = 0
 async function load() {

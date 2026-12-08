@@ -19,7 +19,7 @@ const loadError = ref<string | null>(null)
 useHead({ title: computed(() => company.value?.name ?? t('platform.companies.title')) })
 
 const day = (v: string | null | undefined) => (v ? fmt.date(v.slice(0, 10)) : '—')
-const dayTime = (v: string | null | undefined) => (v ? `${fmt.date(v.slice(0, 10))} ${/[T ](\d{2}:\d{2})/.exec(v)?.[1] ?? ''}` : '—')
+const dayTime = (v: string | null | undefined) => (v ? fmt.dateTime(v) : '—')
 const featureLabel = (c: string) => (te(`platform.feature.${permKey(c)}`) ? t(`platform.feature.${permKey(c)}`) : c)
 const limitLabel = (c: string) => (te(`platform.limit.${permKey(c)}`) ? t(`platform.limit.${permKey(c)}`) : c)
 

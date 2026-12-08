@@ -39,10 +39,7 @@ function onApplied(s: PeriodLockStatus) {
   notify.success(t('toast.hardApplied', { date: fmt.date(s.hardLockDate) }))
 }
 
-function time(createdAt: string): string {
-  const m = /[T ](\d{2}:\d{2})/.exec(createdAt)
-  return m ? m[1]! : ''
-}
+const time = (createdAt: string) => fmt.time(createdAt)
 function change(kind: 'soft' | 'hard', oldDate: string | null, newDate: string | null): string {
   if (kind === 'soft' && newDate === null) return t('locks.history.removed', { date: fmt.date(oldDate) })
   return `${oldDate ? fmt.date(oldDate) : '—'}  ←  ${fmt.date(newDate)}`
@@ -57,17 +54,7 @@ function change(kind: 'soft' | 'hard', oldDate: string | null, newDate: string |
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse space-y-4">
-      <div class="grid gap-4 md:grid-cols-2">
-        <section v-for="i in 2" :key="i" class="space-y-3 rounded-xl bg-surface p-5">
-          <div class="flex items-center gap-2"><div class="bg-slate-200 h-5 rounded-full" style="width: 1.25rem; aspect-ratio: 1" /><div class="bg-slate-200 h-4 rounded my-1" style="width: 6rem" /></div>
-          <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 80%" />
-          <div class="bg-slate-200 h-5 rounded my-1" style="width: 8rem" />
-          <div class="flex justify-end"><div class="bg-slate-200 h-10 rounded-lg" style="width: 7rem" /></div>
-        </section>
-      </div>
-      <div class="overflow-x-auto rounded-xl bg-surface"><table class="w-full text-sm min-w-180"><thead class="bg-slate-50"><tr><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th><th class="px-4 py-3.5"><div class="flex"><div class="h-3 rounded bg-slate-200" style="width: 55%" /></div></th></tr></thead><tbody class="divide-y divide-slate-100"><tr v-for="r in 4" :key="r"><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 70%" /></div></td><td class="px-4 py-3.5"><div class="flex"><div class="h-6 rounded-full bg-slate-200" style="width: 4.5rem" /></div></td><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 65%" /></div></td><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 75%" /></div></td><td class="px-4 py-3.5"><div class="flex"><div class="h-4 rounded bg-slate-200" style="width: 55%" /></div></td></tr></tbody></table></div>
-    </div>
+    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-if="status">
       <div class="grid gap-4 md:grid-cols-2">
