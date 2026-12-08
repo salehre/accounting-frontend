@@ -122,7 +122,7 @@ const day = (v: string) => fmt.date(v.slice(0, 10))
           <template v-else-if="f.override">{{ $t('platform.access.expired', { date: day(f.override.until ?? '') }) }}</template>
           <template v-else>{{ $t('platform.access.fromPlan') }}</template>
         </span>
-        <span class="flex w-60 shrink-0 gap-2">
+        <span class="flex w-60 shrink-0 flex-row-reverse gap-2">
           <AppButton variant="secondary" class="w-28 px-2! whitespace-nowrap" :disabled="busy" @click="askFeature(f.code, !f.on)">{{ f.on ? $t('platform.access.turnOff') : $t('platform.access.turnOn') }}</AppButton>
           <AppButton v-if="f.override" variant="secondary" class="w-28 px-2! whitespace-nowrap" :disabled="busy" @click="clear(f.code)">{{ $t('platform.access.remove') }}</AppButton>
         </span>
@@ -136,7 +136,7 @@ const day = (v: string) => fmt.date(v.slice(0, 10))
           <template v-else-if="l.override">{{ $t('platform.access.expired', { date: day(l.override.until ?? '') }) }}</template>
           <template v-else>{{ $t('platform.access.fromPlan') }}</template>
         </span>
-        <span class="flex w-60 shrink-0 gap-2">
+        <span class="flex w-60 shrink-0 flex-row-reverse gap-2">
           <AppButton variant="secondary" class="w-28 px-2! whitespace-nowrap" :disabled="busy" @click="askLimit(l.code, l.max)">{{ $t('platform.access.changeLimit') }}</AppButton>
           <AppButton v-if="l.override" variant="secondary" class="w-28 px-2! whitespace-nowrap" :disabled="busy" @click="clear(l.code)">{{ $t('platform.access.remove') }}</AppButton>
         </span>

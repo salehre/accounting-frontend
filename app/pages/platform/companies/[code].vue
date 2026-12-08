@@ -145,10 +145,7 @@ async function revoke() {
   } catch (e) { notify.error(perr.of(e)) } finally { busy.value = false; revokeOpen.value = false }
 }
 
-function detailsText(row: PlatformAuditRow): string {
-  if (!row.details) return ''
-  return Object.entries(row.details).filter(([, v]) => v !== null && v !== '').map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(' · ')
-}
+const detailParts = (row: PlatformAuditRow) => auditDetailParts(row, t, te, fmt.date)
 const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.action.${a}`) : a)
 </script>
 
@@ -159,85 +156,7 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
     </NuxtLink>
 
     <ErrorToast v-if="loadError" :message="loadError" />
-    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <div class="flex flex-wrap items-center gap-3">
-              <div class="bg-slate-200 h-6 rounded my-1" style="width: 12rem" />
-              <div class="bg-slate-200 h-5 rounded-full" style="width: 3.5rem" />
-              <div class="bg-slate-200 h-9 rounded-lg" style="width: 2.25rem" />
-            </div>
-            <div class="bg-slate-200 h-4 rounded mt-1.5 mb-0.5" style="width: 9rem" />
-          </div>
-          <div class="flex flex-wrap justify-end gap-2">
-            <div v-for="w in ['5.5rem', '6.5rem', '5rem']" :key="w" class="bg-slate-200 h-10 rounded-lg" :style="{ width: w }" />
-          </div>
-        </div>
-
-        <div class="grid gap-4 md:grid-cols-3">
-          <!-- subscription -->
-          <section class="rounded-xl bg-surface p-4">
-            <div class="bg-slate-200 h-4 rounded mb-3 mt-0.5" style="width: 35%" />
-            <div class="space-y-2">
-              <div v-for="n in 4" :key="n" class="flex items-center justify-between gap-3">
-                <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 30%" /><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 4.5rem" />
-              </div>
-            </div>
-          </section>
-          <!-- plan -->
-          <section class="rounded-xl bg-surface p-4">
-            <div class="bg-slate-200 h-4 rounded mb-3 mt-0.5" style="width: 25%" />
-            <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 45%" />
-            <div class="mt-3 flex flex-wrap gap-1.5">
-              <div v-for="w in ['4.5rem', '5.5rem', '4rem']" :key="w" class="bg-slate-200 h-5 rounded-full" :style="{ width: w }" />
-            </div>
-            <div class="mt-3 space-y-1">
-              <div v-for="n in 3" :key="n" class="flex justify-between gap-3">
-                <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 40%" /><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 2.5rem" />
-              </div>
-            </div>
-          </section>
-          <!-- license -->
-          <section class="rounded-xl bg-surface p-4">
-            <div class="bg-slate-200 h-4 rounded mb-3 mt-0.5" style="width: 30%" />
-            <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 55%" />
-            <div class="bg-slate-200 h-3 rounded mt-1.5 mb-0.5" style="width: 45%" />
-            <div class="mt-3 flex flex-wrap justify-end gap-2">
-              <div class="bg-slate-200 h-10 rounded-lg" style="width: 5.5rem" />
-              <div class="bg-slate-200 h-10 rounded-lg" style="width: 5.5rem" />
-            </div>
-          </section>
-        </div>
-
-        <!-- access: features and limits -->
-        <section class="rounded-xl bg-surface">
-          <div class="border-b border-slate-100 px-4 py-3">
-            <div class="bg-slate-200 h-4 rounded my-0.5" style="width: 8rem" />
-            <div class="bg-slate-200 h-3 rounded mt-1 mb-0.5" style="width: 45%" />
-          </div>
-          <ul class="divide-y divide-slate-100">
-            <li v-for="n in 8" :key="n" class="flex flex-wrap items-center gap-3 px-4 py-2.5">
-              <div class="min-w-40 flex-1"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 50%" /></div>
-              <div class="bg-slate-200 h-5 rounded-full" style="width: 2.5rem" />
-              <div class="min-w-40"><div class="bg-slate-200 h-3 rounded" style="width: 6rem" /></div>
-              <div class="flex gap-2"><div class="bg-slate-200 h-10 rounded-lg" style="width: 5rem" /></div>
-            </li>
-          </ul>
-        </section>
-
-        <!-- recent activity -->
-        <section class="rounded-xl bg-surface">
-          <div class="border-b border-slate-100 px-4 py-3"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 7rem" /></div>
-          <ul class="divide-y divide-slate-100">
-            <li v-for="n in 5" :key="n" class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-2.5">
-              <div class="flex min-w-0 flex-1 items-center gap-2"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 6rem" /><div class="bg-slate-200 h-3 rounded" style="width: 35%" /></div>
-              <div class="bg-slate-200 h-3 rounded my-1" style="width: 9rem" />
-            </li>
-          </ul>
-        </section>
-      </div>
-    </div>
+    <p v-else-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <template v-else-if="company">
       <div class="flex flex-wrap items-start justify-between gap-3">
@@ -337,7 +256,9 @@ const actionLabel = (a: string) => (te(`platform.action.${a}`) ? t(`platform.act
           <li v-for="a in audit" :key="a.id" class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-2.5">
             <div class="min-w-0">
               <span class="font-medium text-slate-900">{{ actionLabel(a.action) }}</span>
-              <span v-if="detailsText(a)" class="ms-2 wrap-break-word text-xs text-slate-500" dir="ltr">{{ detailsText(a) }}</span>
+              <div class="mt-0.5 wrap-break-word text-xs text-slate-500">
+                <template v-for="(d, i) in detailParts(a)" :key="d.k"><template v-if="i"> · </template><bdi>{{ d.k }}:</bdi> <bdi>{{ d.v }}</bdi></template>
+              </div>
             </div>
             <div class="whitespace-nowrap text-xs text-slate-500"><span dir="ltr">{{ a.by }}</span> · {{ dayTime(a.at) }}</div>
           </li>

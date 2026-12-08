@@ -22,6 +22,8 @@ const loadError = ref<string | null>(null)
 const company = ref('')
 const action = ref('')
 const limit = ref('50')
+const page = ref(1)
+const total = ref(0)
 
 const actionOptions = computed(() => [
   { value: '', label: t('platform.audit.allActions') },
@@ -37,11 +39,11 @@ async function load() {
   const mine = ++seq
   loadError.value = null
   try {
-    const query: Record<string, unknown> = { limit: Number(limit.value) }
+    const query: Record<string, unknown> = { pageSize: Number(limit.value), page: page.value }
     if (company.value.trim()) query.company = company.value.trim().toLowerCase()
     if (action.value) query.action = action.value
-    const res = await api.get<{ data: PlatformAuditRow[] }>('/platform/audit', query)
-    if (mine === seq) rows.value = res.data
+    const res = await api.get<{ data: PlatformAuditRow[], total: number }>('/platform/audit', query)
+    if (mine === seq) { rows.value = res.data; total.value = res.total }
   } catch (e) {
     if (mine === seq) loadError.value = perr.of(e)
   } finally {
@@ -50,15 +52,13 @@ async function load() {
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined
-watch(company, () => { clearTimeout(timer); timer = setTimeout(load, 300) })
-watch([action, limit], load)
+watch(company, () => { clearTimeout(timer); timer = setTimeout(() => { page.value = 1; void load() }, 300) })
+watch([action, limit], () => { page.value = 1; void load() })
+watch(page, () => { void load() })
 onBeforeUnmount(() => clearTimeout(timer))
 onMounted(load)
 
-function detailsText(row: PlatformAuditRow): string {
-  if (!row.details) return ''
-  return Object.entries(row.details).filter(([, v]) => v !== null && v !== '').map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(' · ')
-}
+const detailParts = (row: PlatformAuditRow) => auditDetailParts(row, t, te, fmt.date)
 </script>
 
 <template>
@@ -75,26 +75,7 @@ function detailsText(row: PlatformAuditRow): string {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse">
-      <div class="overflow-x-auto rounded-xl bg-surface">
-        <table class="w-full min-w-205 text-sm">
-          <thead class="bg-slate-50">
-          <tr>
-            <th v-for="(w, i) in ['40%', '40%', '45%', '40%', '35%']" :key="i" class="px-4 py-3.5"><div class="bg-slate-200 h-3 rounded my-0.5" :style="{ width: w }" /></th>
-          </tr>
-          </thead>
-          <tbody>
-          <tr v-for="r in 8" :key="r" class="border-t border-slate-100 align-top">
-            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 7.5rem" /></td>
-            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 70%" /></td>
-            <td class="px-4 py-3.5"><div class="bg-slate-200 h-4 rounded my-0.5" style="width: 5rem" /></td>
-            <td class="px-4 py-3.5"><div class="bg-slate-200 h-3 rounded my-1" style="width: 85%" /></td>
-            <td class="px-4 py-3.5"><div class="bg-slate-200 h-3 rounded my-1" style="width: 5.5rem" /></td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-205 text-sm">
@@ -116,11 +97,15 @@ function detailsText(row: PlatformAuditRow): string {
             <NuxtLink v-if="r.company" :to="`/platform/companies/${r.company}`" class="hover:underline">{{ r.company }}</NuxtLink>
             <span v-else>—</span>
           </td>
-          <td class="rtl:text-right wrap-break-word px-4 py-2.5 text-xs text-slate-600" dir="ltr">{{ detailsText(r) }}</td>
+          <td class="wrap-break-word px-4 py-2.5 text-xs text-slate-600">
+            <template v-for="(d, i) in detailParts(r)" :key="d.k"><template v-if="i"> · </template><bdi>{{ d.k }}:</bdi> <bdi>{{ d.v }}</bdi></template>
+          </td>
           <td class="rtl:text-right px-4 py-2.5 text-xs" dir="ltr">{{ r.by }}</td>
         </tr>
         </tbody>
       </table>
     </div>
+
+    <AppPagination v-if="!loading && total > Number(limit)" v-model:page="page" :page-size="Number(limit)" :total="total" />
   </div>
 </template>

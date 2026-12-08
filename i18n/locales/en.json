@@ -1232,7 +1232,16 @@
       "when": "When",
       "details": "Details",
       "by": "By",
-      "empty": "Nothing recorded."
+      "empty": "Nothing recorded.",
+      "k": {
+        "name": "Name", "database": "Database", "adopted": "Existing database used", "plan": "Plan",
+        "endsAt": "Subscription ends", "admin": "Company admin", "from": "From", "to": "To", "months": "Months",
+        "reason": "Reason", "code": "Item", "value": "Value", "until": "Until", "hint": "Last four of key",
+        "replaced": "Replaced the previous key", "deleted": "Deleted", "features": "Features", "limits": "Limits",
+        "username": "Username", "ip": "Network address", "treasury_split": "Treasury features split",
+        "plan_rows_added": "Plans updated", "override_rows_added": "Special changes added"
+      },
+      "v": { "yes": "Yes", "no": "No", "clear": "Back to plan", "none": "None" }
     },
     "action": {
       "tenant_create": "Company created",
