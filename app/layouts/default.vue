@@ -76,6 +76,7 @@ const skipToContent = () => main.value?.focus()
           <NuxtLink to="/support" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100" :title="$t('support.title')" :aria-label="$t('support.title')">
             <AppIcon name="support" />
           </NuxtLink>
+          <SoundToggle />
           <LanguageSwitcher />
           <NuxtLink to="/profile" class="hidden rounded-lg px-2 py-1 text-end leading-tight hover:bg-slate-100 sm:block" :title="$t('profile.title')">
             <div class="text-sm font-medium text-slate-900">{{ session.user?.fullName }}</div>

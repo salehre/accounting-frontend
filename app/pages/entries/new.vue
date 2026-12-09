@@ -201,7 +201,7 @@ async function save(post: boolean) {
   }
 
   if (post) {
-    try { await api.post(`/entries/${created.id}/post`); notify.success(t('toast.entryPosted')) } catch (e) {
+    try { await api.post(`/entries/${created.id}/post`); stampSound(); notify.success(t('toast.entryPosted')) } catch (e) {
       const text = t('entries.form.postFailedNote', { reason: errorText.of(e) })
       flash.value = { kind: 'error', text }
       notify.error(text)

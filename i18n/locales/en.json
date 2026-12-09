@@ -71,6 +71,7 @@
     "go": "Continue",
     "invalid": "The company code may only have English letters, digits and hyphens."
   },
+  "sound": { "turnOn": "Turn sound on", "turnOff": "Turn sound off" },
   "auth": {
     "loginTitle": "Sign in",
     "company": "Company code",
@@ -159,6 +160,10 @@
   },
   "serverMsg": {
     "accountInUseDelete": "This account is in use. Disable it instead of deleting it.",
+    "dbExists": "This record already exists (for example, this entry was already reversed).",
+    "dbReference": "One of the selected items (account, detail account or fiscal year) does not exist.",
+    "dbRule": "One of the values breaks a system rule.",
+    "dbBusiness": "This action is not allowed by the accounting rules of the system.",
     "accountInUseEdit": "This account is in use: only its name and active status can be changed.",
     "disableChildrenFirst": "Disable the child accounts first.",
     "enableParentFirst": "Enable the parent account first.",

@@ -9,9 +9,9 @@ import { toast } from 'vue-sonner'
  */
 export function useNotify() {
     return {
-        success: (message: string) => toast.success(message, { id: message }),
-        error: (message: string) => toast.error(message, { id: `err:${message}`, duration: 6000 }),
-        warning: (message: string) => toast.warning(message, { id: message, duration: 6000 }),
+        success: (message: string) => { cue('success', { emphasis: 'subtle' }); return toast.success(message, { id: message }) },
+        error: (message: string) => { cue('error', { emphasis: 'subtle' }); return toast.error(message, { id: `err:${message}`, duration: 6000 }) },
+        warning: (message: string) => { cue('warning', { emphasis: 'subtle' }); return toast.warning(message, { id: message, duration: 6000 }) },
         info: (message: string) => toast.info(message, { id: message }),
     }
 }

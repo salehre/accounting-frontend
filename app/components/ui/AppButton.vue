@@ -11,6 +11,8 @@ withDefaults(defineProps<{
   <button
       :type="type"
       :disabled="loading || disabled"
+      :data-cuelume-tap="variant === 'danger' ? 'close' : ''"
+      :data-cuelume-emphasis="variant === 'secondary' ? 'subtle' : undefined"
       class="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition
            focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 disabled:cursor-not-allowed disabled:opacity-60"
       :class="{

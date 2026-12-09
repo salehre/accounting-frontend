@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /**
  * A dialog. Keyboard and screen-reader behaviour is handled here once, for every dialog of the app:
- * focus moves in when it opens (the first field, not the close button), Tab stays inside, Esc closes,
- * the page behind does not scroll, and focus goes back to the button that opened it.
+ * focus moves in when it opens (the first field, not the close button), Tab stays inside, the page behind does not scroll, and focus goes back to the button that opened it.
+ * A dialog closes only with its close button (X) or its cancel button: a click on the dark area around it or the Esc key
+ * does nothing, so what the person typed is never lost by accident.
  */
 const open = defineModel<boolean>('open', { default: false })
 defineProps<{ title: string; size?: 'md' | 'lg' }>()
@@ -19,11 +20,6 @@ function focusables(): HTMLElement[] {
 }
 
 function onKey(e: KeyboardEvent) {
-  if (e.key === 'Escape') {
-    // a dropdown inside the dialog uses Esc to close itself: that must not close the dialog too
-    if (!e.defaultPrevented) open.value = false
-    return
-  }
   if (e.key !== 'Tab') return
   // a calendar or list that opened outside the dialog (appended to the page) handles its own Tab
   const from = e.target as HTMLElement | null
@@ -51,6 +47,7 @@ watch(open, async (v) => {
     window.addEventListener('keydown', onKey)
     lock(true)
     openCount++
+    cue('open', { emphasis: 'subtle' })
     await nextTick()
     const field = body.value?.querySelector<HTMLElement>('input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea:not([disabled]),[role=combobox]:not([disabled])')
     ;(field ?? focusables()[0] ?? dialog.value)?.focus()
@@ -61,7 +58,7 @@ watch(open, async (v) => {
 
 function close() {
   window.removeEventListener('keydown', onKey)
-  if (openCount > 0) { openCount--; lock(false) }
+  if (openCount > 0) { openCount--; lock(false); cue('close', { emphasis: 'subtle' }) }
   const back = opener
   opener = null
   nextTick(() => back?.isConnected && back.focus())
@@ -72,7 +69,7 @@ onBeforeUnmount(() => { if (openCount > 0) close() })
 
 <template>
   <Teleport to="body">
-    <div v-if="open" class="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4" @mousedown.self="open = false">
+    <div v-if="open" class="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4">
       <div ref="dialog" role="dialog" aria-modal="true" :aria-labelledby="titleId" tabindex="-1"
            class="max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl bg-surface shadow-xl outline-none sm:rounded-2xl" :class="size === 'lg' ? 'sm:max-w-2xl' : 'sm:max-w-lg'">
         <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">

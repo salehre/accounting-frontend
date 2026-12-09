@@ -55,6 +55,7 @@ async function doPost() {
   busy.value = true
   try {
     await api.post(`/entries/${id.value}/post`)
+    stampSound()
     notify.success(t('toast.entryPosted'))
     postOpen.value = false
     await load()

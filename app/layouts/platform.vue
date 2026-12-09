@@ -91,6 +91,7 @@ const link = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium
         </button>
         <div class="hidden lg:block" />
         <div class="flex items-center gap-4">
+          <SoundToggle />
           <LanguageSwitcher />
           <div class="hidden text-end leading-tight sm:block">
             <div class="text-sm font-medium text-slate-900">{{ platform.admin?.fullName }}</div>

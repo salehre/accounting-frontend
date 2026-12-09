@@ -21,7 +21,13 @@ const has = (s: string, words: string[]) => words.some((w) => s.includes(w))
 
 /** Looks at the header names (Persian or English) and guesses which column is which. */
 export function guessMapping(header: string[]): Mapping {
-    const names = header.map((h) => normalizeDigits(h).toLowerCase().replace(/[‌\s]+/g, ' ').trim())
+    const names = header.map((h) =>
+        normalizeDigits(h)
+            .replace(/ي/g, 'ی')
+            .replace(/ك/g, 'ک')
+            .toLowerCase()
+            .replace(/[‌\s]+/g, ' ')
+            .trim())
     const find = (words: string[], not: number[] = []) => names.findIndex((n, i) => !not.includes(i) && has(n, words))
 
     const date = find(['تاریخ', 'date'])
