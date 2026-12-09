@@ -156,7 +156,11 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
                 <td class="w-10 px-3 py-1.5 text-slate-400">{{ fmt.money(l.lineNo) }}</td>
                 <td class="whitespace-nowrap px-3 py-1.5"><span class="text-slate-400" dir="ltr">{{ l.accountCode }}</span> {{ l.accountName }}</td>
                 <td class="px-3 py-1.5 text-slate-600">
-                  <span v-if="l.detailName" class="me-1 rounded bg-slate-100 px-1.5 py-0.5 text-[11px]">{{ l.detailName }}</span>{{ l.description }}
+                  <!-- the badge and the text are two lines of their own, so a row with a badge lines up with a row without one -->
+                  <div class="flex flex-col items-center gap-1">
+                    <span v-if="l.description">{{ l.description }}</span>
+                    <span v-if="l.detailName" class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] whitespace-nowrap">{{ l.detailName }}</span>
+                  </div>
                 </td>
                 <td class="w-36 px-3 py-1.5 text-end tabular-nums" dir="ltr">{{ cell(l.debit) }}</td>
                 <td class="w-36 px-3 py-1.5 text-end tabular-nums" dir="ltr">{{ cell(l.credit) }}</td>

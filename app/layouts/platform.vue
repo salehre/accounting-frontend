@@ -66,7 +66,7 @@ const link = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium
         <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white"><AppIcon name="lock" /></div>
         <span class="truncate font-bold text-slate-900">{{ $t('platform.title') }}</span>
       </div>
-      <nav class="min-h-0 flex-1 space-y-1 overflow-y-auto p-3" :aria-label="$t('platform.title')">
+      <nav class="min-h-0 flex-1 space-y-1 overflow-y-auto p-3 scrollbar-gutter-stable" :aria-label="$t('platform.title')">
         <NuxtLink
             v-for="l in links"
             :key="l.to"

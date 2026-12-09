@@ -58,7 +58,7 @@ const skipToContent = () => main.value?.focus()
         <div class="flex size-9 items-center justify-center rounded-lg bg-indigo-600 text-white"><AppIcon name="book" /></div>
         <span class="font-bold text-slate-900">{{ $t('app.name') }}</span>
       </div>
-      <div class="min-h-0 flex-1 overflow-y-auto"><SidebarMenu /></div>
+      <div class="min-h-0 flex-1 overflow-y-auto scrollbar-gutter-stable"><SidebarMenu /></div>
       <div class="border-t border-slate-200 p-3">
         <button type="button" class="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-surface px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50" @click="logoutOpen = true">
           <AppIcon name="logout" />{{ $t('auth.logout') }}

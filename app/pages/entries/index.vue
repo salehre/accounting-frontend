@@ -84,20 +84,18 @@ onMounted(async () => {
         </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-        <template v-if="loading">
-          <tr v-for="r in 6" :key="r" class="animate-pulse" aria-hidden="true">
-            <td v-for="(w, c) in ['3rem', '6rem', '60%', '6rem', '5rem']" :key="c" class="px-4 py-3.5"><div class="flex" :class="[3].includes(c) ? 'justify-end' : ''"><div class="h-4 rounded bg-slate-200" :style="{ width: w }" /></div></td>
-          </tr>
-        </template>
+        <tr v-if="loading"><td colspan="5" class="px-4 py-10 text-center text-slate-500">{{ $t('common.loading') }}</td></tr>
         <tr v-else-if="rows.length === 0"><td colspan="5" class="px-4 py-10 text-center text-slate-500">{{ $t('entries.empty') }}</td></tr>
         <tr v-for="r in rows" v-else :key="r.id" class="cursor-pointer hover:bg-slate-50" @click="navigateTo(`/entries/${r.id}`)">
           <td class="px-4 py-2.5 font-medium">
             <NuxtLink :to="`/entries/${r.id}`" class="text-indigo-700 hover:underline" @click.stop>{{ r.number === null ? $t('entries.noNumber') : fmt.money(r.number) }}</NuxtLink>
           </td>
           <td class="rtl:text-right px-4 py-2.5" dir="ltr">{{ fmt.date(r.entryDate) }}</td>
-          <td class="max-w-xs truncate px-4 py-2.5 text-slate-700">
-            {{ r.description || '—' }}
-            <span v-if="r.sourceType?.startsWith('year_end_')" class="ms-2 rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] text-indigo-700">{{ $t('entries.yearEnd') }}</span>
+          <td class="px-4 py-2.5 text-slate-700">
+            <div class="mx-auto flex max-w-xs flex-col items-center gap-1">
+              <span class="max-w-full truncate">{{ r.description || '—' }}</span>
+              <span v-if="r.sourceType?.startsWith('year_end_')" class="rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] whitespace-nowrap text-indigo-700">{{ $t('entries.yearEnd') }}</span>
+            </div>
           </td>
           <td class="px-4 py-2.5 text-end tabular-nums" dir="ltr">{{ fmt.money(r.totalDebit) }}</td>
           <td class="px-4 py-2.5"><StatusBadge :status="r.status" /></td>

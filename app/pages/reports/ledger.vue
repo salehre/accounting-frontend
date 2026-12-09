@@ -180,8 +180,11 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
             <td class="px-3 py-2"><NuxtLink :to="`/entries/${r.entryId}`" class="text-indigo-700 hover:underline">{{ fmt.money(r.number) }}</NuxtLink></td>
             <td v-if="report.account.level < 3" class="px-3 py-2 text-slate-600"><span class="text-slate-400" dir="ltr">{{ r.accountCode }}</span> {{ r.accountName }}</td>
             <td class="px-3 py-2">
-              {{ r.lineDescription || r.entryDescription }}
-              <span v-if="r.detailName" class="ms-1 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600">{{ r.detailName }}</span>
+              <!-- the badge and the text are two lines of their own, so a row with a badge lines up with a row without one -->
+              <div class="flex flex-col items-center gap-1">
+                <span>{{ r.lineDescription || r.entryDescription }}</span>
+                <span v-if="r.detailName" class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] whitespace-nowrap text-slate-600">{{ r.detailName }}</span>
+              </div>
             </td>
             <td class="px-3 py-2 text-end tabular-nums" dir="ltr">{{ cell(r.debit) }}</td>
             <td class="px-3 py-2 text-end tabular-nums" dir="ltr">{{ cell(r.credit) }}</td>
