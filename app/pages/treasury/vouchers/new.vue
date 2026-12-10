@@ -145,7 +145,7 @@ async function submit() {
             <p v-if="errs[`lines.${i}.accountId`]" class="mt-1 text-xs text-red-600">{{ errs[`lines.${i}.accountId`] }}</p>
           </div>
           <div class="md:col-span-3">
-            <MoneyInput v-model="r.amount" :invalid="!!errs[`lines.${i}.amount`]" :aria-label="$t('treasury.vouchers.form.amount')" />
+            <MoneyInput v-model="r.amount" :invalid="!!errs[`lines.${i}.amount`]" :aria-label="$t('treasury.vouchers.form.amount')" :placeholder="$t('treasury.vouchers.form.amount')" />
             <p v-if="errs[`lines.${i}.amount`]" class="mt-1 text-xs text-red-600">{{ errs[`lines.${i}.amount`] }}</p>
           </div>
           <div class="md:col-span-2">

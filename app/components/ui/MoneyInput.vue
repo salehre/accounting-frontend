@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** Whole rials. v-model is a number (or null when empty). Accepts Persian/Arabic digits and shows thousands separators. */
 const model = defineModel<number | null>({ default: null })
-defineProps<{ invalid?: boolean; ariaLabel?: string; disabled?: boolean }>()
+defineProps<{ invalid?: boolean; ariaLabel?: string; disabled?: boolean; placeholder?: string }>()
 
 const text = ref('')
 const group = (n: number | null) => (n === null || n === 0 ? '' : n.toLocaleString('en-US'))
@@ -19,7 +19,7 @@ function onInput(e: Event) {
 </script>
 
 <template>
-  <input :value="text" type="text" inputmode="numeric" dir="ltr" autocomplete="off" :aria-label="ariaLabel" :disabled="disabled"
+  <input :value="text" type="text" inputmode="numeric" dir="ltr" autocomplete="off" :aria-label="ariaLabel" :placeholder="placeholder" :disabled="disabled"
          class="block h-10.5 w-full rounded-lg border bg-surface px-3 text-end text-sm tabular-nums outline-none transition focus:ring-2 focus:ring-indigo-500/40"
          :class="invalid ? 'border-red-400' : 'border-slate-300 focus:border-indigo-500'" @input="onInput">
 </template>

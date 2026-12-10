@@ -196,9 +196,11 @@ const unclassified = computed(() => groups.value.filter((g) => !g.category).leng
             <tbody class="divide-y divide-slate-100">
             <tr v-for="g in groups" :key="g.id">
               <td class="px-5 py-2.5">
-                <span class="text-slate-500" dir="ltr">{{ g.code }}</span>
-                {{ g.name ?? byId.get(g.id)?.name }}
-                <span v-if="g.hasEntries" class="ms-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{{ $t('acctSettings.hasEntries') }}</span>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span class="text-slate-500" dir="ltr">{{ g.code }}</span>
+                  <span>{{ g.name ?? byId.get(g.id)?.name }}</span>
+                  <span v-if="g.hasEntries" class="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs whitespace-nowrap text-slate-600">{{ $t('acctSettings.hasEntries') }}</span>
+                </div>
               </td>
               <td class="w-56 px-5 py-2">
                 <AppSelect :model-value="g.category ?? ''" compact size="sm" :options="catOptions"

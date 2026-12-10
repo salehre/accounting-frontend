@@ -144,8 +144,10 @@ async function doDelete() {
         </tr>
         <tr v-for="d in items" :key="d.id" :class="d.isActive ? '' : 'bg-slate-50 text-slate-400'">
           <td class="px-4 py-3.5">
-            {{ d.name }}
-            <span v-if="!d.isActive" class="ms-2 rounded bg-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600">{{ $t('accounts.inactive') }}</span>
+            <div class="flex items-center gap-2">
+              <span>{{ d.name }}</span>
+              <span v-if="!d.isActive" class="shrink-0 rounded bg-slate-200 px-1.5 py-0.5 text-[11px] whitespace-nowrap text-slate-600">{{ $t('accounts.inactive') }}</span>
+            </div>
           </td>
           <td class="rtl:text-right px-4 py-3.5 font-mono" dir="ltr">{{ d.code }}</td>
           <td class="px-4 py-3.5">{{ $t(`detail.kind.${d.kind}`) }}</td>

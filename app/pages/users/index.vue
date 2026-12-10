@@ -128,7 +128,10 @@ function lastLogin(v: string | null): string {
         <tr v-if="data.items.length === 0"><td colspan="7" class="px-4 py-10 text-center text-slate-500">{{ $t('users.empty') }}</td></tr>
         <tr v-for="u in data.items" :key="u.id" class="border-t border-slate-100 hover:bg-slate-50/60" :class="u.isActive ? '' : 'text-slate-400'">
           <td class="px-4 py-2.5 font-medium">
-            {{ u.fullName }}<span v-if="u.id === session.user?.id" class="ms-2 rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] font-normal text-indigo-700">{{ $t('users.you') }}</span>
+            <div class="flex items-center gap-2">
+              <span>{{ u.fullName }}</span>
+              <span v-if="u.id === session.user?.id" class="shrink-0 rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] font-normal whitespace-nowrap text-indigo-700">{{ $t('users.you') }}</span>
+            </div>
             <span v-if="u.jobTitle" class="block text-xs font-normal text-slate-500">{{ u.jobTitle }}</span>
           </td>
           <td class="rtl:text-right px-4 py-2.5" dir="ltr">{{ u.username }}</td>
