@@ -21,7 +21,13 @@ const to = ref('')
 const page = ref(1)
 
 const resourceLabel = (r: string) => (te(`activity.resource.${r}`) ? t(`activity.resource.${r}`) : r)
-const actionLabel = (a: string) => (te(`activity.action.${a}`) ? t(`activity.action.${a}`) : a)
+// the same action can mean something else on another resource (a cheque is "cleared" = collected), so that wins
+const actionLabel = (a: string, r: string) => {
+  if (te(`activity.actionOn.${r}.${a}`)) return t(`activity.actionOn.${r}.${a}`)
+  return te(`activity.action.${a}`) ? t(`activity.action.${a}`) : a
+}
+const fieldLabel = (f: string) => (te(`activity.field.${f}`) ? t(`activity.field.${f}`) : f)
+const fieldsText = (list: string[]) => list.map(fieldLabel).join('، ')
 const when = (iso: string) => fmt.moment(iso)
 
 const userOptions = computed(() => [{ value: '', label: t('activity.allUsers') }, ...data.value.users.map((u) => ({ value: String(u.userId), label: u.userName }))])
@@ -83,11 +89,11 @@ watch(page, () => { void load() })
           <td class="px-4 py-3.5 whitespace-nowrap text-slate-600">{{ when(r.createdAt) }}</td>
           <td class="px-4 py-3.5 font-medium">{{ r.userName }}</td>
           <td class="px-4 py-3.5">
-            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">{{ actionLabel(r.action) }}</span>
+            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">{{ actionLabel(r.action, r.resource) }}</span>
             {{ resourceLabel(r.resource) }}
             <span v-if="r.targetId" class="text-xs text-slate-400" dir="ltr">#{{ r.targetId }}</span>
           </td>
-          <td class="px-4 py-3.5 text-xs text-slate-500" dir="ltr">{{ r.fields.join(', ') }}</td>
+          <td class="px-4 py-3.5 text-xs text-slate-500">{{ fieldsText(r.fields) }}</td>
           <td class="px-4 py-3.5 text-xs text-slate-500" dir="ltr">{{ r.ip }}</td>
         </tr>
         </tbody>
