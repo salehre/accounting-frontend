@@ -7,6 +7,7 @@ const RULES: Array<{ prefix: string; permission?: string; feature?: string }> = 
     { prefix: '/accounts', permission: 'accounts.read' },
     { prefix: '/detail-accounts', permission: 'accounts.read' },
     { prefix: '/settings/accounting', permission: 'accounts.read' },
+    { prefix: '/quick', permission: 'entries.read', feature: 'quick-entry' },
     { prefix: '/entries', permission: 'entries.read' },
     { prefix: '/entries/new', permission: 'entries.write' },
     { prefix: '/fiscal-years', permission: 'entries.read' },

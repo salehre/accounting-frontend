@@ -26,6 +26,7 @@
   },
   "menu": {
     "dashboard": "Dashboard",
+    "quick": "Quick entry",
     "accounts": "Chart of accounts",
     "entries": "Journal entries",
     "reports": "Reports",
@@ -285,6 +286,12 @@
     "trDueBeforeIssue": "The due date cannot be before the issue date.",
     "trVoucherNotFound": "Voucher not found.",
     "trVoucherCancelled": "This voucher is already cancelled.",
+    "quickMoney": "Choose one of your cash or bank accounts.",
+    "quickIncomeAccount": "Choose an income account.",
+    "quickExpenseAccount": "Choose an expense account.",
+    "quickNotFound": "This entry was not found.",
+    "quickCancelled": "This entry is already cancelled.",
+    "quickManaged": "This entry was made by Quick entry. Cancel it from the Quick entry page.",
     "trVoucherAmount": "The amount of the voucher must be above zero.",
     "trPettyNameTaken": "A petty cash fund with this name already exists.",
     "trPettyCeilingLow": "The ceiling cannot be below what the fund already holds.",
@@ -958,6 +965,16 @@
   },
   "dashboard": {
     "subscription": "Subscription",
+    "due": {
+      "title": "Coming due",
+      "all": "All cheques",
+      "empty": "No open cheque is overdue or falls due in the next 30 days.",
+      "failed": "Could not load what falls due.",
+      "today": "Today",
+      "in": "in {n} days",
+      "late": "{n} days late",
+      "more": "and {n} more"
+    },
     "plan": "{name} plan",
     "states": {
       "active": "Active",
@@ -1125,7 +1142,8 @@
       "bank_reconciliation": "Bank reconciliation",
       "treasury": "Treasury: cheques and cheque books",
       "treasury_vouchers": "Treasury: receipts and payments",
-      "treasury_petty": "Treasury: petty cash"
+      "treasury_petty": "Treasury: petty cash",
+      "quick_entry": "Quick income and expense"
     },
     "limit": {
       "users": "Maximum active users"
@@ -1819,6 +1837,66 @@
       }
     }
   },
+  "quick": {
+    "title": "Quick income and expense",
+    "subtitle": "Just say how much, where and what for. The program writes the debit and credit, and the entry is posted at once.",
+    "kind": { "income": "Income", "expense": "Expense" },
+    "form": {
+      "kind": "Type",
+      "amount": "Amount",
+      "date": "Date",
+      "category": { "income": "What was the income from?", "expense": "What was the expense for?" },
+      "money": { "income": "Where did the money go?", "expense": "Where was it paid from?" },
+      "categoryPlaceholder": "Search accounts",
+      "moneyPlaceholder": "Cash box or bank",
+      "categoryDetail": "Detail account of this account",
+      "moneyDetail": "Detail account of the cash box or bank",
+      "detailPlaceholder": "Search by name or code",
+      "description": "Note (optional)",
+      "descriptionHint": "For example: this morning's sales, shop rent",
+      "submit": { "income": "Save income", "expense": "Save expense" }
+    },
+    "check": {
+      "amountRequired": "Enter the amount.",
+      "category": { "income": "Say what the income was from.", "expense": "Say what the expense was for." },
+      "money": { "income": "Say where the money went.", "expense": "Say where it was paid from." },
+      "detailRequired": "This account needs a detail account too.",
+      "dateRequired": "Choose the date.",
+      "reasonShort": "Write the reason (at least 5 characters)."
+    },
+    "setup": {
+      "noCategory": {
+        "income": "No account is marked as income yet. Mark the account groups as \"Revenue\" in:",
+        "expense": "No account is marked as expense yet. Mark the account groups as \"Expense\" in:"
+      },
+      "noMoney": "No account is marked as cash or bank yet. Mark the account groups as \"Asset\" in:"
+    },
+    "toast": {
+      "created": "{kind} no. {number} saved.",
+      "cancelled": "{kind} no. {number} cancelled."
+    },
+    "list": {
+      "title": "Latest entries",
+      "empty": "Nothing has been entered yet.",
+      "emptyHint": "Enter the first income or expense with the form above.",
+      "incomeTotal": "Total income",
+      "expenseTotal": "Total expense",
+      "net": "Balance"
+    },
+    "filters": { "kind": "Type", "status": "Status", "allKinds": "All", "anyStatus": "Any status" },
+    "cols": { "number": "Entry", "date": "Date", "what": "For", "money": "Cash / bank", "amount": "Amount (rial)", "status": "Status" },
+    "status": { "posted": "Posted", "cancelled": "Cancelled" },
+    "cancel": {
+      "button": "Cancel",
+      "title": "Cancel entry",
+      "hint": "Nothing is deleted: a reversing entry is made and this one stays in the list as \"Cancelled\" with its number.",
+      "reason": "Reason",
+      "reasonHint": "At least 5 characters. It is kept in the history.",
+      "date": "Date of the reversing entry",
+      "confirm": "Cancel entry"
+    }
+  },
+
   "support": {
     "title": "Contact us",
     "platformTitle": "Support tickets",
@@ -1887,6 +1965,7 @@
       "petty-expenses": "Petty expense",
       "petty-settlements": "Petty settlement",
       "treasury-vouchers": "Voucher",
+      "quick-entries": "Quick entry",
       "treasury": "Treasury",
       "opening-balance": "Opening balance",
       "period-locks": "Period lock",

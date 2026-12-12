@@ -23,6 +23,7 @@ export interface MenuItem {
  */
 export const MENU: MenuItem[] = [
   { key: 'dashboard', to: '/', icon: 'home', ready: true },
+  { key: 'quick', to: '/quick', icon: 'bolt', permission: 'entries.read', feature: 'quick-entry', ready: true },
   { key: 'accounts', to: '/accounts', icon: 'tree', permission: 'accounts.read', ready: true },
   { key: 'detailAccounts', to: '/detail-accounts', icon: 'contacts', permission: 'accounts.read', ready: true },
   { key: 'entries', to: '/entries', icon: 'book', permission: 'entries.read', ready: true },
