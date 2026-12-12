@@ -77,6 +77,18 @@ onMounted(async () => {
     </form>
 
     <ErrorToast v-if="error" :message="error" />
+    <div v-else-if="(running || ys.loading.value) && !report" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse space-y-4">
+      <div class="h-4 rounded bg-slate-200" style="width: 45%" />
+      <div class="overflow-hidden rounded-xl bg-surface">
+        <div class="bg-slate-50 px-4 py-3"><div class="h-4 rounded bg-slate-200" style="width: 30%" /></div>
+        <div v-for="r in 4" :key="r" class="flex items-center justify-between gap-4 border-t border-slate-100 px-4 py-3"><div class="h-4 rounded bg-slate-200" style="width: 45%" /><div class="h-4 rounded bg-slate-200" style="width: 5rem" /></div>
+      </div>
+      <div class="overflow-hidden rounded-xl bg-surface">
+        <div class="bg-slate-50 px-4 py-3"><div class="h-4 rounded bg-slate-200" style="width: 30%" /></div>
+        <div v-for="r in 4" :key="r" class="flex items-center justify-between gap-4 border-t border-slate-100 px-4 py-3"><div class="h-4 rounded bg-slate-200" style="width: 45%" /><div class="h-4 rounded bg-slate-200" style="width: 5rem" /></div>
+      </div>
+      <div class="h-14 rounded-xl bg-slate-200" />
+    </div>
 
     <template v-if="report">
       <div class="flex flex-wrap items-center justify-between gap-3">

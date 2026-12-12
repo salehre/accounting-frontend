@@ -70,8 +70,7 @@ watch(page, () => { void load() })
     </div>
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
-    <div v-else-if="!data.items.length" class="rounded-xl border border-dashed border-slate-300 bg-surface px-6 py-10 text-center text-sm text-slate-500">{{ $t('activity.empty') }}</div>
+    <div v-else-if="!loading && !data.items.length" class="rounded-xl border border-dashed border-slate-300 bg-surface px-6 py-10 text-center text-sm text-slate-500">{{ $t('activity.empty') }}</div>
 
     <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-190 text-sm">
@@ -85,7 +84,12 @@ watch(page, () => { void load() })
         </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-        <tr v-for="r in data.items" :key="r.id">
+        <template v-if="loading">
+          <tr v-for="r in 8" :key="r" class="animate-pulse" aria-hidden="true">
+            <td v-for="(w, c) in ['8rem', '6rem', '60%', '6rem', '5rem']" :key="c" class="px-4 py-3.5"><div class="h-4 rounded bg-slate-200" :class="c > 0 ? 'mx-auto' : ''" :style="{ width: w }" /></td>
+          </tr>
+        </template>
+        <tr v-for="r in data.items" v-else :key="r.id">
           <td class="px-4 py-3.5 whitespace-nowrap text-slate-600">{{ when(r.createdAt) }}</td>
           <td class="px-4 py-3.5 font-medium">{{ r.userName }}</td>
           <td class="px-4 py-3.5">

@@ -91,7 +91,28 @@ const reverseOpen = ref(false)
     <NuxtLink to="/entries" class="text-sm text-indigo-700 hover:underline">{{ $t('entries.backToList') }}</NuxtLink>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-else-if="loading && !entry" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading && !entry" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0 flex-1 space-y-2">
+          <div class="flex items-center gap-3"><div class="h-7 rounded bg-slate-200" style="width: 10rem" /><div class="h-5 rounded-full bg-slate-200" style="width: 4rem" /></div>
+          <div class="h-4 rounded bg-slate-200" style="width: 12rem" />
+          <div class="h-4 rounded bg-slate-200" style="width: 45%" />
+        </div>
+        <div class="flex gap-2"><div class="h-10 rounded-lg bg-slate-200" style="width: 5.5rem" /><div class="h-10 rounded-lg bg-slate-200" style="width: 7rem" /></div>
+      </div>
+      <div class="overflow-x-auto rounded-xl bg-surface">
+        <table class="w-full min-w-180 text-sm">
+          <thead class="bg-slate-50 text-xs">
+          <tr><th v-for="(w, i) in ['2rem', '50%', '40%', '45%', '50%', '50%']" :key="i" class="px-4 py-3"><div class="my-0.5 h-3 rounded bg-slate-200" :class="i > 0 ? 'mx-auto' : ''" :style="{ width: w }" /></th></tr>
+          </thead>
+          <tbody>
+          <tr v-for="r in 4" :key="r" class="border-t border-slate-100">
+            <td v-for="(w, c) in ['1.5rem', '65%', '40%', '50%', '5rem', '5rem']" :key="c" class="px-4 py-3"><div class="h-4 rounded bg-slate-200" :class="c > 0 ? 'mx-auto' : ''" :style="{ width: w }" /></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
     <template v-if="entry">
       <AppAlert v-if="isYearEnd" kind="info">{{ $t('entries.yearEndNote') }}</AppAlert>

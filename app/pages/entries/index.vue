@@ -84,7 +84,11 @@ onMounted(async () => {
         </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-        <tr v-if="loading"><td colspan="5" class="px-4 py-10 text-center text-slate-500">{{ $t('common.loading') }}</td></tr>
+        <template v-if="loading">
+          <tr v-for="r in 8" :key="r" class="animate-pulse" aria-hidden="true">
+            <td v-for="(w, c) in ['3rem', '6rem', '70%', '5rem', '4.5rem']" :key="c" class="px-4 py-3"><div class="h-4 rounded bg-slate-200" :class="c > 0 ? 'mx-auto' : ''" :style="{ width: w }" /></td>
+          </tr>
+        </template>
         <tr v-else-if="rows.length === 0"><td colspan="5" class="px-4 py-10 text-center text-slate-500">{{ $t('entries.empty') }}</td></tr>
         <tr v-for="r in rows" v-else :key="r.id" class="cursor-pointer hover:bg-slate-50" @click="navigateTo(`/entries/${r.id}`)">
           <td class="px-4 py-2.5 font-medium">

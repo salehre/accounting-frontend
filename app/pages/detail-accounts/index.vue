@@ -138,7 +138,11 @@ async function doDelete() {
         </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-        <tr v-if="loading"><td colspan="4" class="px-4 py-10 text-center text-slate-500">{{ $t('common.loading') }}</td></tr>
+        <template v-if="loading">
+          <tr v-for="r in 8" :key="r" class="animate-pulse" aria-hidden="true">
+            <td v-for="(w, c) in ['55%', '5rem', '5rem', '4rem']" :key="c" class="px-4 py-3.5"><div class="h-4 rounded bg-slate-200" :class="c > 0 ? 'mx-auto' : ''" :style="{ width: w }" /></td>
+          </tr>
+        </template>
         <tr v-else-if="items.length === 0">
           <td colspan="4" class="px-4 py-10 text-center text-slate-500">{{ search || kind ? $t('accounts.noMatch') : $t('detail.empty') }}</td>
         </tr>

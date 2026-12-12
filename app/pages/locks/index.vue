@@ -54,7 +54,20 @@ function change(kind: 'soft' | 'hard', oldDate: string | null, newDate: string |
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse space-y-4">
+      <div class="grid gap-4 md:grid-cols-2">
+        <div v-for="n in 2" :key="n" class="space-y-3 rounded-xl bg-surface p-5">
+          <div class="h-5 rounded bg-slate-200" style="width: 40%" />
+          <div class="h-4 rounded bg-slate-200" style="width: 85%" />
+          <div class="h-6 rounded bg-slate-200" style="width: 30%" />
+          <div class="flex justify-end"><div class="h-10 rounded-lg bg-slate-200" style="width: 7rem" /></div>
+        </div>
+      </div>
+      <div class="space-y-3 rounded-xl bg-surface p-5">
+        <div class="h-5 rounded bg-slate-200" style="width: 25%" />
+        <div v-for="r in 4" :key="r" class="h-4 rounded bg-slate-200" />
+      </div>
+    </div>
 
     <template v-if="status">
       <div class="grid gap-4 md:grid-cols-2">

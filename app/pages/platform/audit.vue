@@ -75,7 +75,6 @@ const detailParts = (row: PlatformAuditRow) => auditDetailParts(row, t, te, fmt.
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-205 text-sm">
@@ -89,8 +88,13 @@ const detailParts = (row: PlatformAuditRow) => auditDetailParts(row, t, te, fmt.
         </tr>
         </thead>
         <tbody>
-        <tr v-if="rows.length === 0"><td colspan="5" class="px-4 py-10 text-center text-slate-500">{{ $t('platform.audit.empty') }}</td></tr>
-        <tr v-for="r in rows" :key="r.id" class="border-t border-slate-100 align-top">
+        <template v-if="loading">
+          <tr v-for="r in 8" :key="r" class="animate-pulse border-t border-slate-100" aria-hidden="true">
+            <td v-for="(w, c) in ['8rem', '6rem', '6rem', '65%', '6rem']" :key="c" class="px-4 py-3"><div class="h-4 rounded bg-slate-200" :class="c > 0 ? 'mx-auto' : ''" :style="{ width: w }" /></td>
+          </tr>
+        </template>
+        <tr v-else-if="rows.length === 0"><td colspan="5" class="px-4 py-10 text-center text-slate-500">{{ $t('platform.audit.empty') }}</td></tr>
+        <tr v-for="r in rows" v-else :key="r.id" class="border-t border-slate-100 align-top">
           <td class="whitespace-nowrap px-4 py-2.5">{{ dayTime(r.at) }}</td>
           <td class="px-4 py-2.5 font-medium">{{ actionLabel(r.action) }}</td>
           <td class="rtl:text-right px-4 py-2.5" dir="ltr">

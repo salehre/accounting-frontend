@@ -112,7 +112,17 @@ const perms = computed(() => (session.user?.permissions ?? []).filter((p) => p !
       <h2 class="text-base font-semibold text-slate-900">{{ $t('profile.details') }}</h2>
       <p class="mt-1 text-sm text-slate-600">{{ $t('profile.detailsHint') }}</p>
       <ErrorToast v-if="detailsError" :message="detailsError" class="mt-3" />
-      <p v-if="detailsLoading" class="mt-4 text-sm text-slate-500">{{ $t('common.loading') }}</p>
+      <div v-if="detailsLoading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="mt-4 animate-pulse space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><div class="mb-2 h-4 rounded bg-slate-200" style="width: 30%" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
+          <div><div class="mb-2 h-4 rounded bg-slate-200" style="width: 30%" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
+          <div><div class="mb-2 h-4 rounded bg-slate-200" style="width: 30%" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
+          <div><div class="mb-2 h-4 rounded bg-slate-200" style="width: 30%" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
+        </div>
+        <div><div class="mb-2 h-4 rounded bg-slate-200" style="width: 30%" /><div class="h-10.5 rounded-lg bg-slate-200" /></div>
+        <div><div class="mb-2 h-4 rounded bg-slate-200" style="width: 20%" /><div class="h-20 rounded-lg bg-slate-200" /></div>
+        <div class="flex justify-end gap-2"><div class="h-10 rounded-lg bg-slate-200" style="width: 9rem" /><div class="h-10 rounded-lg bg-slate-200" style="width: 5rem" /></div>
+      </div>
       <form v-else-if="original" class="mt-4 space-y-4" novalidate @submit.prevent="saveDetails">
         <div class="grid gap-4 sm:grid-cols-2">
           <AppInput v-model="form.fullName" :label="$t('users.fullName')" :error="derrs.fullName" />

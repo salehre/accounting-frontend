@@ -109,7 +109,6 @@ function lastLogin(v: string | null): string {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" @retry="load" />
-    <p v-if="loading" class="py-10 text-center text-slate-500">{{ $t('common.loading') }}</p>
 
     <div v-else class="overflow-x-auto rounded-xl bg-surface">
       <table class="w-full min-w-240 text-sm">
@@ -125,8 +124,13 @@ function lastLogin(v: string | null): string {
         </tr>
         </thead>
         <tbody>
-        <tr v-if="data.items.length === 0"><td colspan="7" class="px-4 py-10 text-center text-slate-500">{{ $t('users.empty') }}</td></tr>
-        <tr v-for="u in data.items" :key="u.id" class="border-t border-slate-100 hover:bg-slate-50/60" :class="u.isActive ? '' : 'text-slate-400'">
+        <template v-if="loading">
+          <tr v-for="r in 8" :key="r" class="animate-pulse border-t border-slate-100" aria-hidden="true">
+            <td v-for="(w, c) in ['60%', '5rem', '7rem', '4.5rem', '3.5rem', '8rem', '4rem'].slice(0, canManage ? 7 : 6)" :key="c" class="px-4 py-3.5"><div class="h-4 rounded bg-slate-200" :class="c > 0 ? 'mx-auto' : ''" :style="{ width: w }" /></td>
+          </tr>
+        </template>
+        <tr v-else-if="data.items.length === 0"><td colspan="7" class="px-4 py-10 text-center text-slate-500">{{ $t('users.empty') }}</td></tr>
+        <tr v-for="u in data.items" v-else :key="u.id" class="border-t border-slate-100 hover:bg-slate-50/60" :class="u.isActive ? '' : 'text-slate-400'">
           <td class="px-4 py-2.5 font-medium">
             <div class="flex items-center gap-2">
               <span>{{ u.fullName }}</span>

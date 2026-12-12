@@ -119,7 +119,16 @@ async function save() {
     <div class="w-44"><AppSelect v-model="status" :label="$t('treasury.filters.status')" :options="statusOptions" /></div>
 
     <ErrorToast v-if="error" :message="error" @retry="load" />
-    <p v-else-if="loading" class="text-sm text-slate-500">{{ $t('common.loading') }}</p>
+    <div v-else-if="loading" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="grid animate-pulse gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div v-for="n in 6" :key="n" class="space-y-3 rounded-xl bg-surface p-5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex-1 space-y-2"><div class="h-5 rounded bg-slate-200" style="width: 60%" /><div class="h-3 rounded bg-slate-200" style="width: 45%" /></div>
+          <div class="h-5 rounded-full bg-slate-200" style="width: 3.5rem" />
+        </div>
+        <div class="h-2 rounded-full bg-slate-200" />
+        <div class="flex justify-between"><div class="h-3 rounded bg-slate-200" style="width: 4rem" /><div class="h-3 rounded bg-slate-200" style="width: 4rem" /><div class="h-3 rounded bg-slate-200" style="width: 4rem" /></div>
+      </div>
+    </div>
 
     <div v-else-if="!books.length" class="rounded-xl border border-dashed border-slate-300 bg-surface p-10 text-center">
       <p class="font-medium text-slate-800">{{ $t('treasury.books.empty') }}</p>
