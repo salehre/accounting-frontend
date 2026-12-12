@@ -192,6 +192,19 @@
     "entryNotFound": "Entry not found.",
     "yearEndManaged": "Year-end entries are managed from the fiscal year screen only.",
     "softSame": "The soft lock already has this date.",
+    "lockSoft": "Posting is locked up to {date}: move the soft lock back or use a later date.",
+    "lockHardCreate": "The books are hard-locked up to {date}: nothing dated on or before that day can be created, changed or posted.",
+    "lockHardEntry": "The books are hard-locked up to {date}: this entry can no longer be changed or deleted.",
+    "lockHardLines": "The books are hard-locked up to {date}: the lines of this entry can no longer change.",
+    "lockHardYearStart": "The books are hard-locked up to {date}: a fiscal year cannot start on or before that day.",
+    "lockHardYearDelete": "The books are hard-locked up to {date}: this fiscal year cannot be deleted.",
+    "lockHardYearDates": "The books are hard-locked up to {date}: the dates of this fiscal year cannot change.",
+    "lockHardYearReopen": "The books are hard-locked up to {date}: this fiscal year cannot be reopened.",
+    "lockHistory": "The lock history cannot be changed or deleted.",
+    "lockSettings": "The lock settings cannot be deleted.",
+    "lockHardForward": "The hard lock can only move forward: it cannot be removed or moved back.",
+    "lockNeedEvent": "A lock change needs its recorded event (reason, user, time).",
+    "yearEndPostedBlock": "Year-end entries are posted for this fiscal year. Reverse them before posting anything else.",
     "passwordWrong": "The password is incorrect.",
     "phraseWrong": "The confirmation phrase is not exact.",
     "ackWarnings": "Read the warnings and confirm them.",
@@ -367,7 +380,8 @@
     },
     "warnings": {
       "earlier_year_open": "An earlier fiscal year (\"{title}\") is still open.",
-      "no_entries": "This fiscal year has no entries."
+      "no_entries": "This fiscal year has no entries.",
+      "year_end_not_posted": "The year-end entries of this fiscal year have not been posted. Without them the revenue and expense accounts stay open and the result is not moved to equity."
     },
     "reopenTitle": "Reopen \"{title}\"",
     "reopenWarning": "Reopening a closed year is sensitive. It is recorded with your reason and your name.",
@@ -499,6 +513,9 @@
       "typePhrase": "Confirmation phrase",
       "phraseNote": "Type exactly (Latin letters and the Gregorian date):",
       "applyBtn": "Lock permanently",
+      "passwordRequired": "Enter your password.",
+      "phraseWrong": "The confirmation phrase must match the one shown below exactly.",
+      "acknowledgeRequired": "Tick the box to confirm you have read the warnings.",
       "ledgerChanged": "The books changed after the check. Review the new numbers and confirm again.",
       "tokenExpired": "The confirmation expired. Review the check and confirm again.",
       "blockers": {
@@ -1877,7 +1894,8 @@
       "accounting-settings": "Accounting settings",
       "users": "User",
       "roles": "Role",
-      "auth": "Account"
+      "auth": "Account",
+      "support": "Support"
     },
     "action": {
       "create": "Created",
@@ -1918,6 +1936,8 @@
       "money-accounts": "Set money accounts"
     },
     "field": {
+      "body": "Message text",
+      "subject": "Subject",
       "accountId": "Account",
       "accountIds": "Accounts",
       "action": "Action",
@@ -2003,6 +2023,7 @@
       "cheques_payable": "Cheques payable account"
     },
     "actionOn": {
+      "support": { "tickets": "Created ticket", "messages": "Sent message", "close": "Closed ticket" },
       "cheques": {
         "clear": "Collected",
         "return": "Returned to owner"

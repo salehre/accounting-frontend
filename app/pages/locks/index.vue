@@ -107,7 +107,7 @@ function change(kind: 'soft' | 'hard', oldDate: string | null, newDate: string |
               </td>
               <td class="rtl:text-right whitespace-nowrap px-4 py-3" dir="ltr">
                 {{ change(e.kind, e.oldDate, e.newDate) }}
-                <span v-if="e.postedEntries !== null" class="block text-xs text-slate-500">{{ $t('locks.history.entries', { n: fmt.money(e.postedEntries) }) }}</span>
+                <span v-if="e.postedEntries !== null" dir="auto" class="block text-xs text-slate-500">{{ $t('locks.history.entries', { n: fmt.money(e.postedEntries) }) }}</span>
               </td>
               <td class="px-4 py-3 text-slate-700">{{ e.reason }}</td>
               <td class="whitespace-nowrap px-4 py-3">{{ e.fullName || e.username }}</td>

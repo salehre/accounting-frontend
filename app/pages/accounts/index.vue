@@ -204,8 +204,10 @@ async function doDelete() {
           <td class="rtl:text-right px-4 py-3.5 font-mono" dir="ltr">{{ a.code }}</td>
           <td class="px-4 py-3.5">{{ $t(`accounts.nature.${a.nature}`) }}</td>
           <td class="px-4 py-3.5">
-            <span class="text-xs">{{ $t(`accounts.level.${a.level}`) }}</span>
-            <span v-if="a.requiresDetail" class="ms-2 rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] text-indigo-700">{{ $t('accounts.detailTag') }}</span>
+            <div class="flex flex-col items-center gap-1">
+              <span class="text-xs whitespace-wrap">{{ $t(`accounts.level.${a.level}`) }}</span>
+              <span v-if="a.requiresDetail" class="shrink-0 rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] whitespace-nowrap text-indigo-700">{{ $t('accounts.detailTag') }}</span>
+            </div>
           </td>
           <td class="px-4 py-3.5">
             <div v-if="canManage" class="flex justify-end gap-1 text-slate-500">

@@ -26,6 +26,7 @@ const RULES: Array<{ prefix: string; permission?: string; feature?: string }> = 
     { prefix: '/opening-balance', permission: 'entries.write', feature: 'opening-balance' },
     { prefix: '/users', permission: 'users.manage' },
     { prefix: '/roles', permission: 'users.manage' },
+    { prefix: '/activity', permission: 'users.manage' },
 ]
 
 function ruleFor(path: string) {

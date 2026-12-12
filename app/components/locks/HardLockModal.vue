@@ -86,18 +86,23 @@ function warningText(w: HardLockPreview['warnings'][number]): string {
   return te(`locks.hard.warnings.${w.code}`) ? t(`locks.hard.warnings.${w.code}`) : w.message
 }
 
-const canApply = computed(() =>
-    !!preview.value?.canLock
-    && phrase.value.trim() === preview.value.confirmationPhrase
-    && reason.value.trim().length >= 10
-    && password.value.length > 0
-    && (!preview.value.needsAcknowledgement || acknowledge.value),
-)
+/** Checks the form and puts a message under each field that is not right. Returns true when all is fine. */
+function validate(): boolean {
+  const p = preview.value
+  if (!p) return false
+  const e: Record<string, string> = {}
+  if (reason.value.trim().length < 10) e.reason = t('locks.reasonShort')
+  if (password.value.length === 0) e.password = t('locks.hard.passwordRequired')
+  if (phrase.value.trim() !== p.confirmationPhrase) e.confirmation = t('locks.hard.phraseWrong')
+  if (p.needsAcknowledgement && !acknowledge.value) e.acknowledgeWarnings = t('locks.hard.acknowledgeRequired')
+  errs.value = e
+  return Object.keys(e).length === 0
+}
 
 async function apply() {
-  if (!preview.value || !canApply.value) return
+  if (!preview.value || !preview.value.canLock) return
   error.value = null
-  errs.value = {}
+  if (!validate()) return
   applying.value = true
   try {
     const status = await api.post<PeriodLockStatus>('/period-locks/hard', {
@@ -198,7 +203,7 @@ async function apply() {
       <AppButton variant="secondary" @click="open = false">{{ $t('common.cancel') }}</AppButton>
       <AppButton v-if="step === 'confirm'" variant="secondary" :disabled="applying" @click="step = 'pick'">{{ $t('common.back') }}</AppButton>
       <AppButton v-if="step === 'pick'" :loading="previewing" @click="runPreview">{{ $t('locks.hard.previewBtn') }}</AppButton>
-      <AppButton v-else-if="preview?.canLock" variant="danger" :loading="applying" :disabled="!canApply" @click="apply">{{ $t('locks.hard.applyBtn') }}</AppButton>
+      <AppButton v-else-if="preview?.canLock" variant="danger" :loading="applying" @click="apply">{{ $t('locks.hard.applyBtn') }}</AppButton>
     </template>
   </AppModal>
 </template>
