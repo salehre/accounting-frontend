@@ -33,6 +33,7 @@ export const MENU: MenuItem[] = [
       { label: 'reports.trialBalance.name', to: '/reports/trial-balance', icon: 'scale' },
       { label: 'reports.ledger.name', to: '/reports/ledger', icon: 'ledger' },
       { label: 'reports.journal.name', to: '/reports/journal', icon: 'journal' },
+      { label: 'reports.parties.name', to: '/reports/parties', icon: 'users', feature: 'reports.parties' },
       { label: 'reports.incomeStatement.name', to: '/reports/income-statement', icon: 'trending', feature: 'reports.statements' },
       { label: 'reports.balanceSheet.name', to: '/reports/balance-sheet', icon: 'columns', feature: 'reports.statements' },
     ],

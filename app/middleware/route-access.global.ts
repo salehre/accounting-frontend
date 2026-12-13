@@ -13,6 +13,8 @@ const RULES: Array<{ prefix: string; permission?: string; feature?: string }> = 
     { prefix: '/fiscal-years', permission: 'entries.read' },
     { prefix: '/locks', permission: 'entries.read' },
     { prefix: '/reports', permission: 'reports.read' },
+    { prefix: '/reports/parties', permission: 'reports.read', feature: 'reports.parties' },
+    { prefix: '/reports/party-statement', permission: 'reports.read', feature: 'reports.parties' },
     { prefix: '/reports/income-statement', permission: 'reports.read', feature: 'reports.statements' },
     { prefix: '/reports/balance-sheet', permission: 'reports.read', feature: 'reports.statements' },
     { prefix: '/bank', permission: 'bank.read', feature: 'bank-reconciliation' },
