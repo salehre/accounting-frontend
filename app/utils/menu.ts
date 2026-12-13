@@ -24,6 +24,17 @@ export interface MenuItem {
 export const MENU: MenuItem[] = [
   { key: 'dashboard', to: '/', icon: 'home', ready: true },
   { key: 'quick', to: '/quick', icon: 'bolt', permission: 'entries.read', feature: 'quick-entry', ready: true },
+  {
+    key: 'inventory', to: '/inventory', icon: 'stack', permission: 'inventory.read', feature: 'inventory', ready: true,
+    children: [
+      { label: 'inventory.stock.title', to: '/inventory', icon: 'columns' },
+      { label: 'inventory.product.title', to: '/inventory/products', icon: 'list' },
+      { label: 'inventory.warehouse.title', to: '/inventory/warehouses', icon: 'home' },
+      { label: 'inventory.doc.title', to: '/inventory/documents', icon: 'receipt' },
+      { label: 'inventory.card.title', to: '/inventory/card', icon: 'book' },
+      { label: 'inventory.settings.title', to: '/inventory/settings', icon: 'sliders', permission: 'inventory.manage' },
+    ],
+  },
   { key: 'accounts', to: '/accounts', icon: 'tree', permission: 'accounts.read', ready: true },
   { key: 'detailAccounts', to: '/detail-accounts', icon: 'contacts', permission: 'accounts.read', ready: true },
   { key: 'entries', to: '/entries', icon: 'book', permission: 'entries.read', ready: true },

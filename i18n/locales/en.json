@@ -38,7 +38,8 @@
     "openingBalance": "Opening balances",
     "bank": "Bank reconciliation",
     "treasury": "Treasury",
-    "activity": "Activity log"
+    "activity": "Activity log",
+    "inventory": "Inventory"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -312,7 +313,19 @@
     "trBookClosed": "This cheque book is closed.",
     "trLeafIssuedOnly": "A cheque leaf can be used only for an issued cheque.",
     "trLeafUsed": "This leaf is already used or voided.",
-    "trVoucherNotMoney": "Only the cash and bank accounts can take money here."
+    "trVoucherNotMoney": "Only the cash and bank accounts can take money here.",
+    "codeUsed": "This code is already used.",
+    "stockShort": "There is not enough stock of \"{name}\" in this warehouse: only {qty} available.",
+    "invWarehouse": "Choose an active warehouse.",
+    "invSameWarehouse": "The two warehouses must be different.",
+    "invNoAccount": "First choose the inventory account in the inventory settings.",
+    "invProduct": "Choose an active product.",
+    "invCost": "Enter the cost of one unit.",
+    "invMethodLocked": "The costing method cannot be changed after the first stock movement.",
+    "invHasMovements": "This item has stock movements: disable it instead of deleting it.",
+    "invDocNotFound": "Stock document not found.",
+    "invProductNotFound": "Product not found.",
+    "invEntryManaged": "This entry was made by a stock document: correct it with another stock document."
   },
   "detail": {
     "subtitle": "Customers, suppliers, banks, cash boxes and cost centers. Entries attach them to accounts that require a detail account.",
@@ -806,7 +819,8 @@
     "reports": "Reports",
     "users": "Users and roles",
     "bank": "Bank reconciliation",
-    "treasury": "Treasury"
+    "treasury": "Treasury",
+    "inventory": "Inventory"
   },
   "perm": {
     "accounts_read": {
@@ -872,6 +886,14 @@
     "treasury_manage": {
       "name": "Manage treasury",
       "hint": "Register cheques and change their status (automatic journal entries)"
+    },
+    "inventory_read": {
+      "name": "View inventory",
+      "hint": "Products, warehouses, stock and stock card"
+    },
+    "inventory_manage": {
+      "name": "Manage inventory",
+      "hint": "Register products, warehouses and stock documents (automatic journal entries)"
     }
   },
   "yearEnd": {
@@ -1181,7 +1203,8 @@
       "treasury": "Treasury: cheques and cheque books",
       "treasury_vouchers": "Treasury: receipts and payments",
       "treasury_petty": "Treasury: petty cash",
-      "quick_entry": "Quick income and expense"
+      "quick_entry": "Quick income and expense",
+      "inventory": "Products and warehouses"
     },
     "limit": {
       "users": "Maximum active users"
@@ -1878,13 +1901,22 @@
   "quick": {
     "title": "Quick income and expense",
     "subtitle": "Just say how much, where and what for. The program writes the debit and credit, and the entry is posted at once.",
-    "kind": { "income": "Income", "expense": "Expense" },
+    "kind": {
+      "income": "Income",
+      "expense": "Expense"
+    },
     "form": {
       "kind": "Type",
       "amount": "Amount",
       "date": "Date",
-      "category": { "income": "What was the income from?", "expense": "What was the expense for?" },
-      "money": { "income": "Where did the money go?", "expense": "Where was it paid from?" },
+      "category": {
+        "income": "What was the income from?",
+        "expense": "What was the expense for?"
+      },
+      "money": {
+        "income": "Where did the money go?",
+        "expense": "Where was it paid from?"
+      },
       "categoryPlaceholder": "Search accounts",
       "moneyPlaceholder": "Cash box or bank",
       "categoryDetail": "Detail account of this account",
@@ -1892,12 +1924,21 @@
       "detailPlaceholder": "Search by name or code",
       "description": "Note (optional)",
       "descriptionHint": "For example: this morning's sales, shop rent",
-      "submit": { "income": "Save income", "expense": "Save expense" }
+      "submit": {
+        "income": "Save income",
+        "expense": "Save expense"
+      }
     },
     "check": {
       "amountRequired": "Enter the amount.",
-      "category": { "income": "Say what the income was from.", "expense": "Say what the expense was for." },
-      "money": { "income": "Say where the money went.", "expense": "Say where it was paid from." },
+      "category": {
+        "income": "Say what the income was from.",
+        "expense": "Say what the expense was for."
+      },
+      "money": {
+        "income": "Say where the money went.",
+        "expense": "Say where it was paid from."
+      },
       "detailRequired": "This account needs a detail account too.",
       "dateRequired": "Choose the date.",
       "reasonShort": "Write the reason (at least 5 characters)."
@@ -1921,9 +1962,24 @@
       "expenseTotal": "Total expense",
       "net": "Balance"
     },
-    "filters": { "kind": "Type", "status": "Status", "allKinds": "All", "anyStatus": "Any status" },
-    "cols": { "number": "Entry", "date": "Date", "what": "For", "money": "Cash / bank", "amount": "Amount (rial)", "status": "Status" },
-    "status": { "posted": "Posted", "cancelled": "Cancelled" },
+    "filters": {
+      "kind": "Type",
+      "status": "Status",
+      "allKinds": "All",
+      "anyStatus": "Any status"
+    },
+    "cols": {
+      "number": "Entry",
+      "date": "Date",
+      "what": "For",
+      "money": "Cash / bank",
+      "amount": "Amount (rial)",
+      "status": "Status"
+    },
+    "status": {
+      "posted": "Posted",
+      "cancelled": "Cancelled"
+    },
     "cancel": {
       "button": "Cancel",
       "title": "Cancel entry",
@@ -1934,7 +1990,6 @@
       "confirm": "Cancel entry"
     }
   },
-
   "support": {
     "title": "Contact us",
     "platformTitle": "Support tickets",
@@ -2140,11 +2195,178 @@
       "cheques_payable": "Cheques payable account"
     },
     "actionOn": {
-      "support": { "tickets": "Created ticket", "messages": "Sent message", "close": "Closed ticket" },
+      "support": {
+        "tickets": "Created ticket",
+        "messages": "Sent message",
+        "close": "Closed ticket"
+      },
       "cheques": {
         "clear": "Collected",
         "return": "Returned to owner"
       }
+    }
+  },
+  "inventory": {
+    "searchPlaceholder": "Search name or code",
+    "showInactive": "Show inactive",
+    "code": "Code",
+    "codeHint": "English letters, digits and . _ -",
+    "name": "Name",
+    "unit": "Unit",
+    "unitHint": "For example piece, kg, metre",
+    "defaultUnit": "piece",
+    "salePrice": "Sale price",
+    "salePriceHint": "Optional; suggested on a sales invoice",
+    "status": "Status",
+    "actions": "Actions",
+    "active": "Active",
+    "inactive": "Inactive",
+    "enable": "Enable",
+    "disable": "Disable",
+    "errors": {
+      "code": "The code must be 1 to 40 English letters, digits or . _ -",
+      "nameRequired": "Enter the name.",
+      "nameLong": "The name can be 200 characters at most.",
+      "unitLong": "The unit can be 30 characters at most."
+    },
+    "toast": {
+      "created": "\"{name}\" was added.",
+      "updated": "\"{name}\" was saved.",
+      "enabled": "\"{name}\" was enabled.",
+      "disabled": "\"{name}\" was disabled.",
+      "deleted": "\"{name}\" was deleted.",
+      "docCreated": "{kind} no. {number} was registered."
+    },
+    "product": {
+      "one": "Product",
+      "title": "Products",
+      "subtitle": "The goods you buy and sell.",
+      "add": "New product",
+      "addTitle": "New product",
+      "editTitle": "Edit product",
+      "empty": "No product yet.",
+      "deleteTitle": "Delete product",
+      "deleteMessage": "Delete the product \"{name}\"? A product with stock movements cannot be deleted: disable it instead."
+    },
+    "warehouse": {
+      "one": "Warehouse",
+      "title": "Warehouses",
+      "subtitle": "Places where goods are kept. Every product has its own stock in every warehouse.",
+      "add": "New warehouse",
+      "addTitle": "New warehouse",
+      "editTitle": "Edit warehouse",
+      "empty": "No warehouse yet.",
+      "deleteTitle": "Delete warehouse",
+      "deleteMessage": "Delete the warehouse \"{name}\"? A warehouse with movements cannot be deleted: disable it instead."
+    },
+    "stock": {
+      "title": "Stock on hand",
+      "subtitle": "The quantity and value of goods in the warehouses, right now.",
+      "allWarehouses": "All warehouses",
+      "hideEmpty": "Hide products without stock",
+      "totalValue": "Total stock value",
+      "products": "Products",
+      "qty": "Quantity",
+      "unitCost": "Cost per unit",
+      "value": "Value (rial)",
+      "card": "Stock card",
+      "open": "Open",
+      "empty": "No product with stock was found.",
+      "note": "The value follows the costing method chosen in the inventory settings."
+    },
+    "doc": {
+      "title": "Stock documents",
+      "subtitle": "Goods in, goods out and transfers between warehouses.",
+      "new": "New document",
+      "newTitle": "New stock document",
+      "detailTitle": "Stock document",
+      "back": "Back to stock documents",
+      "kindLabel": "Document type",
+      "allKinds": "All types",
+      "type": "Type",
+      "date": "Date",
+      "lines": "Lines",
+      "view": "Open",
+      "empty": "No stock document yet.",
+      "searchPlaceholder": "Search number or description",
+      "kind": {
+        "adjust_in": "Goods in",
+        "adjust_out": "Goods out",
+        "transfer": "Transfer"
+      },
+      "help": {
+        "adjust_in": "For opening stock or goods you found. You write the cost of one unit and an accounting entry is made.",
+        "adjust_out": "For damaged, lost or used goods. The cost is worked out automatically and an accounting entry is made.",
+        "transfer": "Goods move from one warehouse to another and take their cost with them. No accounting entry."
+      },
+      "counter": {
+        "adjust_in": "Counter account (credit)",
+        "adjust_out": "Counter account (debit)"
+      },
+      "counterHint": {
+        "adjust_in": "For example capital or the opening balance account",
+        "adjust_out": "For example the expense of waste or stock shortage"
+      },
+      "fromWarehouse": "From warehouse",
+      "toWarehouse": "To warehouse",
+      "chooseWarehouse": "Choose a warehouse",
+      "chooseProduct": "Choose a product",
+      "unitCost": "Cost per unit (rial)",
+      "addLine": "Add line",
+      "removeLine": "Remove line",
+      "description": "Description",
+      "save": "Register document",
+      "number": "No. {n}",
+      "toLine": "To: {name}",
+      "entry": "Accounting entry",
+      "entryNo": "Entry {n}",
+      "noEditNote": "A stock document is never edited or deleted. Correct a mistake with another stock document."
+    },
+    "check": {
+      "dateRequired": "Enter the date.",
+      "warehouseRequired": "Choose the warehouse.",
+      "fromRequired": "Choose the warehouse the goods leave.",
+      "toRequired": "Choose the warehouse the goods go to.",
+      "sameWarehouse": "The two warehouses must be different.",
+      "counter": {
+        "adjust_in": "Choose the counter account (for example capital).",
+        "adjust_out": "Choose the counter account (for example the expense of waste)."
+      },
+      "productRequired": "Choose the product.",
+      "qtyInvalid": "Enter a quantity above zero with at most 3 decimals.",
+      "costRequired": "Enter the cost of one unit.",
+      "duplicateProduct": "Write each product only once in a document.",
+      "noInventoryAccount": "First choose the inventory account in the inventory settings."
+    },
+    "card": {
+      "title": "Stock card",
+      "desc": "Every movement of one product with the running quantity and value.",
+      "back": "Back to stock",
+      "productRequired": "Choose a product.",
+      "emptyMeansAll": "Empty = from the start / to the end",
+      "opening": "Opening",
+      "in": "In",
+      "out": "Out",
+      "closing": "Closing",
+      "document": "Document",
+      "balanceQty": "Quantity balance",
+      "balanceValue": "Value balance",
+      "note": "Rows are in the order they were recorded, and the cost is worked out in that order."
+    },
+    "settings": {
+      "title": "Inventory settings",
+      "subtitle": "How the cost of goods is worked out, and the inventory account.",
+      "method": "Costing method",
+      "average": "Weighted average",
+      "fifo": "First in, first out (FIFO)",
+      "averageHelp": "After every receipt the average cost of the stock is worked out, and goods that go out are valued at it. Simple and common.",
+      "fifoHelp": "The oldest goods are counted as leaving first, each at its own cost. More exact but more complex.",
+      "methodHint": "It cannot be changed after the first stock movement, so choose with care.",
+      "methodLocked": "Stock has moved, so the method can no longer be changed.",
+      "inventoryAccount": "Inventory account",
+      "inventoryAccountHint": "The asset account that holds the value of the goods in the warehouses.",
+      "accountRequired": "Choose the inventory account.",
+      "saved": "Inventory settings were saved."
     }
   }
 }
