@@ -8,10 +8,11 @@ export interface Invoice {
     description: string | null; status: 'posted' | 'cancelled'
     entryId: number | null; entryNumber: number | null; reversalEntryId: number | null; cancelReason: string | null
     lineCount: number
-    lines?: Array<{ productId: number; code: string; name: string; unit: string; qty: string; unitPrice: number; discount: number; net: number; cost: number }>
+    returns?: Array<{ id: number; number: number; date: string; total: number; refundedAmount: number; entryId: number | null; entryNumber: number | null }>
+    lines?: Array<{ id: number; returnedQty: string; productId: number; code: string; name: string; unit: string; qty: string; unitPrice: number; discount: number; net: number; cost: number }>
 }
 
-export interface InvoiceList { items: Invoice[]; page: number; pageSize: number; total: number; salesTotal: number; purchasesTotal: number }
+export interface InvoiceList { items: Invoice[]; page: number; pageSize: number; total: number; salesTotal: number; purchasesTotal: number; openRemaining: number; lateCount: number; lateTotal: number }
 
 export interface InvoiceOptions {
     defaultVatRate: number

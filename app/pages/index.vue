@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { EntryRow, FiscalYear, Paginated } from '~/types/api'
 import type { Cheque, ChequeList, TreasurySummary } from '~/types/treasury'
+import type { Invoice, InvoiceList } from '~/types/invoices'
 
 const session = useSessionStore()
 const api = useApi()
@@ -86,6 +87,20 @@ const dueCounts = computed(() => {
   const both = (k: 'overdue' | 'next7' | 'next30') => ({ count: s.received[k].count + s.issued[k].count, total: s.received[k].total + s.issued[k].total })
   return { overdue: both('overdue'), next7: both('next7'), next30: both('next30') }
 })
+
+// ---- invoices that still wait for money (overdue and the next 30 days)
+const canSeeInvDues = computed(() => session.can('invoices.read') && session.hasFeature('invoices'))
+const invDues = ref<InvoiceList | null>(null)
+const invDueFailed = ref(false)
+async function loadInvDues() {
+  if (!canSeeInvDues.value) return
+  invDueFailed.value = false
+  try {
+    invDues.value = await api.get<InvoiceList>('/invoices', { open: 1, dueTo: localIso(new Date(Date.now() + 30 * 86_400_000)), page: 1, pageSize: DUE_ROWS })
+  } catch { invDueFailed.value = true }
+}
+onMounted(() => { void loadInvDues() })
+const invWhen = (i: Invoice) => dueWhen({ dueDate: i.dueDate ?? todayLocal } as Cheque)
 
 const openYears = computed(() => (years.value ?? []).filter((y) => y.status === 'open'))
 const drafts = computed(() => openYears.value.reduce((s, y) => s + y.draftEntries, 0))
@@ -255,6 +270,58 @@ const actions = computed(() => [
           </li>
         </ul>
         <NuxtLink v-if="dues.total > dues.items.length" to="/treasury" class="mt-3 inline-block text-xs text-indigo-700 hover:underline">{{ $t('dashboard.due.more', { n: fmt.money(dues.total - dues.items.length) }) }}</NuxtLink>
+      </template>
+    </section>
+
+    <!-- invoices that fall due -->
+    <section v-if="canSeeInvDues" class="rounded-xl bg-surface p-5">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-sm font-semibold text-slate-900">{{ $t('dashboard.invDue.title') }}</h2>
+        <NuxtLink to="/invoices" class="text-xs text-indigo-700 hover:underline">{{ $t('dashboard.due.all') }}</NuxtLink>
+      </div>
+      <div v-if="invDues === null && !invDueFailed" role="status" aria-busy="true" :aria-label="$t('common.loading')" class="animate-pulse mt-4 space-y-3">
+        <div v-for="n in 3" :key="n" class="flex items-center gap-3 border-t border-slate-100 pt-3">
+          <div class="h-4 rounded bg-slate-200" style="width: 6rem" />
+          <div class="h-4 flex-1 rounded bg-slate-200" />
+          <div class="h-4 rounded bg-slate-200" style="width: 5rem" />
+        </div>
+      </div>
+      <p v-else-if="invDueFailed" class="mt-4 text-sm text-slate-500">{{ $t('dashboard.due.failed') }} <button class="text-indigo-700 hover:underline" @click="loadInvDues">{{ $t('common.retry') }}</button></p>
+      <template v-else-if="invDues">
+        <p v-if="invDues.items.length === 0" class="mt-4 text-sm text-slate-600">{{ $t('dashboard.invDue.empty') }}</p>
+        <template v-else>
+          <div class="mt-4 grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-lg p-3" :class="invDues.lateCount ? 'bg-red-50' : 'bg-slate-50'">
+              <div class="text-xs text-slate-500">{{ $t('treasury.summary.overdue') }}</div>
+              <div class="mt-1 text-lg font-bold tabular-nums" :class="invDues.lateCount ? 'text-red-700' : 'text-slate-700'">{{ fmt.money(invDues.lateCount) }}</div>
+              <div class="text-xs tabular-nums text-slate-500">{{ fmt.money(invDues.lateTotal) }}</div>
+            </div>
+            <div class="rounded-lg bg-slate-50 p-3">
+              <div class="text-xs text-slate-500">{{ $t('dashboard.invDue.within30') }}</div>
+              <div class="mt-1 text-lg font-bold tabular-nums text-slate-700">{{ fmt.money(invDues.total) }}</div>
+              <div class="text-xs tabular-nums text-slate-500">{{ fmt.money(invDues.openRemaining) }}</div>
+            </div>
+          </div>
+          <ul class="mt-4 divide-y divide-slate-100 border-t border-slate-100 text-sm">
+            <li v-for="i in invDues.items" :key="i.id">
+              <NuxtLink :to="`/invoices/${i.id}`" class="flex items-center gap-3 py-2.5 hover:bg-slate-50">
+                <div class="w-28 shrink-0">
+                  <div dir="auto">{{ i.dueDate ? fmt.date(i.dueDate) : '' }}</div>
+                  <div class="text-xs" :class="invWhen(i).cls">{{ invWhen(i).text }}</div>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="truncate">{{ i.partyName }}</div>
+                  <div class="truncate text-xs text-slate-500">{{ $t(`invoices.kind.${i.kind}`) }} · {{ $t('invoices.number', { n: fmt.money(i.number) }) }}</div>
+                </div>
+                <div class="flex shrink-0 flex-col items-end gap-1">
+                  <span class="tabular-nums" dir="ltr">{{ fmt.money(i.remaining) }}</span>
+                  <span class="rounded-full px-2 py-0.5 text-[11px] font-medium whitespace-nowrap" :class="i.kind === 'sale' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'">{{ $t(`dashboard.invDue.${i.kind}`) }}</span>
+                </div>
+              </NuxtLink>
+            </li>
+          </ul>
+          <NuxtLink v-if="invDues.total > invDues.items.length" to="/invoices" class="mt-3 inline-block text-xs text-indigo-700 hover:underline">{{ $t('dashboard.due.more', { n: fmt.money(invDues.total - invDues.items.length) }) }}</NuxtLink>
+        </template>
       </template>
     </section>
 

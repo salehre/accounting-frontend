@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { Invoice } from '~/types/invoices'
+import type { ComboOption } from '~/types/api'
+import type { Invoice, InvoiceOptions } from '~/types/invoices'
 
 const { t, locale } = useI18n()
 const api = useApi()
@@ -20,6 +21,82 @@ async function load() {
   try { inv.value = await api.get<Invoice>(`/invoices/${route.params.id}`) } catch (e) { error.value = errorText.of(e) }
 }
 onMounted(load)
+
+// ---- return of goods
+const retOpen = ref(false)
+const retDate = ref(todayIso())
+const retQty = ref<string[]>([])
+const retRefund = ref<number | null>(null)
+const retMoney = ref<number | string | null>(null)
+const retNote = ref('')
+const retRequestId = ref('')
+const retBusy = ref(false)
+const retError = ref<string | null>(null)
+const retErrs = ref<Record<string, string | null>>({})
+const moneyOptions = ref<ComboOption[]>([])
+const leftOf = (l: NonNullable<Invoice['lines']>[number]) => Math.max(0, Number(l.qty) - Number(l.returnedQty))
+const canReturn = computed(() => inv.value?.status === 'posted' && canManage.value && (inv.value.lines ?? []).some((l) => leftOf(l) > 0))
+
+async function askReturn() {
+  retDate.value = todayIso(); retQty.value = (inv.value?.lines ?? []).map(() => ''); retRefund.value = null; retMoney.value = null; retNote.value = ''
+  retRequestId.value = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
+  retError.value = null; retErrs.value = {}; retOpen.value = true
+  if (!moneyOptions.value.length) {
+    try {
+      const o = await api.get<InvoiceOptions>('/invoices/options')
+      moneyOptions.value = o.moneyAccounts.map((a) => ({ value: a.id, label: `${a.code} ${a.name}` }))
+    } catch { /* the refund is optional: the form still works */ }
+  }
+}
+
+async function doReturn() {
+  retError.value = null
+  const e: Record<string, string> = {}
+  const lines: Array<{ invoiceLineId: number; qty: number }> = []
+  ;(inv.value?.lines ?? []).forEach((l, i) => {
+    const raw = (retQty.value[i] ?? '').trim()
+    if (raw === '') return
+    const q = parseQty(raw)
+    if (q === null) e[`lines.${lines.length}.qty`] = t('invoices.check.qtyInvalid')
+    else if (q > leftOf(l)) e[`lines.${lines.length}.qty`] = t('serverMsg.returnTooMuch', { qty: qty(String(leftOf(l))) })
+    lines.push({ invoiceLineId: l.id, qty: q ?? 0 })
+  })
+  if (!lines.length) e.lines = t('invoices.ret.nothing')
+  if (!retDate.value) e.date = t('invoices.check.dateRequired')
+  if ((retRefund.value ?? 0) > 0 && retMoney.value === null) e.moneyAccountId = t('invoices.check.moneyRequired')
+  if (Object.keys(e).length) { retErrs.value = e; return }
+  retBusy.value = true
+  try {
+    await api.post(`/invoices/${route.params.id}/returns`, {
+      date: retDate.value, lines, refundAmount: retRefund.value ?? 0, moneyAccountId: (retRefund.value ?? 0) > 0 ? Number(retMoney.value) : null,
+      description: retNote.value.trim() || null, requestId: retRequestId.value,
+    })
+    retOpen.value = false
+    notify.success(t('invoices.ret.done'))
+    stampSound()
+    await load()
+  } catch (err) {
+    const x = toApiError(err)
+    if (x.status === 422 && Object.keys(x.errors).length) {
+      const mapped: Record<string, string | null> = {}
+      for (const [k, msgs] of Object.entries(x.errors)) mapped[k] = errorText.text(msgs[0] ?? '')
+      // the server counts only the lines that were sent: map them back to the rows of the form
+      retErrs.value = mapped
+      if (mapped.lines) retError.value = mapped.lines
+    } else if (x.status === 409) {
+      retOpen.value = false
+      notify.error(errorText.of(err))
+      await load()
+    } else {
+      retError.value = errorText.of(err)
+    }
+  } finally {
+    retBusy.value = false
+  }
+}
+// the error of the n-th SENT line belongs to the n-th row that has a quantity
+const sentIndex = (i: number) => retQty.value.slice(0, i).filter((q) => q.trim() !== '').length
+const lineErr = (i: number, field: string) => (retQty.value[i] ?? '').trim() === '' ? null : retErrs.value[`lines.${sentIndex(i)}.${field}`]
 
 // ---- cancel
 const cancelOpen = ref(false)
@@ -69,7 +146,10 @@ async function doCancel() {
           <template v-else>{{ $t('invoices.detailTitle') }}</template>
         </h1>
       </div>
-      <AppButton v-if="inv && inv.status === 'posted' && canManage" variant="secondary" @click="askCancel">{{ $t('invoices.cancel.button') }}</AppButton>
+      <div v-if="inv && inv.status === 'posted' && canManage" class="flex gap-2">
+        <AppButton v-if="canReturn" variant="secondary" @click="askReturn">{{ $t(`invoices.ret.button.${inv.kind}`) }}</AppButton>
+        <AppButton variant="secondary" @click="askCancel">{{ $t('invoices.cancel.button') }}</AppButton>
+      </div>
     </div>
 
     <ErrorToast v-if="error" :message="error" />
@@ -104,6 +184,7 @@ async function doCancel() {
             <th class="px-4 py-3 font-medium">{{ $t('invoices.unitPrice') }}</th>
             <th class="px-4 py-3 font-medium">{{ $t('invoices.discount') }}</th>
             <th class="px-4 py-3 font-medium">{{ $t('invoices.lineTotal') }}</th>
+            <th class="px-4 py-3 font-medium">{{ $t('invoices.ret.returned') }}</th>
           </tr>
           </thead>
           <tbody>
@@ -113,6 +194,7 @@ async function doCancel() {
             <td class="px-4 py-2.5 tabular-nums" dir="ltr">{{ fmt.money(l.unitPrice) }}</td>
             <td class="px-4 py-2.5 tabular-nums" dir="ltr">{{ l.discount ? fmt.money(l.discount) : '—' }}</td>
             <td class="px-4 py-2.5 tabular-nums" dir="ltr">{{ fmt.money(l.net) }}</td>
+            <td class="px-4 py-2.5 tabular-nums" dir="ltr">{{ Number(l.returnedQty) ? qty(l.returnedQty) : '—' }}</td>
           </tr>
           </tbody>
         </table>
@@ -129,8 +211,61 @@ async function doCancel() {
         <div v-if="inv.kind === 'sale'" class="flex justify-between border-t border-slate-200 pt-2 text-xs text-slate-500"><dt>{{ $t('invoices.cost') }}</dt><dd class="tabular-nums" dir="ltr">{{ fmt.money(inv.costTotal) }}</dd></div>
         <div v-if="inv.kind === 'sale'" class="flex justify-between text-xs text-slate-500"><dt>{{ $t('invoices.profit') }}</dt><dd class="tabular-nums" dir="ltr">{{ fmt.money(inv.netTotal - inv.costTotal) }}</dd></div>
       </dl>
+      <div v-if="inv.returns?.length" class="rounded-xl bg-surface p-4">
+        <h2 class="mb-2 text-sm font-bold text-slate-900">{{ $t(`invoices.ret.list.${inv.kind}`) }}</h2>
+        <ul class="divide-y divide-slate-100 text-sm">
+          <li v-for="r in inv.returns" :key="r.id" class="flex flex-wrap items-center justify-between gap-2 py-2">
+            <span>{{ $t('invoices.number', { n: fmt.money(r.number) }) }} — <span dir="ltr">{{ fmt.date(r.date) }}</span></span>
+            <span class="tabular-nums" dir="ltr">{{ fmt.money(r.total) }}</span>
+            <NuxtLink v-if="r.entryId" :to="`/entries/${r.entryId}`" class="text-indigo-700 hover:underline">{{ $t('inventory.doc.entryNo', { n: fmt.money(r.entryNumber) }) }}</NuxtLink>
+          </li>
+        </ul>
+      </div>
       <p class="text-xs text-slate-500">{{ $t('invoices.noEditNote') }}</p>
     </template>
+
+    <AppModal v-model:open="retOpen" :title="inv ? $t(`invoices.ret.title.${inv.kind}`) : ''" size="lg">
+      <form id="return-invoice" class="space-y-4" novalidate @submit.prevent="doReturn">
+        <ErrorToast v-if="retError" :message="retError" />
+        <p class="text-sm text-slate-700">{{ inv?.kind === 'sale' ? $t('invoices.ret.helpSale') : $t('invoices.ret.helpPurchase') }}</p>
+        <DateInput v-model="retDate" :label="$t('invoices.ret.date')" :error="retErrs.date" />
+        <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <table class="w-full min-w-120 text-sm">
+            <thead class="bg-slate-50 text-xs text-slate-500">
+            <tr><th class="px-3 py-2 text-start font-medium">{{ $t('inventory.product.one') }}</th><th class="px-3 py-2 font-medium">{{ $t('invoices.ret.left') }}</th><th class="w-36 px-3 py-2 font-medium">{{ $t('invoices.ret.qty') }}</th></tr>
+            </thead>
+            <tbody>
+            <tr v-for="(l, i) in inv?.lines ?? []" :key="l.id" class="border-t border-slate-100 align-top">
+              <td class="px-3 py-2">{{ l.name }}</td>
+              <td class="px-3 py-2 text-center tabular-nums" dir="ltr">{{ qty(String(leftOf(l))) }} <span class="text-xs text-slate-500">{{ l.unit }}</span></td>
+              <td class="px-3 py-2">
+                <input v-model="retQty[i]" type="text" inputmode="decimal" dir="ltr" autocomplete="off" :disabled="leftOf(l) <= 0" :aria-label="$t('invoices.ret.qty')"
+                       class="block h-10.5 w-full rounded-lg border bg-surface px-3 text-end text-sm tabular-nums outline-none focus:ring-2 focus:ring-indigo-500/40 disabled:bg-slate-50"
+                       :class="lineErr(i, 'qty') || lineErr(i, 'invoiceLineId') ? 'border-red-400' : 'border-slate-300 focus:border-indigo-500'">
+                <p v-if="lineErr(i, 'qty') || lineErr(i, 'invoiceLineId')" class="mt-1 text-xs text-red-600">{{ lineErr(i, 'qty') || lineErr(i, 'invoiceLineId') }}</p>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t(`invoices.ret.refund.${inv?.kind ?? 'sale'}`) }}</label>
+          <MoneyInput v-model="retRefund" :invalid="!!retErrs.refundAmount" :aria-label="$t('invoices.ret.refund.sale')" placeholder="0" />
+          <p v-if="retErrs.refundAmount" class="mt-1 text-xs text-red-600">{{ retErrs.refundAmount }}</p>
+          <p v-else class="mt-1 text-xs text-slate-500">{{ $t('invoices.ret.refundHint') }}</p>
+        </div>
+        <div v-if="(retRefund ?? 0) > 0 || retErrs.moneyAccountId">
+          <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('invoices.moneyAccount') }}</label>
+          <ComboBox v-model="retMoney" :options="moneyOptions" :invalid="!!retErrs.moneyAccountId" :aria-label="$t('invoices.moneyAccount')" :placeholder="$t('entries.form.searchAccount')" />
+          <p v-if="retErrs.moneyAccountId" class="mt-1 text-xs text-red-600">{{ retErrs.moneyAccountId }}</p>
+        </div>
+        <AppInput v-model="retNote" :label="$t('inventory.doc.description')" />
+      </form>
+      <template #footer>
+        <AppButton variant="secondary" @click="retOpen = false">{{ $t('common.cancel') }}</AppButton>
+        <AppButton type="submit" form="return-invoice" :loading="retBusy">{{ $t('invoices.ret.confirm') }}</AppButton>
+      </template>
+    </AppModal>
 
     <AppModal v-model:open="cancelOpen" :title="$t('invoices.cancel.title')">
       <form id="cancel-invoice" class="space-y-4" novalidate @submit.prevent="doCancel">

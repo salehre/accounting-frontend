@@ -339,7 +339,13 @@
     "invoicePaidMore": "The paid amount is more than the total of the invoice.",
     "invoiceGoodsUsed": "The goods of this invoice were used by later documents: cancel those first.",
     "invoiceNeedDetail": "This account must require a detail account.",
-    "invoiceNoDetail": "This account must not require a detail account."
+    "invoiceNoDetail": "This account must not require a detail account.",
+    "returnDate": "The return date cannot be before the invoice date.",
+    "returnForeignLine": "This line does not belong to the invoice.",
+    "returnLineTwice": "Use each line once.",
+    "returnTooMuch": "You can return at most {qty} of this line.",
+    "returnRefundMore": "The refund is more than the total of the return.",
+    "invoiceHasReturns": "This invoice has returns: it cannot be cancelled."
   },
   "detail": {
     "subtitle": "Customers, suppliers, banks, cash boxes and cost centers. Entries attach them to accounts that require a detail account.",
@@ -1077,7 +1083,14 @@
     "draftsNote": "{n} draft entries are waiting to be posted or deleted.",
     "recent": "Recent entries",
     "all": "All entries",
-    "newEntry": "New entry"
+    "newEntry": "New entry",
+    "invDue": {
+      "title": "Invoices falling due",
+      "empty": "No open invoice is overdue or due in the next 30 days.",
+      "within30": "Next 30 days",
+      "sale": "To receive",
+      "purchase": "To pay"
+    }
   },
   "opening": {
     "subtitle": "Import account balances from an Excel file. The result is one draft entry dated on the first day of the fiscal year; posting it is a separate step.",
@@ -2508,6 +2521,34 @@
       "vatOutputAccountIdHint": "VAT collected from customers, owed to the tax office.",
       "vatInputAccountId": "VAT on purchases account",
       "vatInputAccountIdHint": "VAT paid on purchases, which can be deducted."
+    },
+    "ret": {
+      "button": {
+        "sale": "Sales return",
+        "purchase": "Purchase return"
+      },
+      "title": {
+        "sale": "Sales return",
+        "purchase": "Purchase return"
+      },
+      "list": {
+        "sale": "Returns of this invoice",
+        "purchase": "Returns of this invoice"
+      },
+      "returned": "Returned",
+      "helpSale": "Write the quantity to take back for each product. The goods return to the warehouse at their original cost and the customer's debt falls by the same amount (with VAT).",
+      "helpPurchase": "Write the quantity to send back for each product. The goods leave the warehouse and what you owe the supplier falls (with VAT). It is refused if there is not enough stock.",
+      "date": "Return date",
+      "left": "Can be returned",
+      "qty": "Quantity to return",
+      "refund": {
+        "sale": "Paid back to the customer (optional)",
+        "purchase": "Received from the supplier (optional)"
+      },
+      "refundHint": "If cash is paid or received right now, write the amount; otherwise leave it empty and it stays on the party's account.",
+      "confirm": "Save return",
+      "nothing": "Write a quantity for at least one line.",
+      "done": "Return saved."
     }
   }
 }
