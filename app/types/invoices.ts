@@ -1,0 +1,31 @@
+export type InvoiceKind = 'sale' | 'purchase'
+
+export interface Invoice {
+    id: number; kind: InvoiceKind; number: number; date: string; dueDate: string | null
+    partyId: number; partyName: string; partyCode: string; warehouseId: number; warehouseName: string
+    vatRate: number; grossTotal: number; discountTotal: number; netTotal: number; vatAmount: number; total: number
+    paidAmount: number; remaining: number; moneyAccountId: number | null; costTotal: number
+    description: string | null; status: 'posted' | 'cancelled'
+    entryId: number | null; entryNumber: number | null; reversalEntryId: number | null; cancelReason: string | null
+    lineCount: number
+    lines?: Array<{ productId: number; code: string; name: string; unit: string; qty: string; unitPrice: number; discount: number; net: number; cost: number }>
+}
+
+export interface InvoiceList { items: Invoice[]; page: number; pageSize: number; total: number; salesTotal: number; purchasesTotal: number }
+
+export interface InvoiceOptions {
+    defaultVatRate: number
+    missingSale: string[]
+    missingPurchase: string[]
+    warehouses: Array<{ id: number; code: string; name: string }>
+    products: Array<{ id: number; code: string; name: string; unit: string; salePrice: number }>
+    moneyAccounts: Array<{ id: number; code: string; name: string; requiresDetail: boolean }>
+    inventoryAccountSet: boolean
+}
+
+export interface InvoiceSettings {
+    receivableAccountId: number | null; payableAccountId: number | null; salesAccountId: number | null
+    cogsAccountId: number | null; vatOutputAccountId: number | null; vatInputAccountId: number | null
+    inventoryAccountId: number | null; defaultVatRate: number
+    accounts: Array<{ id: number; code: string; name: string; requiresDetail: boolean }>
+}

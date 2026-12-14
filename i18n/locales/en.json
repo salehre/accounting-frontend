@@ -39,7 +39,8 @@
     "bank": "Bank reconciliation",
     "treasury": "Treasury",
     "activity": "Activity log",
-    "inventory": "Inventory"
+    "inventory": "Inventory",
+    "invoices": "Invoices"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -325,7 +326,20 @@
     "invHasMovements": "This item has stock movements: disable it instead of deleting it.",
     "invDocNotFound": "Stock document not found.",
     "invProductNotFound": "Product not found.",
-    "invEntryManaged": "This entry was made by a stock document: correct it with another stock document."
+    "invEntryManaged": "This entry was made by a stock document: correct it with another stock document.",
+    "invoiceEntryManaged": "This entry was made by an invoice: cancel it from the invoice screen.",
+    "invoiceNotFound": "Invoice not found.",
+    "invoiceCancelled": "This invoice is already cancelled.",
+    "invoiceSettings": "Choose the invoice accounts in the invoice settings first.",
+    "invoiceVatAccount": "Choose the VAT accounts in the invoice settings first (the VAT rate is more than zero).",
+    "invoiceParty": "Choose a customer or supplier.",
+    "invoiceDue": "The due date cannot be before the invoice date.",
+    "invoiceDiscount": "The discount is more than the amount of the line.",
+    "invoiceZero": "The total of the invoice must be more than zero.",
+    "invoicePaidMore": "The paid amount is more than the total of the invoice.",
+    "invoiceGoodsUsed": "The goods of this invoice were used by later documents: cancel those first.",
+    "invoiceNeedDetail": "This account must require a detail account.",
+    "invoiceNoDetail": "This account must not require a detail account."
   },
   "detail": {
     "subtitle": "Customers, suppliers, banks, cash boxes and cost centers. Entries attach them to accounts that require a detail account.",
@@ -820,7 +834,8 @@
     "users": "Users and roles",
     "bank": "Bank reconciliation",
     "treasury": "Treasury",
-    "inventory": "Inventory"
+    "inventory": "Inventory",
+    "invoices": "Invoices"
   },
   "perm": {
     "accounts_read": {
@@ -894,6 +909,14 @@
     "inventory_manage": {
       "name": "Manage inventory",
       "hint": "Register products, warehouses and stock documents (automatic journal entries)"
+    },
+    "invoices_read": {
+      "name": "View invoices",
+      "hint": "List and details of sales and purchase invoices"
+    },
+    "invoices_manage": {
+      "name": "Manage invoices",
+      "hint": "Issue and cancel invoices and set the invoice accounts (journal entry and stock are automatic)"
     }
   },
   "yearEnd": {
@@ -1204,7 +1227,8 @@
       "treasury_vouchers": "Treasury: receipts and payments",
       "treasury_petty": "Treasury: petty cash",
       "quick_entry": "Quick income and expense",
-      "inventory": "Products and warehouses"
+      "inventory": "Products and warehouses",
+      "invoices": "Sales and purchase invoices"
     },
     "limit": {
       "users": "Maximum active users"
@@ -2367,6 +2391,123 @@
       "inventoryAccountHint": "The asset account that holds the value of the goods in the warehouses.",
       "accountRequired": "Choose the inventory account.",
       "saved": "Inventory settings were saved."
+    }
+  },
+  "invoices": {
+    "title": "Invoices",
+    "subtitle": "Sales and purchase invoices; stock and the journal entry are made automatically.",
+    "back": "← Back to invoices",
+    "allKinds": "All types",
+    "allStatuses": "All statuses",
+    "type": "Type",
+    "statusLabel": "Status",
+    "kind": {
+      "sale": "Sales invoice",
+      "purchase": "Purchase invoice"
+    },
+    "status": {
+      "posted": "Posted",
+      "cancelled": "Cancelled"
+    },
+    "pay": {
+      "paid": "Settled",
+      "partial": "Partly paid",
+      "unpaid": "Unpaid"
+    },
+    "date": "Date",
+    "dueDate": "Due date",
+    "dueDateHint": "Optional; used for due-date reminders",
+    "party": "Party",
+    "total": "Total",
+    "view": "View",
+    "empty": "No invoices yet.",
+    "searchPlaceholder": "Search number or party name…",
+    "newSale": "New sales invoice",
+    "newPurchase": "New purchase invoice",
+    "salesTotal": "Sales total",
+    "purchasesTotal": "Purchases total",
+    "number": "No. {n}",
+    "remaining": "Remaining",
+    "paid": "Paid",
+    "cost": "Cost of goods",
+    "profit": "Gross profit",
+    "newTitle": "New invoice",
+    "detailTitle": "Invoice",
+    "partyLabel": {
+      "sale": "Customer",
+      "purchase": "Supplier"
+    },
+    "searchParty": "Search name or code…",
+    "unitPrice": "Unit price",
+    "discount": "Discount",
+    "lineTotal": "Line total",
+    "gross": "Goods amount",
+    "discountTotal": "Total discount",
+    "net": "After discount",
+    "vat": "VAT",
+    "vatRate": "VAT rate (%)",
+    "vatRateHint": "A number from 0 to 100; use 0 for no VAT.",
+    "paidNow": "Paid right now",
+    "paidNowHint": {
+      "sale": "What the customer pays now (optional).",
+      "purchase": "What you pay the supplier now (optional)."
+    },
+    "moneyAccount": "Cash / bank account",
+    "save": "Issue invoice",
+    "noEditNote": "Invoices are not edited. To correct one, cancel it and issue a new invoice.",
+    "toast": {
+      "created": "{kind} no. {number} issued.",
+      "cancelled": "Invoice no. {number} cancelled."
+    },
+    "check": {
+      "dateRequired": "Enter the date.",
+      "dueBefore": "The due date cannot be before the invoice date.",
+      "party": {
+        "sale": "Choose the customer.",
+        "purchase": "Choose the supplier."
+      },
+      "warehouseRequired": "Choose the warehouse.",
+      "vatInvalid": "The VAT rate must be a number from 0 to 100 (up to two decimals).",
+      "productRequired": "Choose the product.",
+      "qtyInvalid": "Enter a valid quantity (above zero, up to three decimals).",
+      "priceRequired": "Enter the unit price.",
+      "discountTooBig": "The discount is more than the line amount.",
+      "duplicateProduct": "Use each product once in an invoice; add the quantities together.",
+      "zeroTotal": "The invoice total must be more than zero.",
+      "paidMore": "The paid amount is more than the invoice total.",
+      "moneyRequired": "Choose the cash or bank account.",
+      "settingsMissing": "The accounts needed for this invoice are not chosen yet in the invoice settings."
+    },
+    "cancel": {
+      "button": "Cancel invoice",
+      "title": "Cancel invoice",
+      "reason": "Reason for cancelling",
+      "reasonShort": "Write the reason (at least 5 characters).",
+      "date": "Cancellation date",
+      "confirm": "Cancel invoice",
+      "helpSale": "The journal entry is reversed and the goods go back to the warehouse at their original cost.",
+      "helpPurchase": "The journal entry is reversed and the purchased goods leave the warehouse. This is refused if the goods were moved or sold afterwards.",
+      "done": "This invoice is cancelled. Reason: {reason}",
+      "reversal": "View the reversing entry"
+    },
+    "settings": {
+      "title": "Invoice settings",
+      "subtitle": "The accounts the journal entries of invoices are made with.",
+      "saved": "Invoice settings saved.",
+      "noInventory": "The inventory account is not chosen yet.",
+      "defaultVatRate": "Default VAT rate (%)",
+      "receivableAccountId": "Receivable account (customers)",
+      "receivableAccountIdHint": "Must require a detail account; customer balances are kept here.",
+      "payableAccountId": "Payable account (suppliers)",
+      "payableAccountIdHint": "Must require a detail account; what you owe suppliers is kept here.",
+      "salesAccountId": "Sales account",
+      "salesAccountIdHint": "Sales revenue (after discount).",
+      "cogsAccountId": "Cost of goods sold account",
+      "cogsAccountIdHint": "The cost of the goods that were sold.",
+      "vatOutputAccountId": "VAT on sales account",
+      "vatOutputAccountIdHint": "VAT collected from customers, owed to the tax office.",
+      "vatInputAccountId": "VAT on purchases account",
+      "vatInputAccountIdHint": "VAT paid on purchases, which can be deducted."
     }
   }
 }

@@ -35,6 +35,13 @@ export const MENU: MenuItem[] = [
       { label: 'inventory.settings.title', to: '/inventory/settings', icon: 'sliders', permission: 'inventory.manage' },
     ],
   },
+  {
+    key: 'invoices', to: '/invoices', icon: 'receipt', permission: 'invoices.read', feature: 'invoices', ready: true,
+    children: [
+      { label: 'invoices.title', to: '/invoices', icon: 'list' },
+      { label: 'invoices.settings.title', to: '/invoices/settings', icon: 'sliders', permission: 'invoices.manage' },
+    ],
+  },
   { key: 'accounts', to: '/accounts', icon: 'tree', permission: 'accounts.read', ready: true },
   { key: 'detailAccounts', to: '/detail-accounts', icon: 'contacts', permission: 'accounts.read', ready: true },
   { key: 'entries', to: '/entries', icon: 'book', permission: 'entries.read', ready: true },
