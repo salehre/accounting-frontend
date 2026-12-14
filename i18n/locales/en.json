@@ -2565,6 +2565,19 @@
       "sellerSign": "Seller's signature",
       "buyerSign": "Buyer's signature",
       "open": "Print"
+    },
+    "returns": {
+      "title": "Returns",
+      "subtitle": "All sales and purchase returns. Make a new return from the invoice itself.",
+      "empty": "No returns yet.",
+      "invoice": "Invoice",
+      "refunded": "Refunded in cash",
+      "salesTotal": "Sales returns total",
+      "purchasesTotal": "Purchase returns total",
+      "kind": {
+        "sale": "Sales return",
+        "purchase": "Purchase return"
+      }
     }
   }
 }

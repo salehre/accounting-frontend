@@ -31,3 +31,10 @@ export interface InvoiceSettings {
     companyName: string | null; companyAddress: string | null; companyPhone: string | null; companyTaxId: string | null
     accounts: Array<{ id: number; code: string; name: string; requiresDetail: boolean }>
 }
+
+export interface InvoiceReturnRow {
+    id: number; kind: InvoiceKind; number: number; date: string; invoiceId: number; invoiceNumber: number; partyName: string
+    total: number; refundedAmount: number; entryId: number | null; entryNumber: number | null
+}
+
+export interface InvoiceReturnList { items: InvoiceReturnRow[]; page: number; pageSize: number; total: number; salesReturnsTotal: number; purchaseReturnsTotal: number }
