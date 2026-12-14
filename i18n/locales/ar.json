@@ -2520,7 +2520,13 @@
       "vatOutputAccountId": "حساب ضريبة المبيعات",
       "vatOutputAccountIdHint": "ضريبة محصّلة من العملاء ومستحقة السداد.",
       "vatInputAccountId": "حساب ضريبة المشتريات",
-      "vatInputAccountIdHint": "ضريبة مدفوعة على المشتريات وقابلة للخصم."
+      "vatInputAccountIdHint": "ضريبة مدفوعة على المشتريات وقابلة للخصم.",
+      "printTitle": "ترويسة الفاتورة المطبوعة",
+      "printHint": "تُطبع هذه النصوص أعلى الفاتورة. اترك فارغاً ما لا تحتاجه.",
+      "companyName": "اسم الشركة",
+      "companyAddress": "العنوان",
+      "companyPhone": "الهاتف",
+      "companyTaxId": "الرقم الضريبي / رقم التسجيل"
     },
     "ret": {
       "button": {

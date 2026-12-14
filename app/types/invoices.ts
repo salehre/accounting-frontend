@@ -28,5 +28,6 @@ export interface InvoiceSettings {
     receivableAccountId: number | null; payableAccountId: number | null; salesAccountId: number | null
     cogsAccountId: number | null; vatOutputAccountId: number | null; vatInputAccountId: number | null
     inventoryAccountId: number | null; defaultVatRate: number
+    companyName: string | null; companyAddress: string | null; companyPhone: string | null; companyTaxId: string | null
     accounts: Array<{ id: number; code: string; name: string; requiresDetail: boolean }>
 }

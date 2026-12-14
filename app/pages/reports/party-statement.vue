@@ -24,6 +24,7 @@ const error = ref<string | null>(null)
 const fieldErrs = ref<Record<string, string>>({})
 let seq = 0
 let lastQuery: Record<string, unknown> = {}
+const exportQuery = ref<Record<string, unknown> | null>(null)
 
 async function run() {
   error.value = null
@@ -47,6 +48,8 @@ async function run() {
     const data = await api.get<PartyStatement>('/reports/party-statement', query)
     if (my !== seq) return
     lastQuery = query
+    const { pageSize: _p, ...exportable } = query
+    exportQuery.value = exportable
     report.value = data
     partyLabel.value = data.party.name
     items.value = data.items
@@ -132,6 +135,7 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
     </div>
 
     <template v-if="report">
+      <div class="flex justify-end"><ExportButton path="/reports/party-statement/export" :query="exportQuery" /></div>
       <div class="grid gap-3 rounded-xl bg-surface p-4 text-sm sm:grid-cols-4">
         <div class="text-slate-600 sm:col-span-4">
           <b class="text-slate-900">{{ report.party.name }}</b> <span dir="ltr" class="text-slate-400">{{ report.party.code }}</span>

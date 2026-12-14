@@ -2520,7 +2520,13 @@
       "vatOutputAccountId": "حساب مالیات فروش",
       "vatOutputAccountIdHint": "مالیاتی که از مشتری گرفته‌اید و باید بپردازید.",
       "vatInputAccountId": "حساب مالیات خرید",
-      "vatInputAccountIdHint": "مالیاتی که در خرید پرداخته‌اید و قابل کسر است."
+      "vatInputAccountIdHint": "مالیاتی که در خرید پرداخته‌اید و قابل کسر است.",
+      "printTitle": "سربرگ فاکتور چاپی",
+      "printHint": "این متن‌ها بالای برگه‌ی چاپ فاکتور می‌آید. هر کدام را که نمی‌خواهید خالی بگذارید.",
+      "companyName": "نام شرکت",
+      "companyAddress": "نشانی",
+      "companyPhone": "تلفن",
+      "companyTaxId": "شناسه‌ی اقتصادی / شناسه‌ی ملی"
     },
     "ret": {
       "button": {

@@ -27,6 +27,8 @@ const values = ref<Record<Field, number | string | null>>({
   receivableAccountId: null, payableAccountId: null, salesAccountId: null, cogsAccountId: null, vatOutputAccountId: null, vatInputAccountId: null,
 })
 const vatText = ref('0')
+const texts = ref({ companyName: '', companyAddress: '', companyPhone: '', companyTaxId: '' })
+const TEXT_FIELDS = ['companyName', 'companyAddress', 'companyPhone', 'companyTaxId'] as const
 
 const optionsFor = (needsDetail: boolean): ComboOption[] =>
     (settings.value?.accounts ?? []).filter((a) => a.requiresDetail === needsDetail).map((a) => ({ value: a.id, label: `${a.code} ${a.name}` }))
@@ -35,6 +37,7 @@ function fill(s: InvoiceSettings) {
   settings.value = s
   for (const [f] of FIELDS) values.value[f] = s[f]
   vatText.value = String(s.defaultVatRate ?? 0)
+  for (const k of TEXT_FIELDS) texts.value[k] = s[k] ?? ''
 }
 
 onMounted(async () => {
@@ -49,6 +52,7 @@ async function save() {
   saving.value = true
   try {
     const body: Record<string, unknown> = { defaultVatRate: rate }
+    for (const k of TEXT_FIELDS) body[k] = texts.value[k].trim() || null
     for (const [f] of FIELDS) body[f] = values.value[f] === null ? null : Number(values.value[f])
     fill(await api.put<InvoiceSettings>('/invoices/settings', body))
     notify.success(t('invoices.settings.saved'))
@@ -91,6 +95,14 @@ async function save() {
       </div>
 
       <AppInput v-model="vatText" :label="$t('invoices.settings.defaultVatRate')" ltr :hint="$t('invoices.vatRateHint')" :error="errs.defaultVatRate" />
+
+      <div class="space-y-4 border-t border-slate-200 pt-5">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">{{ $t('invoices.settings.printTitle') }}</h2>
+          <p class="mt-1 text-xs text-slate-500">{{ $t('invoices.settings.printHint') }}</p>
+        </div>
+        <AppInput v-for="k in TEXT_FIELDS" :key="k" v-model="texts[k]" :label="$t(`invoices.settings.${k}`)" :error="errs[k]" />
+      </div>
 
       <div v-if="canManage" class="flex justify-end"><AppButton type="submit" :loading="saving">{{ $t('common.save') }}</AppButton></div>
     </form>

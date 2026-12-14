@@ -24,6 +24,7 @@ const fieldErrs = ref<Record<string, string>>({})
 let seq = 0
 // the filters of the report on the screen: a click on another page uses these, not the edited ones
 let shown: Record<string, unknown> = {}
+const exportQuery = ref<Record<string, unknown> | null>(null)
 
 const kindOptions = computed(() => [
   { value: '', label: t('reports.parties.kindPeople') },
@@ -54,6 +55,7 @@ async function run(keepPage = false) {
     const data = await api.get<PartiesReport>('/reports/parties', { ...shown, page: page.value, pageSize: PAGE_SIZE })
     if (my !== seq) return
     report.value = data
+    exportQuery.value = { ...shown }
   } catch (e) {
     if (my !== seq) return
     const err = toApiError(e)
@@ -123,6 +125,7 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
     </div>
 
     <template v-if="report">
+      <div class="flex justify-end"><ExportButton path="/reports/parties/export" :query="exportQuery" /></div>
       <div class="grid gap-3 sm:grid-cols-3">
         <div class="rounded-xl bg-surface p-4">
           <div class="text-xs text-slate-500">{{ $t('reports.parties.totalDebtors') }}</div>

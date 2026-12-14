@@ -2520,7 +2520,13 @@
       "vatOutputAccountId": "VAT on sales account",
       "vatOutputAccountIdHint": "VAT collected from customers, owed to the tax office.",
       "vatInputAccountId": "VAT on purchases account",
-      "vatInputAccountIdHint": "VAT paid on purchases, which can be deducted."
+      "vatInputAccountIdHint": "VAT paid on purchases, which can be deducted.",
+      "printTitle": "Printed invoice header",
+      "printHint": "These texts are printed at the top of an invoice. Leave empty what you do not need.",
+      "companyName": "Company name",
+      "companyAddress": "Address",
+      "companyPhone": "Phone",
+      "companyTaxId": "Tax / registration number"
     },
     "ret": {
       "button": {

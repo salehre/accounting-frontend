@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Invoice } from '~/types/invoices'
+import type { Invoice, InvoiceSettings } from '~/types/invoices'
 
 definePageMeta({ layout: 'print' })
 
@@ -11,6 +11,7 @@ const fmt = useFormat()
 useHead({ title: computed(() => t('invoices.print.title')) })
 
 const inv = ref<Invoice | null>(null)
+const company = ref<InvoiceSettings | null>(null)
 const error = ref<string | null>(null)
 const qty = (v: string | number) => formatQty(v, locale.value)
 
@@ -18,6 +19,8 @@ function printNow() { window.print() }
 
 onMounted(async () => {
   try { inv.value = await api.get<Invoice>(`/invoices/${route.params.id}`) } catch (e) { error.value = errorText.of(e) }
+  // the texts of the company are a nicety: the invoice prints without them when they cannot be read
+  try { company.value = await api.get<InvoiceSettings>('/invoices/settings') } catch { company.value = null }
 })
 </script>
 
@@ -34,6 +37,15 @@ onMounted(async () => {
     </div>
 
     <article v-if="inv" class="space-y-5 text-sm">
+      <div v-if="company && (company.companyName || company.companyAddress || company.companyPhone || company.companyTaxId)" class="text-center">
+        <div v-if="company.companyName" class="text-lg font-bold">{{ company.companyName }}</div>
+        <div v-if="company.companyAddress" class="text-slate-700">{{ company.companyAddress }}</div>
+        <div class="text-xs text-slate-600">
+          <span v-if="company.companyPhone">{{ $t('invoices.settings.companyPhone') }}: <bdi>{{ company.companyPhone }}</bdi></span>
+          <span v-if="company.companyPhone && company.companyTaxId"> · </span>
+          <span v-if="company.companyTaxId">{{ $t('invoices.settings.companyTaxId') }}: <bdi>{{ company.companyTaxId }}</bdi></span>
+        </div>
+      </div>
       <header class="flex flex-wrap items-start justify-between gap-3 border-b-2 border-slate-800 pb-3">
         <div>
           <h1 class="text-xl font-bold">{{ $t(`invoices.kind.${inv.kind}`) }}</h1>
