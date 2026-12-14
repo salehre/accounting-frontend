@@ -38,3 +38,11 @@ export interface InvoiceReturnRow {
 }
 
 export interface InvoiceReturnList { items: InvoiceReturnRow[]; page: number; pageSize: number; total: number; salesReturnsTotal: number; purchaseReturnsTotal: number }
+
+export interface ProfitRow { id: number; code: string; name: string; unit: string | null; qtySold: string; qtyReturned: string; sales: number; cost: number; profit: number; margin: number | null }
+
+export interface ProfitReport {
+    groupBy: 'product' | 'party'; from: string | null; to: string | null; page: number; pageSize: number; total: number
+    totals: { sales: number; cost: number; profit: number; margin: number | null }
+    items: ProfitRow[]
+}

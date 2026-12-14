@@ -2578,6 +2578,24 @@
         "sale": "Sales return",
         "purchase": "Purchase return"
       }
+    },
+    "profitReport": {
+      "title": "Sales profit",
+      "subtitle": "Gross profit of the sales, by product or by customer.",
+      "note": "Amounts are without VAT and after discounts. Sales returns are taken off on their own date and cancelled invoices are not counted. Profit = sales − cost of goods.",
+      "groupBy": "Group by",
+      "by": {
+        "product": "By product",
+        "party": "By customer"
+      },
+      "search": "Search name or code",
+      "sales": "Sales",
+      "cost": "Cost of goods",
+      "profit": "Profit",
+      "margin": "Margin",
+      "qtySold": "Quantity sold",
+      "qtyReturned": "Quantity returned",
+      "empty": "There are no sales in this period."
     }
   }
 }
