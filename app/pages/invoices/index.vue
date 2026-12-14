@@ -10,11 +10,19 @@ useHead({ title: computed(() => t('invoices.title')) })
 
 const PAGE_SIZE = 25
 const canManage = computed(() => session.can('invoices.manage') && !session.readOnly)
-const data = ref<InvoiceList>({ items: [], page: 1, pageSize: PAGE_SIZE, total: 0, salesTotal: 0, purchasesTotal: 0 })
+const data = ref<InvoiceList>({ items: [], page: 1, pageSize: PAGE_SIZE, total: 0, salesTotal: 0, purchasesTotal: 0, openRemaining: 0, lateCount: 0, lateTotal: 0 })
 const page = ref(1)
 const kind = ref('')
 const status = ref('')
 const search = ref('')
+const exportQuery = computed(() => {
+  const q: Record<string, unknown> = {}
+  if (kind.value) q.kind = kind.value
+  if (status.value) q.status = status.value
+  const s = normalizeDigits(search.value.trim())
+  if (s) q.search = s
+  return q
+})
 const loading = ref(true)
 const error = ref<string | null>(null)
 
@@ -61,6 +69,9 @@ const stateClass = { paid: 'bg-emerald-50 text-emerald-800', partial: 'bg-amber-
       <div>
         <h1 class="text-2xl font-bold text-slate-900">{{ $t('invoices.title') }}</h1>
         <p class="mt-1 text-sm text-slate-600">{{ $t('invoices.subtitle') }}</p>
+      </div>
+      <div class="flex flex-wrap items-start gap-2">
+        <InvoiceExportButtons path="/invoices/export" :query="exportQuery" />
       </div>
       <div v-if="canManage" class="flex flex-wrap gap-2">
         <NuxtLink to="/invoices/new?kind=sale"><AppButton type="button"><AppIcon name="plus" />{{ $t('invoices.newSale') }}</AppButton></NuxtLink>

@@ -146,6 +146,10 @@ async function doCancel() {
           <template v-else>{{ $t('invoices.detailTitle') }}</template>
         </h1>
       </div>
+      <div v-if="inv" class="flex flex-wrap items-start gap-2">
+        <NuxtLink :to="`/invoices/print/${inv.id}`"><AppButton type="button" variant="secondary"><AppIcon name="download" />{{ $t('invoices.print.open') }}</AppButton></NuxtLink>
+        <InvoiceExportButtons :path="`/invoices/${inv.id}/export`" />
+      </div>
       <div v-if="inv && inv.status === 'posted' && canManage" class="flex gap-2">
         <AppButton v-if="canReturn" variant="secondary" @click="askReturn">{{ $t(`invoices.ret.button.${inv.kind}`) }}</AppButton>
         <AppButton variant="secondary" @click="askCancel">{{ $t('invoices.cancel.button') }}</AppButton>

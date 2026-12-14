@@ -2549,6 +2549,16 @@
       "confirm": "Save return",
       "nothing": "Write a quantity for at least one line.",
       "done": "Return saved."
+    },
+    "print": {
+      "title": "Print invoice",
+      "back": "← Back to the invoice",
+      "button": "Print",
+      "number": "No.",
+      "row": "#",
+      "sellerSign": "Seller's signature",
+      "buyerSign": "Buyer's signature",
+      "open": "Print"
     }
   }
 }
