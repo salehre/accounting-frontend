@@ -54,3 +54,13 @@ export interface VatPart {
     byRate: Array<{ rate: number; base: number; vat: number }>
 }
 export interface VatReport { from: string | null; to: string | null; sales: VatPart; purchases: VatPart; payable: number }
+
+export interface Quote {
+    id: number; number: number; date: string; validUntil: string | null
+    partyId: number; partyName: string; partyCode: string
+    vatRate: number; grossTotal: number; discountTotal: number; netTotal: number; vatAmount: number; total: number
+    description: string | null; status: 'open' | 'converted' | 'cancelled'; expired: boolean
+    invoiceId: number | null; invoiceNumber: number | null; cancelReason: string | null; lineCount: number
+    lines?: Array<{ productId: number; code: string; name: string; unit: string; qty: string; unitPrice: number; discount: number; net: number }>
+}
+export interface QuoteList { items: Quote[]; page: number; pageSize: number; total: number }

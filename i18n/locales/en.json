@@ -2698,6 +2698,57 @@
       "returns": "Returns",
       "atRate": "Net at {rate}",
       "net": "Net total"
+    },
+    "quotes": {
+      "title": "Quotes",
+      "one": "Quote",
+      "subtitle": "The price you offer a customer. A quote makes no accounting entry and takes nothing out of stock; when the customer agrees it becomes a sales invoice in one click.",
+      "add": "New quote",
+      "allStatuses": "All statuses",
+      "searchPlaceholder": "Search: number, customer or note",
+      "number": "Number",
+      "validUntil": "Valid until",
+      "validUntilHint": "Empty = no expiry date",
+      "empty": "No quotes found.",
+      "invoiceNo": "Invoice {n}",
+      "back": "Back to quotes",
+      "save": "Save quote",
+      "newTitle": "New quote",
+      "newHelp": "Write the products and prices. You can print it and give it to the customer.",
+      "detailTitle": "Quote",
+      "copy": "Copy as new",
+      "status": {
+        "open": "Open",
+        "expired": "Expired",
+        "converted": "Converted",
+        "cancelled": "Cancelled"
+      },
+      "check": {
+        "validBefore": "The valid-until date cannot be before the date of the quote."
+      },
+      "toast": {
+        "created": "Quote {number} saved.",
+        "cancelled": "Quote {number} cancelled.",
+        "converted": "Sales invoice {number} made from the quote."
+      },
+      "cancel": {
+        "button": "Cancel quote",
+        "title": "Cancel quote",
+        "help": "A cancelled quote can no longer become an invoice. Nothing changes in the accounts or the stock.",
+        "confirm": "Cancel the quote",
+        "reasonShort": "Write the reason (at least 3 letters).",
+        "done": "This quote was cancelled. Reason: {reason}"
+      },
+      "convert": {
+        "button": "Make sales invoice",
+        "title": "Make a sales invoice",
+        "help": "A sales invoice is made with the same customer, products, prices and tax. Stock goes down and the accounting entry is made. If there is not enough stock the invoice is not made and the quote stays open.",
+        "confirm": "Make the invoice",
+        "done": "This quote became a sales invoice:"
+      },
+      "expiredNote": "This quote has run out. If the prices still hold you can convert it, otherwise copy it and update the prices.",
+      "noEditNote": "A quote is not edited. To change it, use \"Copy as new\" and cancel the old one.",
+      "printNote": "This sheet is a quote, not an official sales invoice."
     }
   }
 }

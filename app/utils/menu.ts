@@ -40,6 +40,7 @@ export const MENU: MenuItem[] = [
     key: 'invoices', to: '/invoices', icon: 'receipt', permission: 'invoices.read', feature: 'invoices', ready: true,
     children: [
       { label: 'invoices.title', to: '/invoices', icon: 'list' },
+      { label: 'invoices.quotes.title', to: '/invoices/quotes', icon: 'receipt' },
       { label: 'invoices.returns.title', to: '/invoices/returns', icon: 'history' },
       { label: 'invoices.profitReport.title', to: '/invoices/profit', icon: 'trending' },
       { label: 'invoices.vatReport.title', to: '/invoices/vat', icon: 'chart' },
