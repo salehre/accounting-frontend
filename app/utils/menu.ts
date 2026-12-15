@@ -32,6 +32,7 @@ export const MENU: MenuItem[] = [
       { label: 'inventory.warehouse.title', to: '/inventory/warehouses', icon: 'home' },
       { label: 'inventory.doc.title', to: '/inventory/documents', icon: 'receipt' },
       { label: 'inventory.card.title', to: '/inventory/card', icon: 'book' },
+      { label: 'inventory.overview.title', to: '/inventory/overview', icon: 'trending' },
       { label: 'inventory.settings.title', to: '/inventory/settings', icon: 'sliders', permission: 'inventory.manage' },
     ],
   },

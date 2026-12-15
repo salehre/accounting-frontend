@@ -2264,7 +2264,8 @@
       "code": "The code must be 1 to 40 English letters, digits or . _ -",
       "nameRequired": "Enter the name.",
       "nameLong": "The name can be 200 characters at most.",
-      "unitLong": "The unit can be 30 characters at most."
+      "unitLong": "The unit can be 30 characters at most.",
+      "minStock": "Minimum stock must be a number above zero (up to 3 decimals) or left empty."
     },
     "toast": {
       "created": "\"{name}\" was added.",
@@ -2404,6 +2405,30 @@
       "inventoryAccountHint": "The asset account that holds the value of the goods in the warehouses.",
       "accountRequired": "Choose the inventory account.",
       "saved": "Inventory settings were saved."
+    },
+    "minStock": "Minimum stock (optional)",
+    "minStockHint": "When the total stock of this product reaches this number or less, it shows in the \"Low stock\" report. Empty = no alert.",
+    "overview": {
+      "title": "Stock overview",
+      "subtitle": "Value of each warehouse, low-stock products and idle products, right now.",
+      "byWarehouse": "Stock value per warehouse",
+      "totalValue": "Total value",
+      "itemCount": "Products",
+      "share": "Share of total",
+      "noWarehouses": "No warehouse yet.",
+      "lowTitle": "Low stock",
+      "lowHint": "Products whose total stock (all warehouses) is at or below the minimum you set. Set the minimum when editing a product.",
+      "nowQty": "Stock now",
+      "lowEmpty": "No product is low (or no minimum is set on any product).",
+      "idleTitle": "Idle products",
+      "idleHint": "Products with no sale or outgoing stock for {days} days or more. Transfers between warehouses do not count as outgoing.",
+      "idleDays": "Idle for at least (days)",
+      "idleDaysError": "Days must be a number between 1 and 3650.",
+      "idleValue": "Value of idle stock",
+      "lastOut": "Last outgoing",
+      "neverOut": "Never",
+      "days": "Days idle",
+      "idleEmpty": "No idle product found."
     }
   },
   "invoices": {
