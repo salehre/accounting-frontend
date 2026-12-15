@@ -1090,6 +1090,59 @@
       "within30": "Next 30 days",
       "sale": "To receive",
       "purchase": "To pay"
+    },
+    "snapshot": {
+      "title": "Your business at a glance",
+      "failed": "The numbers could not be read.",
+      "noYear": "You have no open fiscal year yet. Create one under \"Fiscal years\" to see the numbers here.",
+      "cash": "Cash and bank balance",
+      "cashHint": "Total of the accounts you chose as cash and banks",
+      "cashNotSet": "You have not said which accounts are your cash and banks.",
+      "setAccounts": "Choose cash and bank accounts",
+      "receivable": "Owed to you by customers",
+      "receivableHint": "Who owes you",
+      "payable": "You owe suppliers",
+      "payableHint": "Whom you owe",
+      "month": "This month's profit",
+      "profit": "Profit (income minus expenses)",
+      "loss": "Loss (expenses above income)",
+      "income": "Income",
+      "expense": "Expenses"
+    },
+    "start": {
+      "title": "Getting started: a few easy steps",
+      "subtitle": "Do these once and the app is ready for daily use.",
+      "hide": "Hide",
+      "show": "Show the getting-started guide",
+      "progress": "{done} of {total} done",
+      "done": "Done",
+      "steps": {
+        "money": {
+          "title": "Choose your cash and bank accounts",
+          "desc": "So your money balance shows on the dashboard and receipts and payments offer only these accounts.",
+          "cta": "Choose accounts"
+        },
+        "party": {
+          "title": "Add your first customer or supplier",
+          "desc": "Enter each contact once; invoices and reports pick them from this list.",
+          "cta": "Add a contact"
+        },
+        "product": {
+          "title": "Define your first product",
+          "desc": "Write its name, unit and sale price so an invoice can pick it in one click.",
+          "cta": "Add a product"
+        },
+        "invoice": {
+          "title": "Issue your first invoice",
+          "desc": "Record a sale or purchase; stock, receivables and payables update by themselves.",
+          "cta": "Create an invoice"
+        },
+        "entry": {
+          "title": "Record your first income or expense",
+          "desc": "Write any money received or paid in seconds; no accounting knowledge needed.",
+          "cta": "Record the first one"
+        }
+      }
     }
   },
   "opening": {

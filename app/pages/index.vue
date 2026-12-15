@@ -2,12 +2,20 @@
 import type { EntryRow, FiscalYear, Paginated } from '~/types/api'
 import type { Cheque, ChequeList, TreasurySummary } from '~/types/treasury'
 import type { Invoice, InvoiceList } from '~/types/invoices'
+import type { DashboardSnapshot } from '~/types/dashboard'
 
 const session = useSessionStore()
 const api = useApi()
 const fmt = useFormat()
 const { t } = useI18n()
 useHead({ title: computed(() => t('menu.dashboard')) })
+
+// ---- the first numbers and the getting-started list
+const canSeeSnapshot = computed(() => session.can('reports.read'))
+const snapshot = ref<DashboardSnapshot | null>(null)
+const snapshotReady = ref(false)
+function onSnapshot(s: DashboardSnapshot | null) { snapshot.value = s; snapshotReady.value = true }
+onMounted(() => { if (!canSeeSnapshot.value) snapshotReady.value = true })
 
 // ---- subscription
 const sub = computed(() => session.features?.subscription ?? null)
@@ -119,6 +127,10 @@ const actions = computed(() => [
       <h1 class="text-2xl font-bold text-slate-900">{{ $t('home.welcome', { name: session.user?.fullName }) }}</h1>
       <p class="mt-1 text-sm text-slate-600">{{ $t('home.subtitle') }}</p>
     </div>
+
+    <GettingStarted :snapshot="snapshot" :snapshot-ready="snapshotReady" />
+
+    <BusinessSnapshot v-if="canSeeSnapshot" @loaded="onSnapshot" />
 
     <div v-if="actions.length" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
       <NuxtLink v-for="a in actions" :key="a.to" :to="a.to"
