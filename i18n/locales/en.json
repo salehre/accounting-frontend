@@ -2674,6 +2674,30 @@
       "qtySold": "Quantity sold",
       "qtyReturned": "Quantity returned",
       "empty": "There are no sales in this period."
+    },
+    "vatReport": {
+      "title": "VAT report",
+      "subtitle": "The tax you collected from customers and the tax you paid on purchases, for the quarterly return.",
+      "quick": "Quick period",
+      "thisSeason": "This quarter",
+      "lastSeason": "Last quarter",
+      "note": "Cancelled invoices are not counted and returns are taken off on their own date. Amounts are without tax.",
+      "collected": "Tax on sales (collected)",
+      "paid": "Tax on purchases (paid)",
+      "payable": "Tax to pay",
+      "credit": "Tax credit",
+      "payableHint": "Tax on sales minus tax on purchases",
+      "creditHint": "Tax on purchases was more than on sales",
+      "sales": "Sales",
+      "purchases": "Purchases",
+      "what": "Item",
+      "count": "Count",
+      "base": "Amount without tax",
+      "tax": "Tax",
+      "invoices": "Invoices",
+      "returns": "Returns",
+      "atRate": "Net at {rate}",
+      "net": "Net total"
     }
   }
 }

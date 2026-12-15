@@ -42,6 +42,7 @@ export const MENU: MenuItem[] = [
       { label: 'invoices.title', to: '/invoices', icon: 'list' },
       { label: 'invoices.returns.title', to: '/invoices/returns', icon: 'history' },
       { label: 'invoices.profitReport.title', to: '/invoices/profit', icon: 'trending' },
+      { label: 'invoices.vatReport.title', to: '/invoices/vat', icon: 'chart' },
       { label: 'invoices.settings.title', to: '/invoices/settings', icon: 'sliders', permission: 'invoices.manage' },
     ],
   },

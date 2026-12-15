@@ -46,3 +46,11 @@ export interface ProfitReport {
     totals: { sales: number; cost: number; profit: number; margin: number | null }
     items: ProfitRow[]
 }
+
+export interface VatPart {
+    invoices: { count: number; base: number; vat: number }
+    returns: { count: number; base: number; vat: number }
+    net: { base: number; vat: number }
+    byRate: Array<{ rate: number; base: number; vat: number }>
+}
+export interface VatReport { from: string | null; to: string | null; sales: VatPart; purchases: VatPart; payable: number }
