@@ -40,7 +40,8 @@
     "treasury": "Treasury",
     "activity": "Activity log",
     "inventory": "Inventory",
-    "invoices": "Invoices"
+    "invoices": "Invoices",
+    "installments": "Installments & loans"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -345,7 +346,27 @@
     "returnLineTwice": "Use each line once.",
     "returnTooMuch": "You can return at most {qty} of this line.",
     "returnRefundMore": "The refund is more than the total of the return.",
-    "invoiceHasReturns": "This invoice has returns: it cannot be cancelled."
+    "invoiceHasReturns": "This invoice has returns: it cannot be cancelled.",
+    "instLoanAccount": "First choose the loan account in the installment settings.",
+    "instInterestExpense": "First choose the interest expense account in the installment settings.",
+    "instInterestIncome": "First choose the interest income account in the installment settings and the receivable account in the invoice settings.",
+    "instInterestDetail": "The interest account cannot be one that needs a detail account.",
+    "instLender": "Choose the lender: the loan account needs one.",
+    "instCustomer": "Choose the customer.",
+    "instInvoice": "Choose a sales invoice of this customer that is not cancelled.",
+    "instCount": "Add between 1 and 360 installments.",
+    "instAmount": "The installment amount must be more than zero.",
+    "instInterestBig": "The interest cannot be more than the installment.",
+    "instDueOrder": "The due dates must be in order and not before the start date.",
+    "instSum": "The installments without their interest must add up to the principal.",
+    "instPlanCancelled": "This plan is cancelled.",
+    "instPaid": "This installment is already paid.",
+    "instNotPaid": "This installment is not paid.",
+    "instNotFound": "Plan or installment not found.",
+    "instBeforeStart": "The date cannot be before the start of the plan.",
+    "instHasPaid": "An installment is already paid: take its payment back first.",
+    "instWhere": "Choose where the money came in.",
+    "instEntry": "This entry was made by an installment plan: handle it from the installments screen."
   },
   "detail": {
     "subtitle": "Customers, suppliers, banks, cash boxes and cost centers. Entries attach them to accounts that require a detail account.",
@@ -2749,6 +2770,182 @@
       "expiredNote": "This quote has run out. If the prices still hold you can convert it, otherwise copy it and update the prices.",
       "noEditNote": "A quote is not edited. To change it, use \"Copy as new\" and cancel the old one.",
       "printNote": "This sheet is a quote, not an official sales invoice."
+    }
+  },
+  "installments": {
+    "title": "Installments & loans",
+    "subtitle": "The loans you must repay and the installments your customers owe you, in one place.",
+    "howTo": "How it works: use \"New plan\" to make a loan or an installment sale and write its installment table. When an installment is paid or received, press its button and the accounting entry is made for you. If you pressed by mistake, \"Take back\" cancels the payment.",
+    "add": "New plan",
+    "back": "← Back to installments & loans",
+    "view": "View",
+    "planNo": "Plan no. {n}",
+    "kind": {
+      "loan": "Loan received",
+      "sale": "Installment sale"
+    },
+    "kindHelp": {
+      "loan": "Money you borrowed and pay back in installments (a bank loan, for example).",
+      "sale": "A customer who pays you what they owe in installments."
+    },
+    "allKinds": "All kinds",
+    "allStatuses": "All statuses",
+    "status": {
+      "active": "Running",
+      "overdue": "Overdue",
+      "settled": "Settled",
+      "cancelled": "Cancelled"
+    },
+    "state": {
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "unpaid": "Waiting"
+    },
+    "searchPlaceholder": "Search title, number or person",
+    "empty": "No plan yet.",
+    "col": {
+      "title": "Title",
+      "kind": "Kind",
+      "progress": "Progress",
+      "remaining": "Remaining",
+      "nextDue": "Next installment",
+      "status": "Status"
+    },
+    "progress": "{paid} of {count}",
+    "overdueCount": "{n} overdue",
+    "summary": {
+      "loanHead": "Loan installments (you pay)",
+      "saleHead": "Customer installments (you receive)",
+      "overdue": "Overdue",
+      "soon": "Next 30 days",
+      "count": "{n} installments"
+    },
+    "new": {
+      "title": "New installment plan",
+      "help": "Write the title and the amount, make the installments with \"Make table\", then change any row you like.",
+      "planTitle": "Title",
+      "planTitleHint": {
+        "loan": "For example: Bank loan",
+        "sale": "For example: Fridge sale"
+      },
+      "party": {
+        "loan": "Lender (optional)",
+        "sale": "Customer"
+      },
+      "principal": "Principal",
+      "principalHint": {
+        "loan": "The amount you borrowed, without interest.",
+        "sale": "What the customer owes, without the interest of the installments."
+      },
+      "startDate": "Start date",
+      "receiveNow": "The loan money has just come into my account",
+      "receiveNowHint": "When on, the money coming into your cash or bank account is recorded too. Turn it off if the loan is already in your books.",
+      "moneyAccount": "Which cash or bank account did the money come into?",
+      "note": "Note (optional)",
+      "save": "Save plan",
+      "notReady": {
+        "loan": "First choose the loan account in the installment settings.",
+        "sale": "First choose the invoice accounts in the invoice settings."
+      },
+      "goSettings": "Go to settings"
+    },
+    "generator": {
+      "title": "Make the installment table",
+      "help": "The principal and the total interest are shared equally between the installments, one month apart. You can change any number afterwards.",
+      "count": "Number of installments",
+      "firstDue": "First due date",
+      "interest": "Total interest",
+      "interestHint": "The interest of all installments together (leave empty if none).",
+      "make": "Make table",
+      "remake": "Make the table again"
+    },
+    "table": {
+      "no": "No.",
+      "due": "Due date",
+      "amount": "Installment",
+      "interest": "Interest",
+      "principal": "Principal",
+      "add": "Add installment",
+      "remove": "Remove installment"
+    },
+    "totals": {
+      "principal": "Principal total",
+      "interest": "Interest total",
+      "sum": "Total of installments",
+      "match": "The principal of the installments equals the principal.",
+      "diff": "The principal of the installments differs from the principal by {n}."
+    },
+    "check": {
+      "titleRequired": "Write the title.",
+      "partyRequired": "Choose the customer.",
+      "lenderRequired": "Choose the lender: your loan account needs one.",
+      "principalRequired": "Enter the principal.",
+      "startRequired": "Choose the start date.",
+      "moneyRequired": "Choose the cash or bank account.",
+      "countInvalid": "The number of installments must be between 1 and 360.",
+      "firstDueRequired": "Choose the first due date.",
+      "noRows": "Make the installment table first.",
+      "amountRequired": "Enter the installment amount.",
+      "interestTooBig": "The interest cannot be more than the installment.",
+      "dueOrder": "The due dates must be in order and not before the start date.",
+      "principalMismatch": "The installments without their interest must add up to the principal."
+    },
+    "detail": {
+      "title": "Installment plan",
+      "principal": "Principal",
+      "interestTotal": "Total interest",
+      "paid": "Paid",
+      "remaining": "Remaining",
+      "action": "Action",
+      "pay": {
+        "loan": "Pay",
+        "sale": "Receive"
+      },
+      "undo": "Take back",
+      "entry": "Entry",
+      "cancelled": "This plan is cancelled. Reason: {reason}",
+      "settled": "Every installment of this plan is paid: the plan is settled."
+    },
+    "pay": {
+      "title": "Record an installment",
+      "help": {
+        "loan": "You paid installment {n}. Its principal reduces the loan, its interest becomes an expense and the money leaves your cash or bank account.",
+        "sale": "The customer paid installment {n}. Its principal reduces what they owe, its interest becomes income and the money enters your cash or bank account."
+      },
+      "date": "Date",
+      "money": "Cash or bank account",
+      "confirm": "Record"
+    },
+    "undo": {
+      "title": "Take back a payment",
+      "help": "The payment of installment {n} is cancelled: its entry is cancelled by a reversing entry and the installment is \"Waiting\" again.",
+      "confirm": "Take back"
+    },
+    "cancel": {
+      "button": "Cancel plan",
+      "title": "Cancel the plan",
+      "help": "Only a plan with no installment paid can be cancelled. If the loan money was recorded, its entry is reversed too.",
+      "reason": "Reason",
+      "reasonShort": "Write the reason (at least three letters).",
+      "confirm": "Cancel plan"
+    },
+    "toast": {
+      "created": "Plan no. {number} saved.",
+      "paid": "Installment {n} recorded.",
+      "undone": "Installment {n} taken back.",
+      "cancelled": "The plan is cancelled."
+    },
+    "settings": {
+      "title": "Installment settings",
+      "subtitle": "The accounts the installment entries are recorded in.",
+      "saved": "Settings saved.",
+      "loanPayableAccountId": "Loans received account",
+      "loanPayableAccountIdHint": "The liability account the loans sit in (for example \"Bank loans\").",
+      "interestExpenseAccountId": "Loan interest expense account",
+      "interestExpenseAccountIdHint": "The interest you pay to the lender is recorded as an expense.",
+      "interestIncomeAccountId": "Installment interest income account",
+      "interestIncomeAccountIdHint": "The interest you charge installment customers is recorded as income.",
+      "receivableNote": "The customers' receivable account is chosen in the invoice settings; installment sales use the same one."
     }
   }
 }
