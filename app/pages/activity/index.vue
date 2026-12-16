@@ -1,6 +1,6 @@
 <script setup lang="ts">
 interface Row {
-  id: number; userId: number | null; userName: string; resource: string; action: string
+  id: number; source: 'activity' | 'login'; userId: number | null; userName: string; resource: string; action: string
   targetId: string | null; method: string; status: number; ip: string | null; fields: string[]; createdAt: string
 }
 
@@ -28,6 +28,7 @@ const actionLabel = (a: string, r: string) => {
 }
 const fieldLabel = (f: string) => (te(`activity.field.${f}`) ? t(`activity.field.${f}`) : f)
 const fieldsText = (list: string[]) => list.map(fieldLabel).join('، ')
+const failed = (r: Row) => r.status >= 400
 const when = (iso: string) => fmt.moment(iso)
 
 const userOptions = computed(() => [{ value: '', label: t('activity.allUsers') }, ...data.value.users.map((u) => ({ value: String(u.userId), label: u.userName }))])
@@ -89,12 +90,12 @@ watch(page, () => { void load() })
             <td v-for="(w, c) in ['8rem', '6rem', '60%', '6rem', '5rem']" :key="c" class="px-4 py-3.5"><div class="h-4 rounded bg-slate-200" :class="c > 0 ? 'mx-auto' : ''" :style="{ width: w }" /></td>
           </tr>
         </template>
-        <tr v-for="r in data.items" v-else :key="r.id">
+        <tr v-for="r in data.items" v-else :key="`${r.source}-${r.id}`">
           <td class="px-4 py-3.5 whitespace-nowrap text-slate-600">{{ when(r.createdAt) }}</td>
           <td class="px-4 py-3.5 font-medium">{{ r.userName }}</td>
           <td class="px-4 py-3.5">
-            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">{{ actionLabel(r.action, r.resource) }}</span>
-            {{ resourceLabel(r.resource) }}
+            <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="failed(r) ? 'bg-red-50 text-red-700' : r.resource === 'session' ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'">{{ actionLabel(r.action, r.resource) }}</span>
+            <template v-if="r.resource !== 'session'">{{ resourceLabel(r.resource) }}</template>
             <span v-if="r.targetId" class="text-xs text-slate-400" dir="ltr">#{{ r.targetId }}</span>
           </td>
           <td class="px-4 py-3.5 text-xs text-slate-500">{{ fieldsText(r.fields) }}</td>

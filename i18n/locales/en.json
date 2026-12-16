@@ -2153,7 +2153,7 @@
     }
   },
   "activity": {
-    "subtitle": "Every change the users of this company make is written here; only the names of the fields are kept, never their values.",
+    "subtitle": "Every change the users of this company make and every sign-in is written here; the values of the fields are not kept, only their names.",
     "user": "User",
     "allUsers": "All users",
     "area": "Area",
@@ -2186,7 +2186,8 @@
       "users": "User",
       "roles": "Role",
       "auth": "Account",
-      "support": "Support"
+      "support": "Support",
+      "session": "Sign-in"
     },
     "action": {
       "create": "Created",
@@ -2224,7 +2225,8 @@
       "bounce": "Bounce",
       "login": "Sign in",
       "token": "Token issued",
-      "money-accounts": "Set money accounts"
+      "money-accounts": "Set money accounts",
+      "login_failed": "Failed sign-in (wrong password)"
     },
     "field": {
       "body": "Message text",
