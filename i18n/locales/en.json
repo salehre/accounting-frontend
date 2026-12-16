@@ -1164,6 +1164,14 @@
           "cta": "Record the first one"
         }
       }
+    },
+    "installments": {
+      "title": "Installments & loans coming up",
+      "empty": "No open installments.",
+      "loan": "Loans (you pay)",
+      "sale": "Customers (you receive)",
+      "overdueOf": "overdue, {n} installments",
+      "soon": "Next 30 days"
     }
   },
   "opening": {

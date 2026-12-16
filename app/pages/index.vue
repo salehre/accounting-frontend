@@ -3,6 +3,7 @@ import type { EntryRow, FiscalYear, Paginated } from '~/types/api'
 import type { Cheque, ChequeList, TreasurySummary } from '~/types/treasury'
 import type { Invoice, InvoiceList } from '~/types/invoices'
 import type { DashboardSnapshot } from '~/types/dashboard'
+import InstallmentsDue from "~/components/dashboard/InstallmentsDue.vue";
 
 const session = useSessionStore()
 const api = useApi()
@@ -97,6 +98,7 @@ const dueCounts = computed(() => {
 })
 
 // ---- invoices that still wait for money (overdue and the next 30 days)
+const canSeeInstallments = computed(() => session.can('installments.read') && session.hasFeature('installments'))
 const canSeeInvDues = computed(() => session.can('invoices.read') && session.hasFeature('invoices'))
 const invDues = ref<InvoiceList | null>(null)
 const invDueFailed = ref(false)
@@ -336,6 +338,9 @@ const actions = computed(() => [
         </template>
       </template>
     </section>
+
+    <!-- installments and loans that fall due -->
+    <InstallmentsDue v-if="canSeeInstallments" />
 
     <!-- recent entries -->
     <section v-if="canReadEntries && recent && recent.length" class="rounded-xl bg-surface">
