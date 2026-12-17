@@ -862,7 +862,8 @@
     "bank": "Bank reconciliation",
     "treasury": "Treasury",
     "inventory": "Inventory",
-    "invoices": "Invoices"
+    "invoices": "Invoices",
+    "installments": "Installments & loans"
   },
   "perm": {
     "accounts_read": {
@@ -944,6 +945,14 @@
     "invoices_manage": {
       "name": "Manage invoices",
       "hint": "Issue and cancel invoices and set the invoice accounts (journal entry and stock are automatic)"
+    },
+    "installments_read": {
+      "name": "View installments & loans",
+      "hint": "See installment plans, loans and due dates"
+    },
+    "installments_manage": {
+      "name": "Manage installments & loans",
+      "hint": "Make and cancel plans, record and take back installment payments and change the settings (accounting entry made automatically)"
     }
   },
   "yearEnd": {
@@ -1323,7 +1332,8 @@
       "treasury_petty": "Treasury: petty cash",
       "quick_entry": "Quick income and expense",
       "inventory": "Products and warehouses",
-      "invoices": "Sales and purchase invoices"
+      "invoices": "Sales and purchase invoices",
+      "installments": "Installments & loans"
     },
     "limit": {
       "users": "Maximum active users"
@@ -2187,7 +2197,12 @@
       "roles": "Role",
       "auth": "Account",
       "support": "Support",
-      "session": "Sign-in"
+      "session": "Sign-in",
+      "invoices": "Invoice",
+      "quotes": "Quote",
+      "installments": "Installments & loans",
+      "inventory": "Inventory",
+      "quick": "Quick entry"
     },
     "action": {
       "create": "Created",
@@ -2226,7 +2241,14 @@
       "login": "Sign in",
       "token": "Token issued",
       "money-accounts": "Set money accounts",
-      "login_failed": "Failed sign-in (wrong password)"
+      "login_failed": "Failed sign-in (wrong password)",
+      "returns": "Record return",
+      "convert": "Convert to invoice",
+      "pay": "Record installment",
+      "undo": "Take back payment",
+      "documents": "Record stock document",
+      "products": "Define product",
+      "warehouses": "Define warehouse"
     },
     "field": {
       "body": "Message text",
@@ -2313,7 +2335,16 @@
       "jobTitle": "Job title",
       "cheques_receivable": "Cheques receivable account",
       "cheques_in_collection": "Cheques in collection account",
-      "cheques_payable": "Cheques payable account"
+      "cheques_payable": "Cheques payable account",
+      "partyId": "Party",
+      "principal": "Principal",
+      "receiveNow": "Loan received now",
+      "moneyAccountId": "Cash / bank",
+      "invoiceId": "Invoice",
+      "installments": "Installment table",
+      "loanPayableAccountId": "Loans account",
+      "interestExpenseAccountId": "Interest expense account",
+      "interestIncomeAccountId": "Interest income account"
     },
     "actionOn": {
       "support": {
@@ -2324,6 +2355,17 @@
       "cheques": {
         "clear": "Collected",
         "return": "Returned to owner"
+      },
+      "installments": {
+        "pay": "Record installment payment/receipt",
+        "undo": "Take back installment payment",
+        "settings": "Change installment accounts"
+      },
+      "quotes": {
+        "cancel": "Cancel quote"
+      },
+      "invoices": {
+        "cancel": "Cancel invoice"
       }
     }
   },

@@ -862,7 +862,8 @@
     "bank": "مطابقت بانکی",
     "treasury": "خزانه‌داری",
     "inventory": "کالا و انبار",
-    "invoices": "فاکتور"
+    "invoices": "فاکتور",
+    "installments": "اقساط و وام"
   },
   "perm": {
     "accounts_read": {
@@ -944,6 +945,14 @@
     "invoices_manage": {
       "name": "مدیریت فاکتورها",
       "hint": "صدور و ابطال فاکتور و تنظیم حساب‌های فاکتور (سند حسابداری و سند انبار خودکار)"
+    },
+    "installments_read": {
+      "name": "مشاهده اقساط و وام",
+      "hint": "دیدن طرح‌های اقساط، وام‌ها و سررسیدها"
+    },
+    "installments_manage": {
+      "name": "مدیریت اقساط و وام",
+      "hint": "ساخت و ابطال طرح، ثبت و برگرداندن پرداخت قسط و تغییر تنظیمات (سند حسابداری خودکار)"
     }
   },
   "yearEnd": {
@@ -1323,7 +1332,8 @@
       "treasury_petty": "خزانه‌داری: تنخواه",
       "quick_entry": "ثبت سریع درآمد و هزینه",
       "inventory": "کالا و انبار",
-      "invoices": "فاکتور خرید و فروش"
+      "invoices": "فاکتور خرید و فروش",
+      "installments": "اقساط و وام"
     },
     "limit": {
       "users": "حداکثر کاربران فعال"
@@ -2187,7 +2197,12 @@
       "roles": "نقش",
       "auth": "حساب کاربری",
       "support": "پشتیبانی",
-      "session": "ورود به سیستم"
+      "session": "ورود به سیستم",
+      "invoices": "فاکتور",
+      "quotes": "پیش‌فاکتور",
+      "installments": "اقساط و وام",
+      "inventory": "انبار",
+      "quick": "ثبت سریع"
     },
     "action": {
       "create": "ایجاد",
@@ -2226,7 +2241,14 @@
       "login": "ورود",
       "token": "دریافت توکن",
       "money-accounts": "تعیین حساب‌های پول",
-      "login_failed": "ورود ناموفق (رمز اشتباه)"
+      "login_failed": "ورود ناموفق (رمز اشتباه)",
+      "returns": "ثبت برگشتی",
+      "convert": "تبدیل به فاکتور",
+      "pay": "ثبت قسط",
+      "undo": "برگرداندن پرداخت",
+      "documents": "ثبت سند انبار",
+      "products": "تعریف کالا",
+      "warehouses": "تعریف انبار"
     },
     "field": {
       "body": "متن پیام",
@@ -2313,7 +2335,16 @@
       "jobTitle": "سمت",
       "cheques_receivable": "حساب چک‌های دریافتنی",
       "cheques_in_collection": "حساب چک‌های در جریان وصول",
-      "cheques_payable": "حساب چک‌های پرداختنی"
+      "cheques_payable": "حساب چک‌های پرداختنی",
+      "partyId": "طرف حساب",
+      "principal": "مبلغ اصلی",
+      "receiveNow": "دریافت وام همین حالا",
+      "moneyAccountId": "صندوق / بانک",
+      "invoiceId": "فاکتور",
+      "installments": "جدول اقساط",
+      "loanPayableAccountId": "حساب وام‌ها",
+      "interestExpenseAccountId": "حساب هزینه‌ی سود",
+      "interestIncomeAccountId": "حساب درآمد سود"
     },
     "actionOn": {
       "support": {
@@ -2324,6 +2355,17 @@
       "cheques": {
         "clear": "وصول",
         "return": "عودت"
+      },
+      "installments": {
+        "pay": "ثبت پرداخت/دریافت قسط",
+        "undo": "برگرداندن پرداخت قسط",
+        "settings": "تغییر حساب‌های اقساط"
+      },
+      "quotes": {
+        "cancel": "ابطال پیش‌فاکتور"
+      },
+      "invoices": {
+        "cancel": "ابطال فاکتور"
       }
     }
   },
