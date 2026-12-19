@@ -94,9 +94,13 @@ watch(page, () => { void load() })
           <td class="px-4 py-3.5 whitespace-nowrap text-slate-600">{{ when(r.createdAt) }}</td>
           <td class="px-4 py-3.5 font-medium">{{ r.userName }}</td>
           <td class="px-4 py-3.5">
-            <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="failed(r) ? 'bg-red-50 text-red-700' : r.resource === 'session' ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'">{{ actionLabel(r.action, r.resource) }}</span>
-            <template v-if="r.resource !== 'session'">{{ resourceLabel(r.resource) }}</template>
-            <span v-if="r.targetId" class="text-xs text-slate-400" dir="ltr">#{{ r.targetId }}</span>
+            <div class="flex flex-col items-start gap-1">
+              <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="failed(r) ? 'bg-red-50 text-red-700' : r.resource === 'session' ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'">{{ actionLabel(r.action, r.resource) }}</span>
+              <span v-if="r.resource !== 'session' || r.targetId" class="flex items-center gap-1.5">
+                <template v-if="r.resource !== 'session'">{{ resourceLabel(r.resource) }}</template>
+                <span v-if="r.targetId" class="text-xs text-slate-400" dir="ltr">#{{ r.targetId }}</span>
+              </span>
+            </div>
           </td>
           <td class="px-4 py-3.5 text-xs text-slate-500">{{ fieldsText(r.fields) }}</td>
           <td class="px-4 py-3.5 text-xs text-slate-500" dir="ltr">{{ r.ip }}</td>

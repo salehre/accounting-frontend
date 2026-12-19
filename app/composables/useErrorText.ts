@@ -10,6 +10,7 @@ const PATTERNS: Array<[RegExp, string, ((m: RegExpMatchArray, date: (d: string) 
   [/^The parent account is disabled/, 'serverMsg.parentDisabled'],
   [/^Only level 3 accounts can require/, 'serverMsg.onlyLevel3Detail'],
   [/^The code must start with the parent code \((.+?)\)/, 'serverMsg.codeFollowsParent', (m) => ({ code: m[1]! })],
+  [/^The code "(.+?)" is reserved for the system/, 'serverMsg.reservedCode', (m) => ({ code: m[1]! })],
   [/has already been taken/, 'serverMsg.taken'],
   [/^Nothing to update/, 'serverMsg.nothingToUpdate'],
   [/^Ticket not found/, 'support.notFound'],

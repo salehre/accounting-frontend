@@ -366,7 +366,8 @@
     "instBeforeStart": "The date cannot be before the start of the plan.",
     "instHasPaid": "An installment is already paid: take its payment back first.",
     "instWhere": "Choose where the money came in.",
-    "instEntry": "This entry was made by an installment plan: handle it from the installments screen."
+    "instEntry": "This entry was made by an installment plan: handle it from the installments screen.",
+    "reservedCode": "The code \"{code}\" is reserved for the system: choose another one."
   },
   "detail": {
     "subtitle": "Customers, suppliers, banks, cash boxes and cost centers. Entries attach them to accounts that require a detail account.",
@@ -1556,7 +1557,8 @@
       "invalid_value": "The value is not valid.",
       "override_unknown": "This feature or limit does not exist.",
       "plan_in_use": "A company is still on this plan. Move them to another plan first.",
-      "plan_protected": "The \"full\" plan cannot be deleted."
+      "plan_protected": "The \"full\" plan cannot be deleted.",
+      "reserved_code": "This code is reserved for the system (like api, admin, www): choose another one."
     },
     "access": {
       "title": "Features and limits of this company",

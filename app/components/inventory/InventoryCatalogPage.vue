@@ -124,7 +124,7 @@ async function doDelete() {
             <th class="px-4 py-3 font-medium">{{ $t('inventory.salePrice') }}</th>
           </template>
           <th class="px-4 py-3 font-medium">{{ $t('inventory.status') }}</th>
-          <th v-if="canManage" class="px-4 py-3 font-medium">{{ $t('inventory.actions') }}</th>
+          <th v-if="canManage" class="w-1 whitespace-nowrap px-4 py-3 text-end font-medium">{{ $t('inventory.actions') }}</th>
         </tr>
         </thead>
         <tbody>
@@ -144,10 +144,10 @@ async function doDelete() {
               <span class="rounded px-1.5 py-0.5 text-[11px] whitespace-nowrap" :class="i.isActive ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-500'">{{ i.isActive ? $t('inventory.active') : $t('inventory.inactive') }}</span>
             </td>
             <td v-if="canManage" class="px-4 py-2.5">
-              <div class="flex flex-wrap items-center justify-center gap-3 text-sm">
-                <button type="button" class="text-indigo-700 hover:underline" @click="edit(i)">{{ $t('common.edit') }}</button>
-                <button type="button" class="text-slate-600 hover:underline" :disabled="busyId === i.id" @click="setActive(i, !i.isActive)">{{ i.isActive ? $t('inventory.disable') : $t('inventory.enable') }}</button>
-                <button type="button" class="text-red-600 hover:underline" @click="askDelete(i)">{{ $t('common.delete') }}</button>
+              <div class="flex items-center justify-end gap-1 text-slate-500">
+                <button type="button" class="rounded p-1.5 hover:bg-slate-100 text-amber-600 hover:text-amber-800 disabled:opacity-50" :title="i.isActive ? $t('inventory.disable') : $t('inventory.enable')" :aria-label="i.isActive ? $t('inventory.disable') : $t('inventory.enable')" :disabled="busyId === i.id" @click="setActive(i, !i.isActive)"><AppIcon name="power" /></button>
+                <button type="button" class="rounded p-1.5 hover:bg-slate-100 text-indigo-700 hover:text-indigo-900" :title="$t('common.edit')" :aria-label="$t('common.edit')" @click="edit(i)"><AppIcon name="edit" /></button>
+                <button type="button" class="rounded p-1.5 hover:bg-slate-100 text-red-600 hover:text-red-800" :title="$t('common.delete')" :aria-label="$t('common.delete')" @click="askDelete(i)"><AppIcon name="trash" /></button>
               </div>
             </td>
           </tr>
