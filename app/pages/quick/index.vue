@@ -244,20 +244,20 @@ async function doCancel() {
 
       <div class="grid grid-cols-2 gap-2" role="group" :aria-label="$t('quick.form.kind')">
         <button type="button" class="h-11 rounded-lg border text-sm font-semibold transition"
-                :class="kind === 'income' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-surface text-slate-700 hover:bg-slate-50'"
+                :class="kind === 'income' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300 bg-surface text-slate-700 hover:bg-slate-50'"
                 :aria-pressed="kind === 'income'" @click="kind = 'income'">{{ $t('quick.kind.income') }}</button>
         <button type="button" class="h-11 rounded-lg border text-sm font-semibold transition"
-                :class="kind === 'expense' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-surface text-slate-700 hover:bg-slate-50'"
+                :class="kind === 'expense' ? 'border-rose-600 bg-rose-600 text-white' : 'border-slate-300 bg-surface text-slate-700 hover:bg-slate-50'"
                 :aria-pressed="kind === 'expense'" @click="kind = 'expense'">{{ $t('quick.kind.expense') }}</button>
       </div>
 
       <AppAlert v-if="noCategories" kind="warning">
         {{ $t(`quick.setup.noCategory.${kind}`) }}
-        <NuxtLink to="/settings/accounting" class="underline">{{ $t('menu.accountingSettings') }}</NuxtLink>
+        <AppAlertLink to="/settings/accounting">{{ $t('menu.accountingSettings') }}</AppAlertLink>
       </AppAlert>
       <AppAlert v-if="noMoney" kind="warning">
         {{ $t('quick.setup.noMoney') }}
-        <NuxtLink to="/settings/accounting" class="underline">{{ $t('menu.accountingSettings') }}</NuxtLink>
+        <AppAlertLink to="/settings/accounting">{{ $t('menu.accountingSettings') }}</AppAlertLink>
       </AppAlert>
 
       <div class="grid gap-4 sm:grid-cols-2">

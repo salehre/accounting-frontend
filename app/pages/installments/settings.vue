@@ -77,7 +77,7 @@ async function save() {
         <p v-else class="mt-1 text-xs text-slate-500">{{ $t(`installments.settings.${f}Hint`) }}</p>
       </div>
       <AppAlert :kind="settings.receivableAccountId === null ? 'warning' : 'info'">
-        {{ $t('installments.settings.receivableNote') }} <NuxtLink to="/invoices/settings" class="underline">{{ $t('invoices.settings.title') }}</NuxtLink>
+        {{ $t('installments.settings.receivableNote') }} <AppAlertLink to="/invoices/settings">{{ $t('invoices.settings.title') }}</AppAlertLink>
       </AppAlert>
       <div v-if="canManage" class="flex justify-end"><AppButton type="submit" :loading="saving">{{ $t('common.save') }}</AppButton></div>
     </form>

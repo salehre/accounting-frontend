@@ -159,7 +159,7 @@ async function submit() {
       </div>
       <AppAlert v-if="notReady" kind="warning">
         {{ $t(`installments.new.notReady.${kind}`) }}
-        <NuxtLink :to="kind === 'loan' ? '/installments/settings' : '/invoices/settings'" class="underline">{{ $t('installments.new.goSettings') }}</NuxtLink>
+        <AppAlertLink :to="kind === 'loan' ? '/installments/settings' : '/invoices/settings'">{{ $t('installments.new.goSettings') }}</AppAlertLink>
       </AppAlert>
 
       <div class="grid gap-4 md:grid-cols-2">

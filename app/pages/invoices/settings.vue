@@ -84,7 +84,7 @@ async function save() {
     <form v-if="settings" class="space-y-5 rounded-xl bg-surface p-4 sm:p-5" novalidate @submit.prevent="save">
       <ErrorToast v-if="formError" :message="formError" />
       <AppAlert v-if="settings.inventoryAccountId === null" kind="warning">
-        {{ $t('invoices.settings.noInventory') }} <NuxtLink to="/inventory/settings" class="underline">{{ $t('inventory.settings.title') }}</NuxtLink>
+        {{ $t('invoices.settings.noInventory') }} <AppAlertLink to="/inventory/settings">{{ $t('inventory.settings.title') }}</AppAlertLink>
       </AppAlert>
 
       <div v-for="[f, needsDetail] in FIELDS" :key="f">

@@ -68,16 +68,16 @@ onMounted(() => { void run() })
       <p class="mt-1 text-sm text-slate-600">{{ $t('invoices.profitReport.subtitle') }}</p>
     </div>
 
-    <form class="flex flex-wrap items-end gap-3 rounded-xl bg-surface p-4" novalidate @submit.prevent="run()">
+    <form class="grid items-end gap-3 rounded-xl bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[auto_11rem_11rem_minmax(0,1fr)_auto]" novalidate @submit.prevent="run()">
       <div class="flex gap-2" role="group" :aria-label="$t('invoices.profitReport.groupBy')">
-        <button v-for="g in (['product', 'party'] as const)" :key="g" type="button" class="rounded-lg border px-4 py-2 text-sm transition"
+        <button v-for="g in (['product', 'party'] as const)" :key="g" type="button" class="h-10.5 rounded-lg border px-4 text-sm transition"
                 :class="groupBy === g ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-800' : 'border-slate-300 text-slate-700 hover:bg-slate-50'"
                 :aria-pressed="groupBy === g" @click="groupBy = g">{{ $t(`invoices.profitReport.by.${g}`) }}</button>
       </div>
-      <div class="w-44"><DateInput v-model="from" :label="$t('reports.from')" :error="errs.dateFrom" /></div>
-      <div class="w-44"><DateInput v-model="to" :label="$t('reports.to')" :error="errs.dateTo" /></div>
-      <div class="min-w-48 flex-1 sm:max-w-xs"><AppInput v-model="search" :label="$t('invoices.profitReport.search')" /></div>
-      <AppButton type="submit" :loading="loading">{{ $t('reports.show') }}</AppButton>
+      <div><DateInput v-model="from" :label="$t('reports.from')" :error="errs.dateFrom" /></div>
+      <div><DateInput v-model="to" :label="$t('reports.to')" :error="errs.dateTo" /></div>
+      <div><AppInput v-model="search" :label="$t('invoices.profitReport.search')" /></div>
+      <AppButton type="submit" class="h-10.5 min-w-32" :loading="loading">{{ $t('reports.show') }}</AppButton>
     </form>
 
     <ErrorToast v-if="error" :message="error" />

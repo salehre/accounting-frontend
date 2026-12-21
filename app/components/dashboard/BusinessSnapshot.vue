@@ -77,7 +77,7 @@ const profitText = computed(() => (data.value?.month && data.value.month.profit 
         </template>
         <template v-else>
           <div class="mt-1 text-sm text-slate-600">{{ $t('dashboard.snapshot.cashNotSet') }}</div>
-          <NuxtLink v-if="canPickAccounts" to="/treasury/vouchers/accounts" class="mt-1 inline-block text-xs text-indigo-700 hover:underline">{{ $t('dashboard.snapshot.setAccounts') }}</NuxtLink>
+          <AppAlertLink v-if="canPickAccounts" to="/treasury/vouchers/accounts" tone="indigo" class="mt-1 ms-0!">{{ $t('dashboard.snapshot.setAccounts') }}</AppAlertLink>
         </template>
       </div>
 

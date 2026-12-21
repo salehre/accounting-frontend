@@ -164,7 +164,7 @@ async function doCancel() {
     <template v-if="inv">
       <AppAlert v-if="inv.status === 'cancelled'" kind="warning">
         {{ $t('invoices.cancel.done', { reason: inv.cancelReason ?? '' }) }}
-        <NuxtLink v-if="inv.reversalEntryId" :to="`/entries/${inv.reversalEntryId}`" class="underline">{{ $t('invoices.cancel.reversal') }}</NuxtLink>
+        <AppAlertLink v-if="inv.reversalEntryId" :to="`/entries/${inv.reversalEntryId}`">{{ $t('invoices.cancel.reversal') }}</AppAlertLink>
       </AppAlert>
 
       <div class="grid gap-3 rounded-xl bg-surface p-4 text-sm sm:grid-cols-4">

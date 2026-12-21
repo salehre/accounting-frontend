@@ -147,7 +147,7 @@ function removeLine(i: number) { if (lines.value.length > 1) lines.value.splice(
     <form v-else-if="!loadError" class="space-y-5 rounded-xl bg-surface p-4 sm:p-5" novalidate @submit.prevent="submit">
       <ErrorToast v-if="formError" :message="formError" />
       <AppAlert v-if="noInventoryAccount" kind="warning">
-        {{ $t('inventory.check.noInventoryAccount') }} <NuxtLink to="/inventory/settings" class="underline">{{ $t('inventory.settings.title') }}</NuxtLink>
+        {{ $t('inventory.check.noInventoryAccount') }} <AppAlertLink to="/inventory/settings">{{ $t('inventory.settings.title') }}</AppAlertLink>
       </AppAlert>
 
       <div class="flex flex-wrap gap-2" role="group" :aria-label="$t('inventory.doc.kindLabel')">

@@ -2642,7 +2642,8 @@
       "zeroTotal": "The invoice total must be more than zero.",
       "paidMore": "The paid amount is more than the invoice total.",
       "moneyRequired": "Choose the cash or bank account.",
-      "settingsMissing": "The accounts needed for this invoice are not chosen yet in the invoice settings."
+      "settingsMissing": "The accounts needed for this invoice are not chosen yet in the invoice settings.",
+      "dateBeforeInvoice": "The date cannot be earlier than the invoice date ({date})."
     },
     "cancel": {
       "button": "Cancel invoice",

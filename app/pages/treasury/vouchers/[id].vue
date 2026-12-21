@@ -119,7 +119,7 @@ async function cancel() {
 
       <AppAlert v-if="voucher.status === 'cancelled'">
         {{ $t('treasury.vouchers.cancelledNote', { reason: voucher.cancelReason ?? '' }) }}
-        <NuxtLink v-if="voucher.reversalEntryId && session.can('entries.read')" :to="`/entries/${voucher.reversalEntryId}`" class="underline">{{ $t('treasury.entryNo', { n: fmt.money(voucher.reversalNumber) }) }}</NuxtLink>
+        <AppAlertLink v-if="voucher.reversalEntryId && session.can('entries.read')" :to="`/entries/${voucher.reversalEntryId}`">{{ $t('treasury.entryNo', { n: fmt.money(voucher.reversalNumber) }) }}</AppAlertLink>
       </AppAlert>
 
       <section class="grid gap-x-8 gap-y-3 rounded-xl bg-surface p-5 text-sm sm:grid-cols-2">

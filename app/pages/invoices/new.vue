@@ -153,7 +153,7 @@ void locale
     <form v-if="options" class="space-y-5 rounded-xl bg-surface p-4 sm:p-5" novalidate @submit.prevent="submit">
       <ErrorToast v-if="formError" :message="formError" />
       <AppAlert v-if="missing.length" kind="warning">
-        {{ $t('invoices.check.settingsMissing') }} <NuxtLink to="/invoices/settings" class="underline">{{ $t('invoices.settings.title') }}</NuxtLink>
+        {{ $t('invoices.check.settingsMissing') }} <AppAlertLink to="/invoices/settings">{{ $t('invoices.settings.title') }}</AppAlertLink>
       </AppAlert>
 
       <div class="flex flex-wrap gap-2" role="group" :aria-label="$t('invoices.type')">

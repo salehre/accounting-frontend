@@ -257,7 +257,7 @@ async function save(post: boolean) {
       </div>
     </div>
     <AppAlert v-else-if="years.length === 0" kind="warning">
-      {{ $t('entries.form.noOpenYear') }} <NuxtLink to="/fiscal-years" class="underline">{{ $t('menu.fiscalYears') }}</NuxtLink>
+      {{ $t('entries.form.noOpenYear') }} <AppAlertLink to="/fiscal-years">{{ $t('menu.fiscalYears') }}</AppAlertLink>
     </AppAlert>
 
     <form v-else class="space-y-4" novalidate @submit.prevent>

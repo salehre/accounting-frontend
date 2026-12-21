@@ -146,7 +146,7 @@ const statusClass = computed(() => ({
       <AppAlert v-if="quote.status === 'cancelled'" kind="warning">{{ $t('invoices.quotes.cancel.done', { reason: quote.cancelReason ?? '' }) }}</AppAlert>
       <AppAlert v-else-if="quote.status === 'converted' && quote.invoiceId" kind="info">
         {{ $t('invoices.quotes.convert.done') }}
-        <NuxtLink :to="`/invoices/${quote.invoiceId}`" class="underline">{{ $t('invoices.quotes.invoiceNo', { n: fmt.money(quote.invoiceNumber) }) }}</NuxtLink>
+        <AppAlertLink :to="`/invoices/${quote.invoiceId}`">{{ $t('invoices.quotes.invoiceNo', { n: fmt.money(quote.invoiceNumber) }) }}</AppAlertLink>
       </AppAlert>
       <AppAlert v-else-if="state === 'expired'" kind="warning">{{ $t('invoices.quotes.expiredNote') }}</AppAlert>
 
