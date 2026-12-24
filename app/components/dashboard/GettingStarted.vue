@@ -73,20 +73,22 @@ const label = (key: string, part: string) => t(`dashboard.start.steps.${key}.${p
     </div>
 
     <div class="mt-3 flex items-center gap-3">
-      <div class="h-2 flex-1 overflow-hidden rounded-full bg-white" role="progressbar" :aria-valuenow="percent" aria-valuemin="0" aria-valuemax="100" :aria-label="$t('dashboard.start.title')">
+      <div class="h-2 flex-1 overflow-hidden rounded-full bg-surface" role="progressbar" :aria-valuenow="percent" aria-valuemin="0" aria-valuemax="100" :aria-label="$t('dashboard.start.title')">
         <div class="h-full rounded-full bg-indigo-600 transition-all" :style="{ width: `${percent}%` }" />
       </div>
       <span class="text-xs tabular-nums text-slate-600">{{ $t('dashboard.start.progress', { done: num(doneCount), total: num(steps.length) }) }}</span>
     </div>
 
     <ol class="mt-4 grid gap-2 md:grid-cols-2">
-      <li v-for="s in steps" :key="s.key" class="flex gap-3 rounded-lg bg-white p-3">
+      <li v-for="s in steps" :key="s.key" class="flex gap-3 rounded-lg bg-surface p-3">
         <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border text-xs"
-              :class="s.done ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300 text-transparent'" aria-hidden="true">✓</span>
+              :class="s.done ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 text-transparent'" aria-hidden="true">✓</span>
         <div class="min-w-0 flex-1">
           <div class="text-sm font-medium" :class="s.done ? 'text-slate-400 line-through' : 'text-slate-900'">{{ label(s.key, 'title') }}</div>
           <p class="mt-0.5 text-xs text-slate-500">{{ label(s.key, 'desc') }}</p>
-          <AppAlertLink v-if="!s.done" :to="s.to" tone="indigo" class="mt-1.5 ms-0!">{{ label(s.key, 'cta') }}</AppAlertLink>
+          <div v-if="!s.done" class="mt-2 flex justify-end">
+            <AppAlertLink :to="s.to" tone="indigo" class="ms-0!">{{ label(s.key, 'cta') }}</AppAlertLink>
+          </div>
           <span v-else class="sr-only">{{ $t('dashboard.start.done') }}</span>
         </div>
       </li>

@@ -59,12 +59,12 @@ const hasAny = computed(() => !!data.value && (data.value.total > 0))
           <li v-for="p in data.items" :key="p.id">
             <NuxtLink :to="`/installments/${p.id}`" class="flex items-center gap-3 py-2.5 hover:bg-slate-50">
               <div class="w-28 shrink-0">
-                <div dir="auto">{{ p.nextDue ? fmt.date(p.nextDue) : '' }}</div>
+                <div>{{ p.nextDue ? fmt.date(p.nextDue) : '' }}</div>
                 <div class="text-xs" :class="when(p).cls">{{ when(p).text }}</div>
               </div>
               <div class="min-w-0 flex-1">
                 <div class="truncate">{{ p.title }}</div>
-                <div class="truncate text-xs text-slate-500">{{ p.partyName ?? '' }}<template v-if="p.partyName"> · </template>{{ $t('installments.progress', { paid: fmt.money(p.paidCount), count: fmt.money(p.count) }) }}</div>
+                <div class="truncate text-xs text-slate-500">{{ p.partyName ?? '' }}<template v-if="p.partyName"> - </template>{{ $t('installments.progress', { paid: fmt.money(p.paidCount), count: fmt.money(p.count) }) }}</div>
               </div>
               <div class="flex shrink-0 flex-col items-end gap-1">
                 <span class="tabular-nums" dir="ltr">{{ fmt.money(p.nextAmount ?? 0) }}</span>

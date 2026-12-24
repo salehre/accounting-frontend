@@ -269,12 +269,12 @@ const actions = computed(() => [
           <li v-for="c in dues.items" :key="c.id">
             <NuxtLink :to="`/treasury/${c.id}`" class="flex items-center gap-3 py-2.5 hover:bg-slate-50">
               <div class="w-28 shrink-0">
-                <div dir="auto">{{ fmt.date(c.dueDate) }}</div>
+                <div>{{ fmt.date(c.dueDate) }}</div>
                 <div class="text-xs" :class="dueWhen(c).cls">{{ dueWhen(c).text }}</div>
               </div>
               <div class="min-w-0 flex-1">
                 <div class="truncate">{{ c.counterpartyDetailName ?? c.counterpartyAccount }}</div>
-                <div class="truncate text-xs text-slate-500"><bdi>{{ c.bankName }}</bdi> · <bdi>{{ c.number }}</bdi></div>
+                <div class="truncate text-xs text-slate-500"><bdi>{{ c.bankName }}</bdi> - <bdi>{{ c.number }}</bdi></div>
               </div>
               <div class="flex shrink-0 flex-col items-end gap-1">
                 <span class="tabular-nums" dir="ltr">{{ fmt.money(c.amount) }}</span>
@@ -320,12 +320,12 @@ const actions = computed(() => [
             <li v-for="i in invDues.items" :key="i.id">
               <NuxtLink :to="`/invoices/${i.id}`" class="flex items-center gap-3 py-2.5 hover:bg-slate-50">
                 <div class="w-28 shrink-0">
-                  <div dir="auto">{{ i.dueDate ? fmt.date(i.dueDate) : '' }}</div>
+                  <div>{{ i.dueDate ? fmt.date(i.dueDate) : '' }}</div>
                   <div class="text-xs" :class="invWhen(i).cls">{{ invWhen(i).text }}</div>
                 </div>
                 <div class="min-w-0 flex-1">
                   <div class="truncate">{{ i.partyName }}</div>
-                  <div class="truncate text-xs text-slate-500">{{ $t(`invoices.kind.${i.kind}`) }} · {{ $t('invoices.number', { n: fmt.money(i.number) }) }}</div>
+                  <div class="truncate text-xs text-slate-500">{{ $t(`invoices.kind.${i.kind}`) }} - {{ $t('invoices.number', { n: fmt.money(i.number) }) }}</div>
                 </div>
                 <div class="flex shrink-0 flex-col items-end gap-1">
                   <span class="tabular-nums" dir="ltr">{{ fmt.money(i.remaining) }}</span>

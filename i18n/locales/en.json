@@ -1180,7 +1180,7 @@
       "empty": "No open installments.",
       "loan": "Loans (you pay)",
       "sale": "Customers (you receive)",
-      "overdueOf": "overdue, {n} installments",
+      "overdueOf": "overdue: {n} installments",
       "soon": "Next 30 days"
     }
   },
