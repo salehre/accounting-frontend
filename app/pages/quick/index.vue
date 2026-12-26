@@ -244,7 +244,7 @@ async function doCancel() {
 
       <div class="grid grid-cols-2 gap-2" role="group" :aria-label="$t('quick.form.kind')">
         <button type="button" class="h-11 rounded-lg border text-sm font-semibold transition"
-                :class="kind === 'income' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300 bg-surface text-slate-700 hover:bg-slate-50'"
+                :class="kind === 'income' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-surface text-slate-700 hover:bg-slate-50'"
                 :aria-pressed="kind === 'income'" @click="kind = 'income'">{{ $t('quick.kind.income') }}</button>
         <button type="button" class="h-11 rounded-lg border text-sm font-semibold transition"
                 :class="kind === 'expense' ? 'border-rose-600 bg-rose-600 text-white' : 'border-slate-300 bg-surface text-slate-700 hover:bg-slate-50'"

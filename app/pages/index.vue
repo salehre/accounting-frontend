@@ -267,7 +267,7 @@ const actions = computed(() => [
         <p v-if="dues.items.length === 0" class="mt-4 text-sm text-slate-600">{{ $t('dashboard.due.empty') }}</p>
         <ul v-else class="mt-4 divide-y divide-slate-100 border-t border-slate-100 text-sm">
           <li v-for="c in dues.items" :key="c.id">
-            <NuxtLink :to="`/treasury/${c.id}`" class="flex items-center gap-3 py-2.5 hover:bg-slate-50">
+            <NuxtLink :to="`/treasury/${c.id}`" class="flex items-center gap-3 py-2.5 px-2 hover:bg-slate-50">
               <div class="w-28 shrink-0">
                 <div>{{ fmt.date(c.dueDate) }}</div>
                 <div class="text-xs" :class="dueWhen(c).cls">{{ dueWhen(c).text }}</div>
@@ -318,7 +318,7 @@ const actions = computed(() => [
           </div>
           <ul class="mt-4 divide-y divide-slate-100 border-t border-slate-100 text-sm">
             <li v-for="i in invDues.items" :key="i.id">
-              <NuxtLink :to="`/invoices/${i.id}`" class="flex items-center gap-3 py-2.5 hover:bg-slate-50">
+              <NuxtLink :to="`/invoices/${i.id}`" class="flex items-center gap-3 py-2.5 px-2 hover:bg-slate-50">
                 <div class="w-28 shrink-0">
                   <div>{{ i.dueDate ? fmt.date(i.dueDate) : '' }}</div>
                   <div class="text-xs" :class="invWhen(i).cls">{{ invWhen(i).text }}</div>

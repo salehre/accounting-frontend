@@ -57,7 +57,7 @@ const hasAny = computed(() => !!data.value && (data.value.total > 0))
         </div>
         <ul class="mt-4 divide-y divide-slate-100 border-t border-slate-100 text-sm">
           <li v-for="p in data.items" :key="p.id">
-            <NuxtLink :to="`/installments/${p.id}`" class="flex items-center gap-3 py-2.5 hover:bg-slate-50">
+            <NuxtLink :to="`/installments/${p.id}`" class="flex items-center gap-3 px-2 py-2.5 hover:bg-slate-50">
               <div class="w-28 shrink-0">
                 <div>{{ p.nextDue ? fmt.date(p.nextDue) : '' }}</div>
                 <div class="text-xs" :class="when(p).cls">{{ when(p).text }}</div>
