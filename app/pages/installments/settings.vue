@@ -64,8 +64,14 @@ async function save() {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" />
-    <div v-if="!settings && !loadError" role="status" class="space-y-3 rounded-xl bg-surface p-5">
-      <div v-for="i in 3" :key="i" class="h-10 animate-pulse rounded bg-slate-100" />
+    <div v-if="!settings && !loadError" role="status" :aria-label="$t('common.loading')" class="space-y-5 rounded-xl bg-surface p-4 sm:p-5">
+      <div v-for="n in 3" :key="n">
+        <div class="mb-2 h-3.5 w-40 animate-pulse rounded bg-slate-200" />
+        <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+        <div class="mt-1.5 h-3 w-3/4 animate-pulse rounded bg-slate-100" />
+      </div>
+      <div class="rounded-lg border border-slate-200 p-4"><div class="h-4 w-full animate-pulse rounded bg-slate-200" /><div class="mt-2 h-4 w-1/2 animate-pulse rounded bg-slate-200" /></div>
+      <div class="flex justify-end"><div class="rounded-lg h-10.5 w-24 animate-pulse bg-slate-200" /></div>
     </div>
 
     <form v-if="settings" class="space-y-5 rounded-xl bg-surface p-4 sm:p-5" novalidate @submit.prevent="save">

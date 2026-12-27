@@ -71,7 +71,15 @@ const badgeClass = (s: string) => ({
       <NuxtLink v-if="canManage" to="/installments/new"><AppButton type="button"><AppIcon name="plus" />{{ $t('installments.add') }}</AppButton></NuxtLink>
     </div>
 
-    <div class="grid gap-3 md:grid-cols-2">
+    <div v-if="loading && data.items.length === 0" class="grid gap-3 md:grid-cols-2" role="status" :aria-label="$t('common.loading')">
+      <div v-for="n in 2" :key="n" class="rounded-xl bg-surface p-4">
+        <div class="h-4 w-44 animate-pulse rounded bg-slate-200" />
+        <div class="mt-3 grid grid-cols-2 gap-3">
+          <div v-for="m in 2" :key="m" class="rounded-lg bg-slate-50 p-3"><div class="h-3 w-20 animate-pulse rounded bg-slate-200" /><div class="mt-2.5 h-5 w-24 animate-pulse rounded bg-slate-200" /><div class="mt-2 h-3 w-16 animate-pulse rounded bg-slate-100" /></div>
+        </div>
+      </div>
+    </div>
+    <div v-else class="grid gap-3 md:grid-cols-2">
       <div v-for="k in (['loan', 'sale'] as const)" :key="k" class="rounded-xl bg-surface p-4">
         <h2 class="text-sm font-bold text-slate-900">{{ $t(`installments.summary.${k}Head`) }}</h2>
         <dl class="mt-3 grid grid-cols-2 gap-3 text-sm">
@@ -119,7 +127,15 @@ const badgeClass = (s: string) => ({
         </thead>
         <tbody>
         <template v-if="loading && data.items.length === 0">
-          <tr v-for="i in 5" :key="i" role="status"><td colspan="7" class="px-4 py-3"><div class="h-6 animate-pulse rounded bg-slate-100" /></td></tr>
+          <tr v-for="i in 6" :key="i" role="status" class="border-t border-slate-100">
+            <td class="px-4 py-2.5"><div class="flex flex-col items-start gap-1.5"><div class="h-4 w-36 animate-pulse rounded bg-slate-200" /><div class="h-3 w-20 animate-pulse rounded bg-slate-100" /></div></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-5 w-16 animate-pulse rounded-full bg-slate-200"></div></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-14 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-20 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-5 w-20 animate-pulse rounded-full bg-slate-200"></div></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-12 animate-pulse rounded bg-slate-200" /></td>
+          </tr>
         </template>
         <tr v-else-if="data.items.length === 0"><td colspan="7" class="px-4 py-10 text-center text-slate-500">{{ $t('installments.empty') }}</td></tr>
         <template v-else>

@@ -146,8 +146,83 @@ void locale
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" />
-    <div v-if="!options && !loadError" role="status" class="space-y-3 rounded-xl bg-surface p-5">
-      <div v-for="i in 5" :key="i" class="h-10 animate-pulse rounded bg-slate-100" />
+    <div v-if="!options && !loadError" role="status" :aria-label="$t('common.loading')" class="space-y-5 rounded-xl bg-surface p-4 sm:p-5">
+      <div class="flex flex-wrap gap-2"><div class="rounded-lg h-10 w-20 animate-pulse bg-slate-200" /><div class="rounded-lg h-10 w-20 animate-pulse bg-slate-200" /></div>
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <div class="mb-2 h-3.5 w-16 animate-pulse rounded bg-slate-200" />
+          <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+        </div>
+        <div>
+          <div class="mb-2 h-3.5 w-20 animate-pulse rounded bg-slate-200" />
+          <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+          <div class="mt-1.5 h-3 w-3/4 animate-pulse rounded bg-slate-100" />
+        </div>
+        <div>
+          <div class="mb-2 h-3.5 w-16 animate-pulse rounded bg-slate-200" />
+          <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+        </div>
+        <div>
+          <div class="mb-2 h-3.5 w-14 animate-pulse rounded bg-slate-200" />
+          <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+        </div>
+      </div>
+      <div>
+        <div class="rounded-lg border border-slate-200">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm min-w-200">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+              <tr>
+                <th class="px-3 py-2.5 font-medium text-start">{{ $t('inventory.product.one') }}</th>
+                <th class="px-3 py-2.5 font-medium">{{ $t('inventory.stock.qty') }}</th>
+                <th class="px-3 py-2.5 font-medium">{{ $t('invoices.unitPrice') }}</th>
+                <th class="px-3 py-2.5 font-medium">{{ $t('invoices.discount') }}</th>
+                <th class="px-3 py-2.5 font-medium">{{ $t('invoices.lineTotal') }}</th>
+                <th class="px-3 py-2.5 font-medium"></th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr v-for="i in 2" :key="i" role="status" class="border-t border-slate-100">
+                <td class="px-3 py-2"><div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"></div></td>
+                <td class="px-3 py-2"><div class="mx-auto w-28"><div class="h-10.5 w-28 rounded-lg border border-slate-200 bg-surface"></div></div></td>
+                <td class="px-3 py-2"><div class="mx-auto w-36"><div class="h-10.5 w-36 rounded-lg border border-slate-200 bg-surface"></div></div></td>
+                <td class="px-3 py-2"><div class="mx-auto w-32"><div class="h-10.5 w-32 rounded-lg border border-slate-200 bg-surface"></div></div></td>
+                <td class="px-3 py-2"><div class="mx-auto h-4 w-20 animate-pulse rounded bg-slate-200" /></td>
+                <td class="px-3 py-2"><div class="mx-auto h-4 w-4 animate-pulse rounded bg-slate-200" /></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="mt-3 rounded-lg h-10.5 w-36 animate-pulse bg-slate-200" />
+      </div>
+      <div class="grid gap-5 lg:grid-cols-2">
+        <div class="space-y-4">
+          <div>
+            <div class="mb-2 h-3.5 w-28 animate-pulse rounded bg-slate-200" />
+            <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+            <div class="mt-1.5 h-3 w-2/3 animate-pulse rounded bg-slate-100" />
+          </div>
+          <div>
+            <div class="mb-2 h-3.5 w-32 animate-pulse rounded bg-slate-200" />
+            <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+            <div class="mt-1.5 h-3 w-3/4 animate-pulse rounded bg-slate-100" />
+          </div>
+          <div>
+            <div class="mb-2 h-3.5 w-20 animate-pulse rounded bg-slate-200" />
+            <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+          </div>
+        </div>
+        <div class="space-y-2.5 rounded-lg bg-slate-50 p-4">
+              <div class="flex justify-between gap-6"><div class="h-4 w-24 animate-pulse rounded bg-slate-200" /><div class="h-4 w-20 animate-pulse rounded bg-slate-200" /></div>
+              <div class="flex justify-between gap-6"><div class="h-4 w-24 animate-pulse rounded bg-slate-200" /><div class="h-4 w-20 animate-pulse rounded bg-slate-200" /></div>
+              <div class="flex justify-between gap-6"><div class="h-4 w-24 animate-pulse rounded bg-slate-200" /><div class="h-4 w-20 animate-pulse rounded bg-slate-200" /></div>
+              <div class="flex justify-between gap-6"><div class="h-4 w-24 animate-pulse rounded bg-slate-200" /><div class="h-4 w-20 animate-pulse rounded bg-slate-200" /></div>
+              <div class="flex justify-between gap-6 border-t border-slate-200 pt-2.5"><div class="h-4 w-24 animate-pulse rounded bg-slate-200" /><div class="h-4 w-28 animate-pulse rounded bg-slate-200" /></div>
+              <div class="flex justify-between gap-6"><div class="h-4 w-24 animate-pulse rounded bg-slate-200" /><div class="h-4 w-20 animate-pulse rounded bg-slate-200" /></div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2"><div class="rounded-lg h-10.5 w-20 animate-pulse bg-slate-200" /><div class="rounded-lg h-10.5 w-28 animate-pulse bg-slate-200" /></div>
     </div>
 
     <form v-if="options" class="space-y-5 rounded-xl bg-surface p-4 sm:p-5" novalidate @submit.prevent="submit">

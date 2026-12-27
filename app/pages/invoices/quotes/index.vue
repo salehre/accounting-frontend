@@ -91,7 +91,15 @@ const badgeClass = (s: string) => ({
         </thead>
         <tbody>
         <template v-if="loading && data.items.length === 0">
-          <tr v-for="i in 5" :key="i" role="status"><td colspan="7" class="px-4 py-3"><div class="h-6 animate-pulse rounded bg-slate-100" /></td></tr>
+          <tr v-for="i in 6" :key="i" role="status" class="border-t border-slate-100">
+            <td class="px-4 py-2.5"><div class="h-4 w-20 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-8 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-28 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-20 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-5 w-16 animate-pulse rounded-full bg-slate-200"></div></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-12 animate-pulse rounded bg-slate-200" /></td>
+          </tr>
         </template>
         <tr v-else-if="data.items.length === 0"><td colspan="7" class="px-4 py-10 text-center text-slate-500">{{ $t('invoices.quotes.empty') }}</td></tr>
         <template v-else>

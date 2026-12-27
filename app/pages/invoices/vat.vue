@@ -104,8 +104,41 @@ const parts = computed<Array<{ key: 'sales' | 'purchases'; data: VatPart }>>(() 
 
     <ErrorToast v-if="error" :message="error" />
 
-    <div v-if="loading && !report" role="status" class="space-y-2 rounded-xl bg-surface p-5">
-      <div v-for="i in 5" :key="i" class="h-8 animate-pulse rounded bg-slate-100" />
+    <div v-if="loading && !report" aria-busy="true" class="space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="mt-1 h-3 w-96 max-w-full animate-pulse rounded bg-slate-100" />
+        <div class="flex gap-2"><div class="rounded-lg h-10.5 w-24 animate-pulse bg-slate-200" /><div class="rounded-lg h-10.5 w-24 animate-pulse bg-slate-200" /></div>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3" role="status" :aria-label="$t('common.loading')">
+        <div v-for="n in 3" :key="n" class="rounded-xl bg-surface p-4">
+          <div class="h-3 w-24 animate-pulse rounded bg-slate-200" />
+          <div class="mt-2.5 h-6 w-32 animate-pulse rounded bg-slate-200" />
+          <div class="mt-2 h-3 w-20 animate-pulse rounded bg-slate-100" />
+        </div>
+      </div>
+      <section v-for="n in 2" :key="n" class="rounded-xl bg-surface">
+        <div class="border-b border-slate-100 px-4 py-3"><div class="h-5 w-48 animate-pulse rounded bg-slate-200" /></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-120">
+            <thead class="bg-slate-50 text-xs text-slate-500">
+            <tr>
+              <th class="px-4 py-3 font-medium text-start">{{ $t('invoices.vatReport.what') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('invoices.vatReport.count') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('invoices.vatReport.base') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('invoices.vatReport.tax') }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="i in 3" :key="i" role="status" class="border-t border-slate-100">
+              <td class="px-4 py-2.5"><div class="h-4 w-32 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-8 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-20 animate-pulse rounded bg-slate-200" /></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
 
     <template v-if="report">

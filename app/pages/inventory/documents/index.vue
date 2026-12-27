@@ -85,7 +85,14 @@ onBeforeUnmount(() => clearTimeout(timer))
         </thead>
         <tbody>
         <template v-if="loading && items.length === 0">
-          <tr v-for="i in 5" :key="i" role="status"><td colspan="6" class="px-4 py-3"><div class="h-6 animate-pulse rounded bg-slate-100" /></td></tr>
+          <tr v-for="i in 6" :key="i" role="status" class="border-t border-slate-100">
+            <td class="px-4 py-2.5"><div class="h-4 w-20 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="flex flex-col items-center gap-1.5"><div class="h-4 w-24 animate-pulse rounded bg-slate-200" /><div class="h-4 w-14 animate-pulse rounded bg-slate-100" /></div></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-8 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-12 animate-pulse rounded bg-slate-200" /></td>
+          </tr>
         </template>
         <tr v-else-if="items.length === 0"><td colspan="6" class="px-4 py-10 text-center text-slate-500">{{ $t('inventory.doc.empty') }}</td></tr>
         <template v-else>

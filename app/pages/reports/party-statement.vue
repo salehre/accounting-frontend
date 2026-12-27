@@ -130,8 +130,41 @@ const cell = (n: number) => (n ? fmt.money(n) : '—')
 
     <ErrorToast v-if="error" :message="error" />
 
-    <div v-if="!report && running" role="status" class="space-y-2 rounded-xl bg-surface p-4">
-      <div v-for="i in 6" :key="i" class="h-8 animate-pulse rounded bg-slate-100" />
+    <div v-if="!report && running" aria-busy="true" class="space-y-4">
+      <div class="flex justify-end"><div class="rounded-lg h-10.5 w-28 animate-pulse bg-slate-200" /></div>
+      <div class="grid gap-3 rounded-xl bg-surface p-4 text-sm sm:grid-cols-4">
+        <div class="sm:col-span-4"><div class="h-4 w-2/3 animate-pulse rounded bg-slate-200" /></div>
+        <div><div class="h-3 w-16 animate-pulse rounded bg-slate-200" /><div class="mt-2 h-5 w-24 animate-pulse rounded bg-slate-200" /></div>
+        <div><div class="h-3 w-16 animate-pulse rounded bg-slate-200" /><div class="mt-2 h-5 w-24 animate-pulse rounded bg-slate-200" /></div>
+        <div><div class="h-3 w-16 animate-pulse rounded bg-slate-200" /><div class="mt-2 h-5 w-24 animate-pulse rounded bg-slate-200" /></div>
+        <div><div class="h-3 w-16 animate-pulse rounded bg-slate-200" /><div class="mt-2 h-5 w-24 animate-pulse rounded bg-slate-200" /></div>
+      </div>
+      <div class="overflow-x-auto rounded-xl bg-surface">
+        <table class="w-full text-sm min-w-225">
+          <thead class="bg-slate-50 text-xs text-slate-500">
+          <tr>
+            <th class="px-3 py-2.5 font-medium text-start">{{ $t('entries.date') }}</th>
+            <th class="px-3 py-2.5 font-medium">{{ $t('entries.number') }}</th>
+            <th class="px-3 py-2.5 font-medium">{{ $t('reports.name') }}</th>
+            <th class="px-3 py-2.5 font-medium">{{ $t('entries.description') }}</th>
+            <th class="px-3 py-2.5 font-medium">{{ $t('reports.debit') }}</th>
+            <th class="px-3 py-2.5 font-medium">{{ $t('reports.credit') }}</th>
+            <th class="px-3 py-2.5 font-medium">{{ $t('reports.ledger.balance') }}</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr v-for="i in 6" :key="i" role="status" class="border-t border-slate-100">
+            <td class="px-3 py-2"><div class="h-4 w-16 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-3 py-2"><div class="mx-auto h-4 w-8 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-3 py-2"><div class="flex flex-col items-center gap-1.5"><div class="h-4 w-32 animate-pulse rounded bg-slate-200" /><div class="h-3 w-10 animate-pulse rounded bg-slate-100" /></div></td>
+            <td class="px-3 py-2"><div class="mx-auto h-4 w-44 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-3 py-2"><div class="mx-auto h-4 w-20 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-3 py-2"><div class="mx-auto h-4 w-20 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-3 py-2"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <template v-if="report">

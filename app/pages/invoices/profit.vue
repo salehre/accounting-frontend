@@ -68,22 +68,57 @@ onMounted(() => { void run() })
       <p class="mt-1 text-sm text-slate-600">{{ $t('invoices.profitReport.subtitle') }}</p>
     </div>
 
-    <form class="grid items-end gap-3 rounded-xl bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[auto_11rem_11rem_minmax(0,1fr)_auto]" novalidate @submit.prevent="run()">
+    <form class="flex flex-wrap items-end gap-3 rounded-xl bg-surface p-4" novalidate @submit.prevent="run()">
       <div class="flex gap-2" role="group" :aria-label="$t('invoices.profitReport.groupBy')">
-        <button v-for="g in (['product', 'party'] as const)" :key="g" type="button" class="h-10.5 rounded-lg border px-4 text-sm transition"
+        <button v-for="g in (['product', 'party'] as const)" :key="g" type="button" class="rounded-lg border px-4 py-2 text-sm transition"
                 :class="groupBy === g ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-800' : 'border-slate-300 text-slate-700 hover:bg-slate-50'"
                 :aria-pressed="groupBy === g" @click="groupBy = g">{{ $t(`invoices.profitReport.by.${g}`) }}</button>
       </div>
-      <div><DateInput v-model="from" :label="$t('reports.from')" :error="errs.dateFrom" /></div>
-      <div><DateInput v-model="to" :label="$t('reports.to')" :error="errs.dateTo" /></div>
-      <div><AppInput v-model="search" :label="$t('invoices.profitReport.search')" /></div>
-      <AppButton type="submit" class="h-10.5 min-w-32" :loading="loading">{{ $t('reports.show') }}</AppButton>
+      <div class="w-44"><DateInput v-model="from" :label="$t('reports.from')" :error="errs.dateFrom" /></div>
+      <div class="w-44"><DateInput v-model="to" :label="$t('reports.to')" :error="errs.dateTo" /></div>
+      <div class="min-w-48 flex-1 sm:max-w-xs"><AppInput v-model="search" :label="$t('invoices.profitReport.search')" /></div>
+      <AppButton type="submit" :loading="loading">{{ $t('reports.show') }}</AppButton>
     </form>
 
     <ErrorToast v-if="error" :message="error" />
 
-    <div v-if="loading && !report" role="status" class="space-y-2 rounded-xl bg-surface p-5">
-      <div v-for="i in 5" :key="i" class="h-8 animate-pulse rounded bg-slate-100" />
+    <div v-if="loading && !report" aria-busy="true" class="space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="mt-1 h-3 w-96 max-w-full animate-pulse rounded bg-slate-100" />
+        <div class="flex gap-2"><div class="rounded-lg h-10.5 w-24 animate-pulse bg-slate-200" /><div class="rounded-lg h-10.5 w-24 animate-pulse bg-slate-200" /></div>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-4" role="status" :aria-label="$t('common.loading')">
+        <div v-for="n in 4" :key="n" class="rounded-xl bg-surface p-4">
+          <div class="h-3 w-24 animate-pulse rounded bg-slate-200" />
+          <div class="mt-2.5 h-6 w-32 animate-pulse rounded bg-slate-200" />
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-xl bg-surface">
+        <table class="w-full text-sm min-w-180">
+          <thead class="bg-slate-50 text-xs text-slate-500">
+          <tr>
+            <th class="px-4 py-3 font-medium text-start">{{ $t(`invoices.profitReport.by.${groupBy}`) }}</th>
+            <th class="px-4 py-3 font-medium">{{ $t('invoices.profitReport.qtySold') }}</th>
+            <th class="px-4 py-3 font-medium">{{ $t('invoices.profitReport.qtyReturned') }}</th>
+            <th class="px-4 py-3 font-medium">{{ $t('invoices.profitReport.sales') }}</th>
+            <th class="px-4 py-3 font-medium">{{ $t('invoices.profitReport.cost') }}</th>
+            <th class="px-4 py-3 font-medium">{{ $t('invoices.profitReport.profit') }}</th>
+            <th class="px-4 py-3 font-medium">{{ $t('invoices.profitReport.margin') }}</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr v-for="i in 5" :key="i" role="status" class="border-t border-slate-100">
+            <td class="px-4 py-2.5"><div class="flex flex-col items-start gap-1.5"><div class="h-4 w-36 animate-pulse rounded bg-slate-200" /><div class="h-3 w-12 animate-pulse rounded bg-slate-100" /></div></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-10 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-8 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-10 animate-pulse rounded bg-slate-200" /></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <template v-if="report">

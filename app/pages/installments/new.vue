@@ -143,8 +143,55 @@ async function submit() {
     </div>
 
     <ErrorToast v-if="loadError" :message="loadError" />
-    <div v-if="!options && !loadError" role="status" class="space-y-3 rounded-xl bg-surface p-5">
-      <div v-for="i in 5" :key="i" class="h-10 animate-pulse rounded bg-slate-100" />
+    <div v-if="!options && !loadError" role="status" :aria-label="$t('common.loading')" class="space-y-5 rounded-xl bg-surface p-4 sm:p-5">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div v-for="n in 2" :key="n" class="rounded-lg border border-slate-200 p-3"><div class="h-4 w-28 animate-pulse rounded bg-slate-200" /><div class="mt-2 h-3 w-4/5 animate-pulse rounded bg-slate-100" /></div>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div>
+          <div class="mb-2 h-3.5 w-24 animate-pulse rounded bg-slate-200" />
+          <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+          <div class="mt-1.5 h-3 w-3/4 animate-pulse rounded bg-slate-100" />
+        </div>
+        <div>
+          <div class="mb-2 h-3.5 w-28 animate-pulse rounded bg-slate-200" />
+          <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+        </div>
+        <div>
+          <div class="mb-2 h-3.5 w-24 animate-pulse rounded bg-slate-200" />
+          <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+          <div class="mt-1.5 h-3 w-2/3 animate-pulse rounded bg-slate-100" />
+        </div>
+        <div>
+          <div class="mb-2 h-3.5 w-24 animate-pulse rounded bg-slate-200" />
+          <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+        </div>
+      </div>
+      <div class="flex items-start gap-2 rounded-lg bg-slate-50 p-4"><div class="mt-1 h-4 size-4 animate-pulse rounded bg-slate-200" /><div class="flex-1"><div class="h-4 w-64 max-w-full animate-pulse rounded bg-slate-200" /><div class="mt-2 h-3 w-4/5 animate-pulse rounded bg-slate-100" /></div></div>
+      <div class="space-y-3 rounded-lg border border-slate-200 p-4">
+        <div><div class="h-4 w-32 animate-pulse rounded bg-slate-200" /><div class="mt-2 h-3 w-4/5 animate-pulse rounded bg-slate-100" /></div>
+        <div class="grid gap-4 md:grid-cols-3">
+          <div>
+            <div class="mb-2 h-3.5 w-20 animate-pulse rounded bg-slate-200" />
+            <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+          </div>
+          <div>
+            <div class="mb-2 h-3.5 w-28 animate-pulse rounded bg-slate-200" />
+            <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+          </div>
+          <div>
+            <div class="mb-2 h-3.5 w-20 animate-pulse rounded bg-slate-200" />
+            <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+            <div class="mt-1.5 h-3 w-3/4 animate-pulse rounded bg-slate-100" />
+          </div>
+        </div>
+        <div class="rounded-lg h-10.5 w-32 animate-pulse bg-slate-200" />
+      </div>
+      <div>
+        <div class="mb-2 h-3.5 w-20 animate-pulse rounded bg-slate-200" />
+        <div class="h-10.5 w-full rounded-lg border border-slate-200 bg-surface"><div class="m-3 h-4 w-1/3 animate-pulse rounded bg-slate-100" /></div>
+      </div>
+      <div class="flex justify-end gap-2"><div class="rounded-lg h-10.5 w-20 animate-pulse bg-slate-200" /><div class="rounded-lg h-10.5 w-24 animate-pulse bg-slate-200" /></div>
     </div>
 
     <form v-if="options" class="space-y-5 rounded-xl bg-surface p-4 sm:p-5" novalidate @submit.prevent="submit">

@@ -70,6 +70,12 @@ onBeforeUnmount(() => clearTimeout(timer))
 
     <ErrorToast v-if="error" :message="error" />
 
+    <div v-if="!report && !error" class="grid gap-3 sm:grid-cols-3" role="status" :aria-label="$t('common.loading')">
+      <div v-for="n in 3" :key="n" class="rounded-xl bg-surface p-4">
+        <div class="h-3 w-24 animate-pulse rounded bg-slate-200" />
+        <div class="mt-2.5 h-6 w-32 animate-pulse rounded bg-slate-200" />
+      </div>
+    </div>
     <div v-if="report" class="grid gap-3 sm:grid-cols-3">
       <div class="rounded-xl bg-surface p-4">
         <div class="text-xs text-slate-500">{{ $t('inventory.stock.totalValue') }}</div>
@@ -99,7 +105,14 @@ onBeforeUnmount(() => clearTimeout(timer))
         </thead>
         <tbody>
         <template v-if="!report">
-          <tr v-for="i in 5" :key="i" role="status"><td colspan="6" class="px-4 py-3"><div class="h-6 animate-pulse rounded bg-slate-100" /></td></tr>
+          <tr v-for="i in 6" :key="i" role="status" class="border-t border-slate-100">
+            <td class="px-4 py-2.5"><div class="flex flex-col items-start gap-1.5"><div class="h-4 w-40 animate-pulse rounded bg-slate-200" /><div class="h-3 w-28 animate-pulse rounded bg-slate-100" /></div></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-16 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-14 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-20 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+            <td class="px-4 py-2.5"><div class="mx-auto h-4 w-12 animate-pulse rounded bg-slate-200" /></td>
+          </tr>
         </template>
         <tr v-else-if="report.items.length === 0"><td colspan="6" class="px-4 py-10 text-center text-slate-500">{{ $t('inventory.stock.empty') }}</td></tr>
         <template v-else>

@@ -53,8 +53,85 @@ onMounted(() => { void run() })
 
     <ErrorToast v-if="error" :message="error" />
 
-    <div v-if="loading && !data" role="status" class="space-y-2 rounded-xl bg-surface p-5">
-      <div v-for="i in 5" :key="i" class="h-8 animate-pulse rounded bg-slate-100" />
+    <div v-if="loading && !data" aria-busy="true" class="space-y-5">
+      <section class="rounded-xl bg-surface">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3"><div class="h-5 w-40 animate-pulse rounded bg-slate-200" /><div class="h-4 w-48 animate-pulse rounded bg-slate-100" /></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-120">
+            <thead class="bg-slate-50 text-xs text-slate-500">
+            <tr>
+              <th class="px-4 py-3 font-medium text-start">{{ $t('inventory.warehouse.one') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.overview.itemCount') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.stock.value') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.overview.share') }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="i in 3" :key="i" role="status" class="border-t border-slate-100">
+              <td class="px-4 py-2.5"><div class="flex flex-col items-start gap-1.5"><div class="h-4 w-32 animate-pulse rounded bg-slate-200" /><div class="h-3 w-12 animate-pulse rounded bg-slate-100" /></div></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-8 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-10 animate-pulse rounded bg-slate-200" /></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="rounded-xl bg-surface">
+        <div class="border-b border-slate-100 px-4 py-3"><div class="h-5 w-44 animate-pulse rounded bg-slate-200" /><div class="mt-2 h-3 w-64 max-w-full animate-pulse rounded bg-slate-100" /></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-120">
+            <thead class="bg-slate-50 text-xs text-slate-500">
+            <tr>
+              <th class="px-4 py-3 font-medium text-start">{{ $t('inventory.product.one') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.overview.nowQty') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.minStock') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.stock.card') }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="i in 3" :key="i" role="status" class="border-t border-slate-100">
+              <td class="px-4 py-2.5"><div class="flex flex-col items-start gap-1.5"><div class="h-4 w-36 animate-pulse rounded bg-slate-200" /><div class="h-3 w-12 animate-pulse rounded bg-slate-100" /></div></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-10 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-10 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-12 animate-pulse rounded bg-slate-200" /></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="rounded-xl bg-surface">
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-slate-100 px-4 py-3">
+          <div><div class="h-5 w-48 animate-pulse rounded bg-slate-200" /><div class="mt-2 h-3 w-72 max-w-full animate-pulse rounded bg-slate-100" /></div>
+          <div class="flex items-end gap-2"><div class="h-10.5 w-32 rounded-lg border border-slate-200 bg-surface"></div><div class="rounded-lg h-10.5 w-20 animate-pulse bg-slate-200" /></div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-120">
+            <thead class="bg-slate-50 text-xs text-slate-500">
+            <tr>
+              <th class="px-4 py-3 font-medium text-start">{{ $t('inventory.product.one') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.warehouse.one') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.stock.qty') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.stock.value') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.overview.lastOut') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.overview.days') }}</th>
+              <th class="px-4 py-3 font-medium">{{ $t('inventory.stock.card') }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="i in 3" :key="i" role="status" class="border-t border-slate-100">
+              <td class="px-4 py-2.5"><div class="flex flex-col items-start gap-1.5"><div class="h-4 w-36 animate-pulse rounded bg-slate-200" /><div class="h-3 w-12 animate-pulse rounded bg-slate-100" /></div></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-20 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-12 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-24 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-16 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-8 animate-pulse rounded bg-slate-200" /></td>
+              <td class="px-4 py-2.5"><div class="mx-auto h-4 w-12 animate-pulse rounded bg-slate-200" /></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
 
     <template v-if="data">
