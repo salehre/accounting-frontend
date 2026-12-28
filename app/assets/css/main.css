@@ -261,6 +261,10 @@ table:not(.table-keep) :is(th, td):not(:first-child) { text-align: center; }
   }
 }
 
+@media (max-width: 639px) {
+  form.flex-wrap > button[type="submit"]:last-child { margin-inline-start: auto; }
+}
+
 
 /* ---- checkboxes and radio buttons: our own look instead of the browser's.
    Not inside a @layer on purpose: it must also win over size-4 / rounded / border-slate-300 classes that are already on the inputs. */
