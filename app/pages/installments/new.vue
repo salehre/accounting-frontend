@@ -49,7 +49,7 @@ onMounted(async () => {
   }
 })
 
-watch(startDate, (v, old) => { if (!firstDue.value || firstDue.value === addMonthsIso(old, 1, locale.value === 'fa')) firstDue.value = v ? addMonthsIso(v, 1, locale.value === 'fa') : '' }, { immediate: true })
+watch(startDate, (v, old) => { if (!firstDue.value || (old && firstDue.value === addMonthsIso(old, 1, locale.value === 'fa'))) firstDue.value = v ? addMonthsIso(v, 1, locale.value === 'fa') : '' }, { immediate: true })
 
 function make() {
   const e: Record<string, string> = {}

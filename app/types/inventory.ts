@@ -1,4 +1,6 @@
 export interface Product { id: number; code: string; name: string; unit: string; salePrice: number; minStock: string | null; isActive: boolean }
+/** What the product field of a form keeps about the chosen product. */
+export type PickedProduct = Pick<Product, 'id' | 'code' | 'name' | 'unit' | 'salePrice'>
 export interface Warehouse { id: number; code: string; name: string; isActive: boolean }
 
 export interface StockRow {
@@ -45,4 +47,4 @@ export interface StockOverview {
         total: number; value: number
         items: Array<{ productId: number; code: string; name: string; unit: string; warehouseId: number; warehouseName: string; qty: string; value: number; lastOut: string | null; days: number }>
     }
-}
+}

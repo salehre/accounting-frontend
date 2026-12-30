@@ -111,9 +111,9 @@ async function doConvert() {
   }
 }
 
-const statusClass = computed(() => ({
+const statusClass = computed(() => (({
   open: 'bg-indigo-50 text-indigo-700', expired: 'bg-amber-50 text-amber-700', converted: 'bg-emerald-50 text-emerald-700', cancelled: 'bg-slate-100 text-slate-500',
-}[state.value] ?? 'bg-slate-100 text-slate-600'))
+} as Record<string, string>)[state.value] ?? 'bg-slate-100 text-slate-600'))
 </script>
 
 <template>

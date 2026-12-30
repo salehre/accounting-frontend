@@ -18,9 +18,10 @@ function setHidden(v: boolean) {
 }
 
 // how many records exist (null = not known yet / could not be read)
-const counts = reactive<Record<string, number | null>>({ party: null, product: null, invoice: null, entry: null })
+type CountKey = 'party' | 'product' | 'invoice' | 'entry'
+const counts = reactive<Record<CountKey, number | null>>({ party: null, product: null, invoice: null, entry: null })
 
-async function count(key: string, path: string, query: Record<string, unknown>, pick: (r: any) => number) {
+async function count(key: CountKey, path: string, query: Record<string, unknown>, pick: (r: any) => number) {
   try { counts[key] = pick(await api.get<any>(path, query)) } catch { counts[key] = null }
 }
 

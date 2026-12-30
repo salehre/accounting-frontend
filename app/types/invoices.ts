@@ -19,7 +19,6 @@ export interface InvoiceOptions {
     missingSale: string[]
     missingPurchase: string[]
     warehouses: Array<{ id: number; code: string; name: string }>
-    products: Array<{ id: number; code: string; name: string; unit: string; salePrice: number }>
     moneyAccounts: Array<{ id: number; code: string; name: string; requiresDetail: boolean }>
     inventoryAccountSet: boolean
 }
@@ -63,4 +62,4 @@ export interface Quote {
     invoiceId: number | null; invoiceNumber: number | null; cancelReason: string | null; lineCount: number
     lines?: Array<{ productId: number; code: string; name: string; unit: string; qty: string; unitPrice: number; discount: number; net: number }>
 }
-export interface QuoteList { items: Quote[]; page: number; pageSize: number; total: number }
+export interface QuoteList { items: Quote[]; page: number; pageSize: number; total: number }

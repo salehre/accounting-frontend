@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ComboOption } from '~/types/api'
-import type { InventorySettings, Product, StockDocKind, StockDocument, Warehouse } from '~/types/inventory'
+import type { InventorySettings, PickedProduct, StockDocKind, StockDocument, Warehouse } from '~/types/inventory'
 import {parseQty} from "~/utils/qty.ts";
 
 const { t } = useI18n()
@@ -15,8 +15,10 @@ useHead({ title: computed(() => t('inventory.doc.newTitle')) })
 const todayIso = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 const newRequestId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
 
-interface Line { productId: number | string | null; qty: string; unitCost: number | null }
-const emptyLine = (): Line => ({ productId: null, qty: '', unitCost: null })
+interface Line { key: number; product: PickedProduct | null; qty: string; unitCost: number | null }
+// each row keeps its own key, so removing one does not hand its product field to another row
+let lastKey = 0
+const emptyLine = (): Line => ({ key: ++lastKey, product: null, qty: '', unitCost: null })
 
 const kinds: StockDocKind[] = ['adjust_in', 'adjust_out', 'transfer']
 const queryKind = String(route.query.kind ?? '')
@@ -29,7 +31,6 @@ const description = ref('')
 const lines = ref<Line[]>([emptyLine()])
 const requestId = ref(newRequestId())
 
-const products = ref<Product[]>([])
 const warehouses = ref<Warehouse[]>([])
 const settings = ref<InventorySettings | null>(null)
 const loading = ref(true)
@@ -40,10 +41,8 @@ const formError = ref<string | null>(null)
 const errs = ref<Record<string, string | null>>({})
 
 const warehouseOptions = computed(() => warehouses.value.map((w) => ({ value: String(w.id), label: w.name })))
-const productOptions = computed<ComboOption[]>(() => products.value.map((p) => ({ value: p.id, label: p.name, sub: p.code })))
 const counterOptions = computed<ComboOption[]>(() =>
     (settings.value?.accounts ?? []).filter((a) => a.id !== settings.value?.inventoryAccountId).map((a) => ({ value: a.id, label: `${a.code} ${a.name}` })))
-const unitOf = (id: number | string | null) => products.value.find((p) => p.id === Number(id))?.unit ?? ''
 const noInventoryAccount = computed(() => !!settings.value && settings.value.inventoryAccountId === null && kind.value !== 'transfer')
 
 watch(kind, () => { errs.value = {}; formError.value = null })
@@ -51,12 +50,10 @@ watch([warehouseId, toWarehouseId, counterId, date], () => { formError.value = n
 
 onMounted(async () => {
   try {
-    const [p, w, s] = await Promise.all([
-      api.get<{ data: Product[] }>('/inventory/products', { limit: 200 }),
+    const [w, s] = await Promise.all([
       api.get<{ data: Warehouse[] }>('/inventory/warehouses', { limit: 200 }),
       api.get<InventorySettings>('/inventory/settings'),
     ])
-    products.value = p.data
     warehouses.value = w.data
     settings.value = s
     if (warehouses.value.length === 1) warehouseId.value = String(warehouses.value[0]!.id)
@@ -78,11 +75,11 @@ function check(): boolean {
     e.counterAccountId = t(`inventory.check.counter.${kind.value}`)
   }
   lines.value.forEach((l, i) => {
-    if (l.productId === null) e[`lines.${i}.productId`] = t('inventory.check.productRequired')
+    if (!l.product) e[`lines.${i}.productId`] = t('inventory.check.productRequired')
     if (parseQty(l.qty) === null) e[`lines.${i}.qty`] = t('inventory.check.qtyInvalid')
     if (kind.value === 'adjust_in' && !l.unitCost) e[`lines.${i}.unitCost`] = t('inventory.check.costRequired')
   })
-  const ids = lines.value.map((l) => l.productId).filter((x) => x !== null)
+  const ids = lines.value.map((l) => l.product?.id).filter((x) => x !== undefined)
   if (new Set(ids).size !== ids.length) e.lines = t('inventory.check.duplicateProduct')
   errs.value = e
   return Object.keys(e).length === 0
@@ -103,7 +100,7 @@ async function submit() {
       description: description.value.trim() || null,
       requestId: requestId.value,
       lines: lines.value.map((l) => ({
-        productId: Number(l.productId),
+        productId: l.product!.id,
         qty: parseQty(l.qty),
         unitCost: kind.value === 'adjust_in' ? l.unitCost : null,
       })),
@@ -182,9 +179,9 @@ function removeLine(i: number) { if (lines.value.length > 1) lines.value.splice(
             </tr>
             </thead>
             <tbody>
-            <tr v-for="(l, i) in lines" :key="i" class="border-t border-slate-100 align-top">
+            <tr v-for="(l, i) in lines" :key="l.key" class="border-t border-slate-100 align-top">
               <td class="px-3 py-2">
-                <ComboBox v-model="l.productId" :options="productOptions" :invalid="!!errs[`lines.${i}.productId`]" :aria-label="$t('inventory.product.one')" :placeholder="$t('inventory.doc.chooseProduct')" />
+                <ProductPicker v-model="l.product" :invalid="!!errs[`lines.${i}.productId`]" :aria-label="$t('inventory.product.one')" :placeholder="$t('inventory.doc.chooseProduct')" />
                 <p v-if="errs[`lines.${i}.productId`]" class="mt-1 text-xs text-red-600">{{ errs[`lines.${i}.productId`] }}</p>
               </td>
               <td class="px-3 py-2">
@@ -192,7 +189,7 @@ function removeLine(i: number) { if (lines.value.length > 1) lines.value.splice(
                   <input v-model="l.qty" type="text" inputmode="decimal" dir="ltr" autocomplete="off" :aria-label="$t('inventory.stock.qty')"
                          class="block h-10.5 w-full rounded-lg border bg-surface px-3 text-end text-sm tabular-nums outline-none focus:ring-2 focus:ring-indigo-500/40"
                          :class="errs[`lines.${i}.qty`] ? 'border-red-400' : 'border-slate-300 focus:border-indigo-500'">
-                  <span class="text-xs whitespace-nowrap text-slate-500">{{ unitOf(l.productId) }}</span>
+                  <span class="text-xs whitespace-nowrap text-slate-500">{{ l.product?.unit }}</span>
                 </div>
                 <p v-if="errs[`lines.${i}.qty`]" class="mt-1 text-xs text-red-600">{{ errs[`lines.${i}.qty`] }}</p>
               </td>
@@ -219,4 +216,4 @@ function removeLine(i: number) { if (lines.value.length > 1) lines.value.splice(
       </div>
     </form>
   </div>
-</template>
+</template>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { ComboOption } from '~/types/api'
-import type { Product, StockCard, Warehouse } from '~/types/inventory'
+import type { PickedProduct, StockCard, Warehouse } from '~/types/inventory'
 import {formatQty} from "~/utils/qty.ts";
 
 const { t, locale } = useI18n()
@@ -11,9 +10,8 @@ const fmt = useFormat()
 useHead({ title: computed(() => t('inventory.card.title')) })
 
 const PAGE_SIZE = 50
-const products = ref<Product[]>([])
 const warehouses = ref<Warehouse[]>([])
-const productId = ref<number | string | null>(null)
+const product = ref<PickedProduct | null>(null)
 const warehouseId = ref('')
 const from = ref('')
 const to = ref('')
@@ -26,7 +24,6 @@ const fieldErrs = ref<Record<string, string>>({})
 let seq = 0
 let shown: Record<string, unknown> = {}
 
-const productOptions = computed<ComboOption[]>(() => products.value.map((p) => ({ value: p.id, label: p.name, sub: p.code })))
 const warehouseOptions = computed(() => [{ value: '', label: t('inventory.stock.allWarehouses') }, ...warehouses.value.map((w) => ({ value: String(w.id), label: w.name }))])
 const qty = (v: string | number) => formatQty(v, locale.value)
 
@@ -34,9 +31,9 @@ async function run(keepPage = false) {
   error.value = null
   fieldErrs.value = {}
   if (!keepPage) {
-    if (productId.value === null) { fieldErrs.value.productId = t('inventory.card.productRequired'); return }
+    if (!product.value) { fieldErrs.value.productId = t('inventory.card.productRequired'); return }
     if (from.value && to.value && from.value > to.value) { fieldErrs.value.to = t('reports.fromAfterTo'); return }
-    shown = { productId: productId.value }
+    shown = { productId: product.value.id }
     if (warehouseId.value) shown.warehouseId = warehouseId.value
     if (from.value) shown.from = from.value
     if (to.value) shown.to = to.value
@@ -64,17 +61,16 @@ watch(page, () => { void run(true) })
 
 onMounted(async () => {
   try {
-    const [p, w] = await Promise.all([
-      api.get<{ data: Product[] }>('/inventory/products', { limit: 200, includeInactive: 1 }),
-      api.get<{ data: Warehouse[] }>('/inventory/warehouses', { limit: 200, includeInactive: 1 }),
-    ])
-    products.value = p.data
+    const w = await api.get<{ data: Warehouse[] }>('/inventory/warehouses', { limit: 200, includeInactive: 1 })
     warehouses.value = w.data
     const pre = Number(route.query.product)
-    if (pre && products.value.some((x) => x.id === pre)) {
-      productId.value = pre
+    if (pre) {
+      // only the id is in the address: the name comes back with the report
+      product.value = { id: pre, code: '', name: '', unit: '', salePrice: 0 }
       if (typeof route.query.warehouse === 'string') warehouseId.value = route.query.warehouse
       await run()
+      const shownProduct = report.value?.product
+      if (product.value?.id === pre) product.value = shownProduct ? { ...shownProduct, salePrice: 0 } : null
     }
   } catch (e) {
     error.value = errorText.of(e)
@@ -96,7 +92,7 @@ const docLabel = (kind: string | null, n: number | null) => (kind && n !== null 
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <label class="mb-1.5 block text-sm font-medium text-slate-700">{{ $t('inventory.product.one') }}</label>
-          <ComboBox v-model="productId" :options="productOptions" :invalid="!!fieldErrs.productId" :aria-label="$t('inventory.product.one')" :placeholder="$t('inventory.doc.chooseProduct')" />
+          <ProductPicker v-model="product" include-inactive :invalid="!!fieldErrs.productId" :aria-label="$t('inventory.product.one')" :placeholder="$t('inventory.doc.chooseProduct')" />
           <p v-if="fieldErrs.productId" class="mt-1 text-xs text-red-600">{{ fieldErrs.productId }}</p>
         </div>
         <AppSelect v-model="warehouseId" :label="$t('inventory.warehouse.one')" :options="warehouseOptions" />
@@ -148,4 +144,4 @@ const docLabel = (kind: string | null, n: number | null) => (kind && n !== null 
       <p class="text-xs text-slate-500">{{ $t('inventory.card.note') }}</p>
     </template>
   </div>
-</template>
+</template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ComboOption } from '~/types/api'
+import type { PickedProduct } from '~/types/inventory'
 import type { Invoice, InvoiceKind, InvoiceOptions } from '~/types/invoices'
 
 const { t, locale } = useI18n()
@@ -14,8 +15,10 @@ useHead({ title: computed(() => t('invoices.newTitle')) })
 const todayIso = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 const newRequestId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
 
-interface Line { productId: number | string | null; qty: string; unitPrice: number | null; discount: number | null }
-const emptyLine = (): Line => ({ productId: null, qty: '', unitPrice: null, discount: null })
+interface Line { key: number; product: PickedProduct | null; qty: string; unitPrice: number | null; discount: number | null }
+// each row keeps its own key, so removing one does not hand its product field to another row
+let lastKey = 0
+const emptyLine = (): Line => ({ key: ++lastKey, product: null, qty: '', unitPrice: null, discount: null })
 
 const kind = ref<InvoiceKind>(route.query.kind === 'purchase' ? 'purchase' : 'sale')
 const date = ref(todayIso())
@@ -36,16 +39,14 @@ const formError = ref<string | null>(null)
 const errs = ref<Record<string, string | null>>({})
 
 const warehouseOptions = computed(() => (options.value?.warehouses ?? []).map((w) => ({ value: String(w.id), label: w.name })))
-const productOptions = computed<ComboOption[]>(() => (options.value?.products ?? []).map((p) => ({ value: p.id, label: p.name, sub: p.code })))
 const moneyOptions = computed<ComboOption[]>(() => (options.value?.moneyAccounts ?? []).map((a) => ({ value: a.id, label: `${a.code} ${a.name}` })))
-const productOf = (id: number | string | null) => options.value?.products.find((p) => p.id === Number(id))
 const missing = computed(() => (kind.value === 'sale' ? options.value?.missingSale : options.value?.missingPurchase) ?? [])
 
 watch(kind, () => { errs.value = {}; formError.value = null })
 
 // choosing a product in a sale fills its sale price
 function onProduct(l: Line) {
-  const p = productOf(l.productId)
+  const p = l.product
   if (p && kind.value === 'sale' && !l.unitPrice && p.salePrice) l.unitPrice = p.salePrice
 }
 
@@ -81,12 +82,12 @@ function check(): boolean {
   if (!warehouseId.value) e.warehouseId = t('invoices.check.warehouseRequired')
   if (!/^\d{1,3}([.,]\d{1,2})?$/.test(normalizeDigits(vatText.value).replace('٫', '.').replace('/', '.')) || vatRate.value > 100) e.vatRate = t('invoices.check.vatInvalid')
   lines.value.forEach((l, i) => {
-    if (l.productId === null) e[`lines.${i}.productId`] = t('invoices.check.productRequired')
+    if (!l.product) e[`lines.${i}.productId`] = t('invoices.check.productRequired')
     if (parseQty(l.qty) === null) e[`lines.${i}.qty`] = t('invoices.check.qtyInvalid')
     if (kind.value === 'purchase' && !l.unitPrice) e[`lines.${i}.unitPrice`] = t('invoices.check.priceRequired')
     if ((l.discount ?? 0) > lineAmount(l)) e[`lines.${i}.discount`] = t('invoices.check.discountTooBig')
   })
-  const ids = lines.value.map((l) => l.productId).filter((x) => x !== null)
+  const ids = lines.value.map((l) => l.product?.id).filter((x) => x !== undefined)
   if (new Set(ids).size !== ids.length) e.lines = t('invoices.check.duplicateProduct')
   else if (!e.lines && total.value < 1 && Object.keys(e).length === 0) e.lines = t('invoices.check.zeroTotal')
   if ((paid.value ?? 0) > total.value) e.paidAmount = t('invoices.check.paidMore')
@@ -112,7 +113,7 @@ async function submit() {
       moneyAccountId: (paid.value ?? 0) > 0 ? Number(moneyId.value) : null,
       description: description.value.trim() || null,
       requestId: requestId.value,
-      lines: lines.value.map((l) => ({ productId: Number(l.productId), qty: parseQty(l.qty), unitPrice: l.unitPrice ?? 0, discount: l.discount ?? 0 })),
+      lines: lines.value.map((l) => ({ productId: l.product!.id, qty: parseQty(l.qty), unitPrice: l.unitPrice ?? 0, discount: l.discount ?? 0 })),
     })
     notify.success(t('invoices.toast.created', { kind: t(`invoices.kind.${inv.kind}`), number: fmt.money(inv.number) }))
     stampSound()
@@ -133,7 +134,7 @@ async function submit() {
 
 function addLine() { lines.value.push(emptyLine()) }
 function removeLine(i: number) { if (lines.value.length > 1) lines.value.splice(i, 1) }
-const unit = (l: Line) => productOf(l.productId)?.unit ?? ''
+const unit = (l: Line) => l.product?.unit ?? ''
 const rowTotal = (l: Line) => (lineNet(l) ? fmt.money(lineNet(l)) : '—')
 void locale
 </script>
@@ -262,9 +263,9 @@ void locale
             </tr>
             </thead>
             <tbody>
-            <tr v-for="(l, i) in lines" :key="i" class="border-t border-slate-100 align-top">
+            <tr v-for="(l, i) in lines" :key="l.key" class="border-t border-slate-100 align-top">
               <td class="px-3 py-2">
-                <ComboBox v-model="l.productId" :options="productOptions" :invalid="!!errs[`lines.${i}.productId`]" :aria-label="$t('inventory.product.one')" :placeholder="$t('inventory.doc.chooseProduct')" @update:model-value="onProduct(l)" />
+                <ProductPicker v-model="l.product" endpoint="/invoices/products" :invalid="!!errs[`lines.${i}.productId`]" :aria-label="$t('inventory.product.one')" :placeholder="$t('inventory.doc.chooseProduct')" @pick="onProduct(l)" />
                 <p v-if="errs[`lines.${i}.productId`]" class="mt-1 text-xs text-red-600">{{ errs[`lines.${i}.productId`] }}</p>
               </td>
               <td class="px-3 py-2">
@@ -327,4 +328,4 @@ void locale
       </div>
     </form>
   </div>
-</template>
+</template>
